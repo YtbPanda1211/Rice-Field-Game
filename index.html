@@ -1114,6 +1114,18 @@ html[data-theme="light"] .dk-del:hover{color:#c62828}
 .dk-now b{color:var(--gold)}
 .dk-now .dk-badge{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:6px;font-size:9px;
   font-weight:900;letter-spacing:.4px;color:#04121f;background:var(--cyan);vertical-align:1px}
+.dk-skip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(6px);
+  padding:8px 15px;border-radius:999px;font-size:11.5px;font-weight:900;font-family:inherit;cursor:pointer;
+  color:#0a1020;background:linear-gradient(135deg,#ffe082,#ffb300);border:1px solid rgba(0,0,0,.2);
+  box-shadow:0 10px 26px rgba(0,0,0,.5);white-space:nowrap;
+  opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:94}
+.dk-skip.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.dk-skip:hover{filter:brightness(1.06)}
+.dk-skip.ad{background:linear-gradient(135deg,#ff8a65,#ff5252);color:#fff;animation:dkAdPulse 1.5s infinite}
+@keyframes dkAdPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,82,82,.55),0 10px 26px rgba(0,0,0,.5)}
+  50%{box-shadow:0 0 0 13px rgba(255,82,82,0),0 10px 26px rgba(0,0,0,.5)}}
+html[data-theme="light"] .dk-skip{color:#3a2600}
+html[data-theme="light"] .dk-skip.ad{color:#fff}
 .dock-host{position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .dk-show{position:fixed;right:16px;bottom:14px;z-index:96;width:38px;height:38px;border-radius:50%;
   display:none;place-items:center;font-size:17px;cursor:pointer;padding:0;color:var(--text);
@@ -1222,6 +1234,7 @@ html[data-theme="light"] .dk-pop-h{color:#16233d}
 html[data-theme="light"] .dk-sel,html[data-theme="light"] .dk-chips button{color:#16233d;background:rgba(20,40,80,.06)}
 html[data-theme="light"] .dk-time{color:#0a6f8c;background:rgba(57,180,255,.14)}
 @media(max-width:560px){
+  .dk-skip{font-size:10.5px;padding:7px 12px;bottom:calc(100% + 8px)}
   .dk-row2{flex-wrap:wrap;row-gap:6px}
   .dk-prog{flex:1 1 100%;order:5;height:18px}
   .dk-now{flex:1 1 100%;order:6;font-size:9.5px;line-height:1.25}
@@ -6906,7 +6919,7 @@ GAME_IMPL.uno = {
       drawBtn.addEventListener('click', humanDraw);
       box.appendChild(drawBtn);
       const row = el('div', 'row'); row.style.marginTop = '8px';
-      passBtn = el('button', 'btn', '⏭ Bỏ lượt');
+      passBtn = el('button', 'btn', '» Bỏ lượt');
       passBtn.addEventListener('click', () => { if(drew && !over){ drew = false; endTurn(0); } });
       row.appendChild(passBtn);
       const nb = el('button', 'btn', '↻ Ván mới');
@@ -7761,7 +7774,7 @@ renderStats();
     <div class="dk-row1">
       <span class="dk-ic" id="dkIc">🎵</span>
       <input class="dk-input" id="dkUrl" spellcheck="false" autocomplete="off"
-             placeholder="Dán link YouTube · SoundCloud · Spotify · TikTok · file .mp3 để phát nhạc nền…">
+             placeholder="Dán link YouTube để phát nhạc nền…">
       <button class="dk-btn dk-main" id="dkPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z" fill="currentColor"/></svg> Phát</button>
       <div class="dk-vol" id="dkVolWrap">
         <button class="dk-btn dk-mute" id="dkMute" title="Âm lượng" aria-haspopup="true" aria-expanded="false">🔊</button>
@@ -7811,6 +7824,7 @@ renderStats();
       <span class="dk-now" id="dkNow">Nhạc nền: dán link vào ô phía trên rồi bấm <b>Phát</b> — nhạc phát liên tục khi bạn chuyển bàn chơi.</span>
     </div>
   </div>
+  <button class="dk-skip" id="dkSkipAd" title="Bỏ qua quảng cáo YouTube">» Bỏ qua quảng cáo</button>
   <div class="dock-host" id="dkHost"></div>
 </div>
 <button class="dk-show" id="dkShow" title="Mở thanh nhạc nền">🎵</button>
@@ -7830,7 +7844,7 @@ renderStats();
         btnBack = $i('dkBack'), btnFwd = $i('dkFwd'), selStep = $i('dkStep'), timeEl = $i('dkTime'),
         backLab = $i('dkBackLab'), fwdLab = $i('dkFwdLab'), prog = $i('dkProg'),
         boostBox = $i('dkBoostBox'), boostInp = $i('dkBoost'), boostPct = $i('dkBoostPct'), boostChips = $i('dkBoostChips'),
-        fileBtn = $i('dkFileBtn'), fileInp = $i('dkFileInp'), btnClear = $i('dkClear');
+        fileBtn = $i('dkFileBtn'), fileInp = $i('dkFileInp'), btnClear = $i('dkClear'), skipBtn = $i('dkSkipAd');
   let objUrl = '';
   const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z" fill="currentColor"/></svg>', SVG_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>';
   function stepLabels(){ if(backLab) backLab.textContent = st.step + 's'; if(fwdLab) fwdLab.textContent = st.step + 's'; }
@@ -7870,6 +7884,8 @@ renderStats();
   let iframeEl = null, audioEl = null, pendingResume = false, cur = 0, dur = 0, pendingSeekT = 0;
   /* chuỗi Web Audio để khuếch đại > 100% (file âm thanh trực tiếp) */
   let actx = null, srcNode = null, gainNode = null, anaNode = null, compNode = null, chainEl = null;
+  /* quảng cáo YouTube */
+  let adOn = false, adTimer = 0;
 
   function save(){
     try { localStorage.setItem(KEY, JSON.stringify({ url: st.local ? '' : st.url, vol: st.vol, muted: st.muted,
@@ -7904,24 +7920,14 @@ renderStats();
   function parseMusic(raw){
     const u = String(raw || '').trim();
     if(!u) return null;
-    let m;
-    m = u.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-    if(m) return { kind:'yt', label:'YouTube', embed:'https://www.youtube.com/embed/' + m[1] +
+    /* CHỈ nhận 2 loại: link YouTube và file âm thanh tải lên từ máy (blob) */
+    const m = u.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if(m) return { kind:'yt', id: m[1], label:'YouTube', embed:'https://www.youtube.com/embed/' + m[1] +
       '?autoplay=1&loop=1&playlist=' + m[1] + '&enablejsapi=1&controls=0&modestbranding=1&playsinline=1&rel=0' };
-    m = u.match(/open\.spotify\.com\/(?:intl-[A-Za-z-]+\/)?(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]+)/);
-    if(m) return { kind:'sp', label:'Spotify', embed:'https://open.spotify.com/embed/' + m[1] + '/' + m[2] + '?utm_source=generator' };
-    if(/soundcloud\.com\//i.test(u)){
-      const clean = u.split('#')[0];
-      return { kind:'sc', label:'SoundCloud', embed:'https://w.soundcloud.com/player/?url=' +
-        encodeURIComponent(clean) + '&color=%2339e6ff&auto_play=true&hide_related=true&show_comments=false&show_teaser=false&visual=false&show_user=true&show_reposts=false' };
-    }
-    m = u.match(/tiktok\.com\/(?:@[^/]+\/)?video\/(\d+)/i);
-    if(m) return { kind:'tt', label:'TikTok', embed:'https://www.tiktok.com/embed/v2/' + m[1] + '?lang=vi-VN' };
     if(/^blob:/i.test(u)) return { kind:'au', label:'Tệp trong máy', src:u };
-    if(/\.(mp3|m4a|aac|ogg|oga|wav|flac|opus|weba)(\?|#|$)/i.test(u)) return { kind:'au', label:'Tệp âm thanh', src:u };
-    if(/^https?:\/\//i.test(u)) return { kind:'au', label:'Liên kết trực tiếp', src:u };
     return null;
   }
+  const BAD_LINK = '⚠️ Thanh nhạc chỉ nhận <b>link YouTube</b> hoặc <b>file âm thanh tải lên</b> (nút 📁).';
   const seekable = () => st.kind === 'yt' || st.kind === 'au';
 
   /* ---------------- TRÌNH PHÁT ---------------- */
@@ -7930,6 +7936,7 @@ renderStats();
     try { if(audioEl){ audioEl.pause(); audioEl.src = ''; } } catch(e){}
     host.innerHTML = '';
     iframeEl = null; audioEl = null; cur = 0; dur = 0; scrubbing = false;
+    adOn = false; clearTimeout(adTimer); skipBtn.classList.remove('on', 'ad');
     prog.value = 0; prog.style.setProperty('--pg', '0%');
     updateTime();
   }
@@ -8059,7 +8066,7 @@ renderStats();
     note('⚠️ Không khuếch đại được <b>' + (st.label || 'nguồn này') + '</b> — ' +
       (st.local || st.kind === 'au'
         ? 'file/đường dẫn này bị chặn CORS. Bấm <b>📁</b> để chọn file trong máy (khuếch đại tới <b>500%</b>).'
-        : 'dịch vụ chỉ cho tối đa <b>100%</b>. Muốn to hơn: dùng file <b>.mp3</b> hoặc nút <b>📁</b>.'));
+        : 'YouTube chỉ cho tối đa <b>100%</b>. Muốn to hơn: bấm <b>📁</b> để phát file trong máy.'));
   }
   function applyBoost(){
     if(!audioEl){ if(gainNode) gainNode.gain.value = 1; return; }
@@ -8091,8 +8098,8 @@ renderStats();
       ? (b > 1 ? 'Đang khuếch đại <b>x' + (b % 1 ? b.toFixed(1) : b) + '</b> → tổng <b>' + eff + '%</b> · có thể méo tiếng nếu bài hát đã to'
                : 'Kéo lên tới <b>x5</b> (500%) — chỉ dùng cho file âm thanh trực tiếp (.mp3 …)')
       : (st.kind && st.kind !== 'au'
-          ? 'Dịch vụ này chỉ cho tối đa <b>100%</b> — khuếch đại chỉ áp dụng cho file <b>.mp3/.wav…</b>'
-          : 'Khuếch đại tới <b>500%</b> cho file âm thanh trực tiếp (.mp3 .wav .ogg…)');
+          ? 'YouTube chỉ cho tối đa <b>100%</b> — muốn to hơn, bấm <b>📁</b> phát file trong máy (khuếch đại tới 500%)'
+          : 'Khuếch đại tới <b>500%</b> cho file âm thanh tải lên (.mp3 .wav .ogg…)');
     volNote.innerHTML = noteTxt;
   }
   function setBoost(v, saveIt){
@@ -8129,7 +8136,7 @@ renderStats();
   function build(autoplay){
     const p = parseMusic(st.url);
     if(!p){
-      note('⚠️ Link không hợp lệ — hãy dán link <b>YouTube / SoundCloud / Spotify / TikTok</b> hoặc file <b>.mp3</b>.');
+      note(BAD_LINK);
       return false;
     }
     st.kind = p.kind; st.label = p.label;
@@ -8156,7 +8163,7 @@ renderStats();
       });
       el.addEventListener('error', () => {
         if(audioEl !== el) return;
-        note('⚠️ Không phát trực tiếp được link này (chặn CORS/định dạng). Thử <b>YouTube</b> hoặc file <b>.mp3</b> công khai.');
+        note('⚠️ File này không phát được (định dạng lạ hoặc hỏng) — thử file <b>.mp3 .m4a .wav .ogg</b> khác.');
         st.playing = false; updateUI();
       });
       host.appendChild(el);
@@ -8168,6 +8175,7 @@ renderStats();
       iframeEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       iframeEl.setAttribute('frameborder', '0');
       iframeEl.width = '320'; iframeEl.height = '180';
+      st.ytId = p.id || '';
       iframeEl.src = p.embed;
       host.appendChild(iframeEl);
       iframeEl.addEventListener('load', () => {
@@ -8193,6 +8201,8 @@ renderStats();
     if(d && d.event === 'infoDelivery' && d.info){
       if(typeof d.info.currentTime === 'number'){ cur = d.info.currentTime; updateTime(); }
       if(typeof d.info.duration === 'number' && d.info.duration > 0){ dur = d.info.duration; updateTime(); }
+      const vd = d.info.videoData;
+      if(vd && vd.video_id && st.ytId) setAd(vd.video_id !== st.ytId);
     }
   });
   setInterval(() => {
@@ -8210,7 +8220,7 @@ renderStats();
   function play(){
     if(!st.url){ inp.focus(); note('👉 Dán link nhạc vào ô rồi bấm <b>Phát</b>.'); return; }
     const p = parseMusic(st.url);
-    if(!p){ note('⚠️ Link không hợp lệ — hãy dán link <b>YouTube / SoundCloud / Spotify / TikTok</b> hoặc file <b>.mp3</b>.'); return; }
+    if(!p){ note(BAD_LINK); return; }
     if(!audioEl && !iframeEl) build(true);
     else if(audioEl) audioEl.play().catch(() => {});
     else if(st.kind === 'yt') postYT('playVideo');
@@ -8230,7 +8240,7 @@ renderStats();
   function seekBy(delta){
     if(!st.playing && !audioEl && !iframeEl){ note('👉 Chưa có nhạc để tua — hãy bấm <b>Phát</b> trước.'); return; }
     if(!seekable()){
-      note('⚠️ <b>' + (st.label || 'Trình phát này') + '</b> không cho tua từ bên ngoài — chỉ tua được với <b>YouTube</b> và file <b>.mp3</b>.');
+      note('⚠️ <b>' + (st.label || 'Trình phát này') + '</b> không cho tua từ bên ngoài.');
       return;
     }
     let target = cur + delta;
@@ -8260,6 +8270,44 @@ renderStats();
     note('⏱ Tua tới <b>' + fmtT(t) + '</b> / ' + fmtT(dur));
   }
 
+  /* ---------------- QUẢNG CÁO YOUTUBE ---------------- */
+  function syncSkipBtn(){
+    const on = st.kind === 'yt' && st.playing && !!iframeEl;
+    skipBtn.classList.toggle('on', on);
+    skipBtn.classList.toggle('ad', on && adOn);
+    skipBtn.textContent = adOn ? '» Bỏ qua quảng cáo' : '» Bỏ qua QC';
+  }
+  function setAd(is){
+    if(is === adOn){ syncSkipBtn(); return; }
+    adOn = is;
+    clearTimeout(adTimer);
+    if(is){
+      postYT('setVolume', [0]);                 // tắt tiếng quảng cáo ngay
+      note('📢 Đang chạy <b>quảng cáo</b> — đã tắt tiếng quảng cáo. Bấm <b>» Bỏ qua quảng cáo</b> để vào nội dung.');
+      adTimer = setTimeout(() => { if(adOn) setAd(false); }, 120000);
+    } else {
+      postYT('setVolume', [st.muted ? 0 : st.vol]);
+      updateUI();
+    }
+    syncSkipBtn();
+  }
+  skipBtn.addEventListener('click', () => {
+    if(st.kind !== 'yt' || !iframeEl) return;
+    postYT('skipAd');                           // thử lệnh bỏ qua của YouTube
+    postYT('setVolume', [0]);                   // chắc chắn không nghe quảng cáo
+    note('» Đang bỏ qua quảng cáo…');
+    setTimeout(() => {
+      if(!adOn){
+        postYT('setVolume', [st.muted ? 0 : st.vol]);
+        note('▶ Không có quảng cáo — video đang phát nội dung.');
+        return;
+      }
+      postYT('setVolume', [st.muted ? 0 : st.vol]);
+      note('⚠️ YouTube chặn bỏ qua quảng cáo từ bên ngoài khung phát — bấm nút <b>“Bỏ qua”</b> ngay trên khung video ' +
+        '(hoặc bật trình chặn quảng cáo). Quảng cáo đã được <b>tắt tiếng</b> và video sẽ tự phát tiếp nội dung.');
+    }, 1500);
+  });
+
   function updateUI(){
     btnPlay.innerHTML = (st.playing ? SVG_PAUSE : SVG_PLAY) +
       '<span class="dk-lbl"> ' + (st.playing ? 'Tạm dừng' : 'Phát') + '</span>';
@@ -8271,9 +8319,11 @@ renderStats();
     if(st.playing) document.title = '♪ ' + document.title;
     btnBack.classList.toggle('off', !seekable());
     btnFwd.classList.toggle('off', !seekable());
+    syncSkipBtn();
     if(!st.url) return;
     const p = parseMusic(st.url);
-    const badge = '<span class="dk-badge">' + ((p && p.label) || 'NHẠC NỀN') + '</span>';
+    if(!p) return;                       // link lạ: giữ nguyên dòng cảnh báo
+    const badge = '<span class="dk-badge">' + p.label + '</span>';
     const shown = st.local ? st.localName : decodeURIComponent(st.url);
     note(badge + ' ' + (st.playing ? 'Đang phát' : 'Đang dừng') + ' — <b>' + shown.replace(/</g, '&lt;') + '</b>');
     applyBoost();
@@ -8395,7 +8445,7 @@ renderStats();
     if(objUrl){ try { URL.revokeObjectURL(objUrl); } catch(e){} objUrl = ''; }
     st.local = false; st.localName = '';
     st.blobSrc = ''; st.upgradedFor = '';
-    st.url = v; st.playing = false;
+    st.url = v; st.playing = false; st.kind = ''; st.label = '';
     clearPlayer();
     if(build(true)){ st.playing = true; save(); }
     setVol(st.vol, false);
@@ -8431,13 +8481,13 @@ renderStats();
   })();
   const shortPH = () => {
     inp.placeholder = window.innerWidth < 560
-      ? 'Dán link YouTube / Spotify / TikTok / MP3…'
-      : 'Dán link YouTube · SoundCloud · Spotify · TikTok · file .mp3 để phát nhạc nền…';
+      ? 'Dán link YouTube…'
+      : 'Dán link YouTube để phát nhạc nền…';
   };
   shortPH();
   window.addEventListener('resize', shortPH);
   window.addEventListener('load', syncH);
 })();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a641b47aac73a0b0',t:'MTc5NjI5MTgyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a641b47aac73a0b0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
