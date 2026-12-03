@@ -70,7 +70,13 @@ Cách thao tác chung: bấm một quân của bạn → bấm **ô trống** đ
   - Trên điện thoại thanh tiến độ tự xuống **hàng riêng cho rộng tay kéo**.
 - **Tua tiến / tua lùi 5 hoặc 10 giây**: chọn bước tua ở ô giữa **⏪ và ⏩** (mặc định 10 giây, đổi sang 5 giây tuỳ ý — lựa chọn được ghi nhớ cho ván sau). Nút tua tự ghi số giây lên nhãn (`« 10s` / `10s »`). Tua được với **YouTube** và **file âm thanh trực tiếp (.mp3 …)**; SoundCloud/Spotify/TikTok không cho điều khiển từ bên ngoài nên hai nút tua sẽ mờ đi kèm lời nhắc.
 - **Thanh âm lượng nằm ngay ở nút loa**: bấm **🔊** để mở popup nhỏ phía trên nút, gồm thanh trượt **0–100%**, phần trăm hiện tại và 5 nút nhanh **Tắt · 25 · 50 · 75 · 100**. Icon loa đổi theo mức âm lượng (**🔇 🔈 🔉 🔊**); bấm ra ngoài hoặc **Esc** để đóng. Áp dụng cho **YouTube & file MP3** (với dịch vụ khác popup ghi rõ “Trình phát tự quản âm lượng” vì trình nhúng của họ khoá quyền can thiệp).
-- **Tự lưu** link, âm lượng, trạng thái phát và bước tua vào `localStorage` (`bga_music_v1`) — mở lại trang là có ngay; tab đang phát có tiêu đề bắt đầu bằng **♪**.
+- **⚡ Khuếch đại âm lượng 100% → 500%** (nằm ngay dưới thanh âm lượng trong popup):
+  - Thanh trượt **100% – 500%** + 4 nút nhanh **x1 · x2 · x3 · x5**. **Tổng âm lượng = âm lượng × khuếch đại**, hiện bằng số **màu vàng** ở đầu popup (ví dụ âm lượng 60% × x5 → **300%**; 100% × x5 → **500%**).
+  - Khuếch đại bằng **Web Audio GainNode** nên vượt được giới hạn 100% của trình duyệt, có thêm **bộ hạn chế đỉnh (limiter)** để lên x3–x5 mà không bị rè/chói.
+  - Áp dụng cho **file âm thanh trực tiếp** (.mp3 .m4a .wav .ogg .flac…) — gồm cả file chọn bằng nút **📁**. Với YouTube/Spotify/SoundCloud/TikTok thì **tối đa 100%** (trình nhúng của họ không cho vượt), phần khuếch đại sẽ tự mờ kèm ghi chú.
+  - Nếu link nhạc chặn CORS (ví dụ mở trang bằng `file://` rồi dán link `file://`), trình duyệt sẽ làm mất tiếng khi khuếch đại → thanh nhạc **tự phát hiện sau ~3 giây, trả về 100%** và nhắc bạn dùng nút 📁.
+- **📁 Chọn file nhạc trong máy**: bấm nút 📁 trên thanh nhạc, chọn file âm thanh bất kỳ — file được nạp dạng `blob:` nên phát offline được, **tua được** và **khuếch đại được tới 500%** mà không vướng CORS.
+- **Tự lưu** link, âm lượng, mức khuếch đại, trạng thái phát và bước tua vào `localStorage` (`bga_music_v1`) — mở lại trang là có ngay; tab đang phát có tiêu đề bắt đầu bằng **♪**.
 
 ## 🎩 Cờ Tỷ Phú — bàn gộp 76 ô (Cờ Tỷ Phú Việt Nam × Business Tour)
 Hai bàn cờ được **gộp thành một**: lấy nguyên bộ ô của **Cờ Tỷ Phú Việt Nam** (bàn giấy trong ảnh) và bổ sung toàn bộ ô – chức năng đặc trưng của **Business Tour – Board Game with Online Multiplayer**. Bàn dùng **lưới 20×20 → 76 ô**, tiền tệ **đồng (đ)**, mỗi người khởi đầu **1.500đ**, qua 🌈 Trạm khởi hành nhận **+200đ**.
