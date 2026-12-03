@@ -1106,6 +1106,9 @@ html[data-theme="light"] .bs-cover{background:rgba(240,244,255,.97)}
 .dk-vol input[type=range]{width:78px;accent-color:var(--cyan);cursor:pointer;height:32px}
 .dk-vol.off input[type=range]{opacity:.4}
 .dk-x{padding:0 9px;color:var(--muted)}
+.dk-del{padding:0 9px;font-size:14px;line-height:1;color:var(--muted)}
+.dk-del:hover{background:rgba(255,107,125,.18);border-color:var(--red);color:var(--red)}
+html[data-theme="light"] .dk-del:hover{color:#c62828}
 .dk-now{max-width:1220px;margin:0 auto;padding:0 15px 6px;font-size:10.5px;line-height:1.3;color:var(--muted);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dk-now b{color:var(--gold)}
@@ -7788,6 +7791,7 @@ renderStats();
       </div>
       <button class="dk-btn dk-file" id="dkFileBtn" title="Chọn file nhạc trong máy — khuếch đại được tới 500%">📁</button>
       <input type="file" id="dkFileInp" accept="audio/*" hidden>
+      <button class="dk-btn dk-del" id="dkClear" title="Xoá link nhạc và tắt nhạc ngay">🗑</button>
       <button class="dk-btn dk-x" id="dkClose" title="Ẩn thanh nhạc (nhạc vẫn phát)">✕</button>
     </div>
     <div class="dk-row2">
@@ -7822,7 +7826,7 @@ renderStats();
         btnBack = $i('dkBack'), btnFwd = $i('dkFwd'), selStep = $i('dkStep'), timeEl = $i('dkTime'),
         backLab = $i('dkBackLab'), fwdLab = $i('dkFwdLab'), prog = $i('dkProg'),
         boostBox = $i('dkBoostBox'), boostInp = $i('dkBoost'), boostPct = $i('dkBoostPct'), boostChips = $i('dkBoostChips'),
-        fileBtn = $i('dkFileBtn'), fileInp = $i('dkFileInp');
+        fileBtn = $i('dkFileBtn'), fileInp = $i('dkFileInp'), btnClear = $i('dkClear');
   let objUrl = '';
   const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z" fill="currentColor"/></svg>', SVG_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>';
   function stepLabels(){ if(backLab) backLab.textContent = st.step + 's'; if(fwdLab) fwdLab.textContent = st.step + 's'; }
@@ -8339,6 +8343,27 @@ renderStats();
   });
   inp.addEventListener('keydown', e => { if(e.key === 'Enter') commit(); });
 
+  /* ---- xoá link nhạc: dừng nhạc + xoá link ngay lập tức ---- */
+  btnClear.addEventListener('click', () => {
+    // 1. ngắt nhạc ngay
+    st.playing = false;
+    clearPlayer();                       // pause + gỡ audio/iframe + teardown Web Audio
+    // 2. xoá mọi dấu vết của link/file
+    if(objUrl){ try { URL.revokeObjectURL(objUrl); } catch(e){} objUrl = ''; }
+    st.url = ''; st.kind = ''; st.label = '';
+    st.local = false; st.localName = '';
+    st.blobSrc = ''; st.upgradedFor = ''; st.upgrading = false;
+    inp.value = '';
+    fileInp.value = '';
+    cur = 0; dur = 0; pendingSeekT = 0; scrubbing = false;
+    prog.value = 0; prog.style.setProperty('--pg', '0%');
+    timeEl.textContent = timeText(0);
+    popOpen(false);
+    updateUI(); updateTime(); setVol(st.vol, false);
+    note('🗑 Đã xoá link nhạc — dán link mới hoặc bấm <b>📁</b> để phát bài khác.');
+    save();
+  });
+
   /* ---- chọn file nhạc trong máy (blob → khuếch đại được tới 500%) ---- */
   fileBtn.addEventListener('click', () => fileInp.click());
   fileInp.addEventListener('change', () => {
@@ -8409,5 +8434,5 @@ renderStats();
   window.addEventListener('load', syncH);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6416e5c88aaddc5',t:'MTc5NjI4ODk1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6416e5c88aaddc5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64185e64cb809e0',t:'MTc5NjI4OTkxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64185e64cb809e0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
