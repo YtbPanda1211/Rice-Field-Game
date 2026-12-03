@@ -58,8 +58,19 @@ Cách thao tác chung: bấm một quân của bạn → bấm **ô trống** đ
 - **Nút ▲ lên đầu mục đang xem**: ghim cố định ở **góc dưới bên phải**, kích thước nhỏ gọn (34px), luôn hiển thị trên mọi màn hình và mọi giao diện. Bấm là cuộn mượt về **đầu mục bạn đang xem** (sảnh, hướng dẫn, bảng xếp hạng hay bàn đang chơi); ở sát đầu trang thì nút mờ đi cho đỡ vướng.
 - **Thanh nhạc nền** ghim ở **đáy trang**: dán link vào ô rồi bấm **▶ Phát** — nhạc phát nền và **không bị gián đoạn** khi bạn chuyển bàn chơi, đổi theme, mở hướng dẫn hay bảng xếp hạng.
 - Hỗ trợ: **YouTube** (kể cả `youtu.be`, Shorts, Live) · **SoundCloud** · **Spotify** (track/album/playlist) · **TikTok** (link video) · **file âm thanh trực tiếp** `.mp3 .m4a .ogg .wav .flac`.
-- Có **▶/⏸**, **âm lượng** (YouTube và file trực tiếp), **tắt tiếng**, **✕ ẩn thanh** (nhạc vẫn phát, hiện lại bằng nút 🎵 ở góc phải), và **tự lưu** link + âm lượng để ván sau mở lại là có ngay.
-- Link được nhận diện tự động: YouTube dùng iframe API (điều khiển được âm lượng, phát/tạm dừng), SoundCloud/Spotify/TikTok dùng trình phát nhúng chính thức.
+- Link được nhận diện tự động: YouTube dùng iframe API (điều khiển được âm lượng, phát/tạm dừng, tua), SoundCloud/Spotify/TikTok dùng trình phát nhúng chính thức.
+- **Thanh nhạc 2 hàng** cho gọn gàng:
+  - *Hàng 1*: 🎵 ô dán link · **▶ Phát / ❚❚ Tạm dừng** · **nút loa** (mở bảng âm lượng) · **✕ ẩn thanh** (nhạc vẫn phát, hiện lại bằng nút 🎵 ở góc phải).
+  - *Hàng 2*: **⏪ tua lùi · bước tua · ⏩ tua tới**, **đồng hồ `đã phát / tổng thời lượng`**, **thanh tiến độ kéo–thả**, và dòng trạng thái (nhãn dịch vụ + đang phát/dừng + link).
+- **Thanh tiến độ phát (kéo–thả tua)**: thanh mảnh nằm ngay trong thanh nhạc, phần đã phát tô màu cyan + núm tròn.
+  - **Kéo/thả núm** tới đâu nhạc nhảy tới đó; trong lúc kéo, đồng hồ hiện **vị trí đang trỏ tới** (ví dụ `0:04 / 0:06`), thả tay là nhạc tiếp tục từ đúng chỗ đó.
+  - **Bấm 1 cái** vào bất kỳ điểm nào trên thanh cũng tua tới điểm đó; trên điện thoại **chạm–giữ–kéo** bằng ngón tay.
+  - Đồng hồ dạng `đã phát / tổng thời lượng` (ví dụ `1:23 / 3:45`), tự cập nhật liên tục; khi chưa biết thời lượng thì hiện `--:--`.
+  - Thanh tự **mờ và khoá** với dịch vụ không cho đọc tiến độ từ bên ngoài (SoundCloud · Spotify · TikTok) kèm lời nhắc khi rê chuột; với YouTube thì hiện “đang chờ thời lượng” vài giây đầu rồi mới mở khoá.
+  - Trên điện thoại thanh tiến độ tự xuống **hàng riêng cho rộng tay kéo**.
+- **Tua tiến / tua lùi 5 hoặc 10 giây**: chọn bước tua ở ô giữa **⏪ và ⏩** (mặc định 10 giây, đổi sang 5 giây tuỳ ý — lựa chọn được ghi nhớ cho ván sau). Nút tua tự ghi số giây lên nhãn (`« 10s` / `10s »`). Tua được với **YouTube** và **file âm thanh trực tiếp (.mp3 …)**; SoundCloud/Spotify/TikTok không cho điều khiển từ bên ngoài nên hai nút tua sẽ mờ đi kèm lời nhắc.
+- **Thanh âm lượng nằm ngay ở nút loa**: bấm **🔊** để mở popup nhỏ phía trên nút, gồm thanh trượt **0–100%**, phần trăm hiện tại và 5 nút nhanh **Tắt · 25 · 50 · 75 · 100**. Icon loa đổi theo mức âm lượng (**🔇 🔈 🔉 🔊**); bấm ra ngoài hoặc **Esc** để đóng. Áp dụng cho **YouTube & file MP3** (với dịch vụ khác popup ghi rõ “Trình phát tự quản âm lượng” vì trình nhúng của họ khoá quyền can thiệp).
+- **Tự lưu** link, âm lượng, trạng thái phát và bước tua vào `localStorage` (`bga_music_v1`) — mở lại trang là có ngay; tab đang phát có tiêu đề bắt đầu bằng **♪**.
 
 ## 🎩 Cờ Tỷ Phú — bàn gộp 76 ô (Cờ Tỷ Phú Việt Nam × Business Tour)
 Hai bàn cờ được **gộp thành một**: lấy nguyên bộ ô của **Cờ Tỷ Phú Việt Nam** (bàn giấy trong ảnh) và bổ sung toàn bộ ô – chức năng đặc trưng của **Business Tour – Board Game with Online Multiplayer**. Bàn dùng **lưới 20×20 → 76 ô**, tiền tệ **đồng (đ)**, mỗi người khởi đầu **1.500đ**, qua 🌈 Trạm khởi hành nhận **+200đ**.
