@@ -73,8 +73,9 @@ Cách thao tác chung: bấm một quân của bạn → bấm **ô trống** đ
 - **⚡ Khuếch đại âm lượng 100% → 500%** (nằm ngay dưới thanh âm lượng trong popup):
   - Thanh trượt **100% – 500%** + 4 nút nhanh **x1 · x2 · x3 · x5**. **Tổng âm lượng = âm lượng × khuếch đại**, hiện bằng số **màu vàng** ở đầu popup (ví dụ âm lượng 60% × x5 → **300%**; 100% × x5 → **500%**).
   - Khuếch đại bằng **Web Audio GainNode** nên vượt được giới hạn 100% của trình duyệt, có thêm **bộ hạn chế đỉnh (limiter)** để lên x3–x5 mà không bị rè/chói.
-  - Áp dụng cho **file âm thanh trực tiếp** (.mp3 .m4a .wav .ogg .flac…) — gồm cả file chọn bằng nút **📁**. Với YouTube/Spotify/SoundCloud/TikTok thì **tối đa 100%** (trình nhúng của họ không cho vượt), phần khuếch đại sẽ tự mờ kèm ghi chú.
-  - Nếu link nhạc chặn CORS (ví dụ mở trang bằng `file://` rồi dán link `file://`), trình duyệt sẽ làm mất tiếng khi khuếch đại → thanh nhạc **tự phát hiện sau ~3 giây, trả về 100%** và nhắc bạn dùng nút 📁.
+  - **Áp dụng cho cả link nhạc dán vào thanh nhạc**: khi bạn bật khuếch đại trên một link `.mp3/.m4a/.wav/.ogg…`, thanh nhạc **tự tải bài hát về dưới dạng blob cùng nguồn** (giữ nguyên vị trí đang phát) rồi mới khuếch đại — nhờ vậy link từ CDN/website khác vẫn lên được **tới 500%**, không bị trình duyệt chặn CORS. Trong lúc tải hiện “⏳ Đang tải bài hát về để khuếch đại…”, xong hiện “⚡ Đã tải bài hát về máy để khuếch đại — âm lượng tổng …%”.
+  - Nếu máy chủ của link **không cho tải về** (chặn CORS): thanh nhạc báo rõ, **giữ 100%** và nhạc vẫn phát bình thường (không bị mất tiếng) — mẹo là dùng nút **📁** hoặc tải file về máy.
+  - Với **YouTube · Spotify · SoundCloud · TikTok** thì **tối đa 100%**: trình nhúng của họ khoá quyền âm lượng/âm thanh từ bên ngoài nên phần khuếch đại tự mờ kèm ghi chú. Muốn to hơn: dùng file `.mp3`/nút 📁.
 - **📁 Chọn file nhạc trong máy**: bấm nút 📁 trên thanh nhạc, chọn file âm thanh bất kỳ — file được nạp dạng `blob:` nên phát offline được, **tua được** và **khuếch đại được tới 500%** mà không vướng CORS.
 - **Tự lưu** link, âm lượng, mức khuếch đại, trạng thái phát và bước tua vào `localStorage` (`bga_music_v1`) — mở lại trang là có ngay; tab đang phát có tiêu đề bắt đầu bằng **♪**.
 
