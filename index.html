@@ -7796,9 +7796,13 @@ renderStats();
     </div>
     <div class="dk-row2">
       <button class="dk-btn dk-seek" id="dkBack" title="Tua lùi (bước tua ở giữa)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 12 20 5.9v12.2L12.2 12zM3.6 12 11.4 5.9v12.2L3.6 12z" fill="currentColor"/></svg><span id="dkBackLab">10s</span></button>
-      <select class="dk-sel" id="dkStep" title="Bước tua">
+      <select class="dk-sel" id="dkStep" title="Bước tua (5–30 giây)">
         <option value="5">5 giây</option>
         <option value="10" selected>10 giây</option>
+        <option value="15">15 giây</option>
+        <option value="20">20 giây</option>
+        <option value="25">25 giây</option>
+        <option value="30">30 giây</option>
       </select>
       <button class="dk-btn dk-seek" id="dkFwd" title="Tua tới (bước tua ở giữa)"><span id="dkFwdLab">10s</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.8 12 4 5.9v12.2L11.8 12zM20.4 12l-7.8-6.1v12.2L20.4 12z" fill="currentColor"/></svg></button>
       <span class="dk-time" id="dkTime">0:00 / --:--</span>
@@ -8332,7 +8336,7 @@ renderStats();
 
   selStep.addEventListener('change', () => {
     st.step = +selStep.value; save(); stepLabels();
-    note('⏱ Bước tua: <b>' + st.step + ' giây</b> — bấm ⏪ / ⏩ để tua.');
+    note('⏱ Bước tua: <b>' + st.step + ' giây</b> — bấm <b>«</b> / <b>»</b> hoặc kéo thanh tiến độ.');
   });
   btnClose.addEventListener('click', () => {
     dock.classList.add('hide'); btnShow.classList.add('on');
@@ -8402,7 +8406,8 @@ renderStats();
   (function restore(){
     let d = null;
     try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
-    if(d && d.step){ st.step = +d.step; selStep.value = String(st.step); }
+    const STEPS = [5, 10, 15, 20, 25, 30];
+    if(d && STEPS.indexOf(+d.step) >= 0){ st.step = +d.step; selStep.value = String(st.step); }
     if(d && typeof d.boost === 'number') st.boost = Math.max(1, Math.min(5, d.boost));
     if(d && typeof d.vol === 'number'){ st.vol = Math.max(0, Math.min(100, d.vol)); st.muted = !!d.muted; if(st.muted) st.vol = 0; }
     if(d && d.url){
@@ -8434,5 +8439,5 @@ renderStats();
   window.addEventListener('load', syncH);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64185e64cb809e0',t:'MTc5NjI4OTkxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64185e64cb809e0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
