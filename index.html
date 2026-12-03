@@ -1187,7 +1187,8 @@ html[data-theme="light"] .dk-prog::-moz-range-progress{background:#0aa2c8}
 .dk-vol{position:relative;flex:none}
 .dk-mute{width:34px;padding:0;font-size:15px;line-height:1}
 .dk-mute.off{color:var(--red);border-color:rgba(255,107,125,.45)}
-.dk-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:222px;padding:11px 12px 11px;border-radius:14px;
+.dk-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:236px;padding:11px 12px 11px;border-radius:14px;
+  max-height:calc(100vh - var(--dock-h) - 26px);overflow:auto;
   background:linear-gradient(165deg,rgba(20,26,48,.98),rgba(10,13,26,.99));
   border:1px solid var(--line-2);box-shadow:0 18px 40px rgba(0,0,0,.6);
   opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transform-origin:bottom right;
@@ -1204,6 +1205,14 @@ html[data-theme="light"] .dk-prog::-moz-range-progress{background:#0aa2c8}
   color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--line);font-family:inherit;padding:0}
 .dk-chips button:hover{background:rgba(57,230,255,.18);border-color:var(--cyan);color:#04121f}
 .dk-pop-note{margin-top:8px;font-size:9.5px;line-height:1.35;color:var(--muted)}
+.dk-boost{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.dk-boost .dk-pop-h{margin-bottom:6px}
+.dk-pop-h b.dk-over{color:var(--gold)}
+.dk-chips button.on{background:linear-gradient(135deg,#39e6ff,#4f8bff);border-color:transparent;color:#04121f;
+  box-shadow:0 4px 12px rgba(57,230,255,.3)}
+.dk-boost.off{opacity:.45}
+.dk-boost.off .dk-range,.dk-boost.off .dk-chips button{pointer-events:none}
+html[data-theme="light"] .dk-chips button.on{color:#04121f}
 html[data-theme="light"] .dk-pop{background:linear-gradient(165deg,#fff,#eef3fb)}
 html[data-theme="light"] .dk-pop:after{background:#eef3fb}
 html[data-theme="light"] .dk-pop-h{color:#16233d}
@@ -7763,9 +7772,22 @@ renderStats();
             <button type="button" data-v="75">75</button>
             <button type="button" data-v="100">100</button>
           </div>
-          <div class="dk-pop-note" id="dkVolNote">Kéo thanh để chỉnh · áp dụng cho YouTube và file MP3</div>
+          <div class="dk-boost" id="dkBoostBox">
+            <div class="dk-pop-h"><span>⚡ Khuếch đại</span><b id="dkBoostPct">x1</b></div>
+            <input type="range" class="dk-range" id="dkBoost" min="100" max="500" step="10" value="100"
+                   aria-label="Khuếch đại âm lượng (100% – 500%)">
+            <div class="dk-chips" id="dkBoostChips">
+              <button type="button" data-b="1">x1</button>
+              <button type="button" data-b="2">x2</button>
+              <button type="button" data-b="3">x3</button>
+              <button type="button" data-b="5">x5</button>
+            </div>
+          </div>
+          <div class="dk-pop-note" id="dkVolNote">Kéo thanh để chỉnh · khuếch đại tới 500% cho file âm thanh</div>
         </div>
       </div>
+      <button class="dk-btn dk-file" id="dkFileBtn" title="Chọn file nhạc trong máy — khuếch đại được tới 500%">📁</button>
+      <input type="file" id="dkFileInp" accept="audio/*" hidden>
       <button class="dk-btn dk-x" id="dkClose" title="Ẩn thanh nhạc (nhạc vẫn phát)">✕</button>
     </div>
     <div class="dk-row2">
@@ -7798,7 +7820,10 @@ renderStats();
         vol = $i('dkVol'), chips = $i('dkChips'), btnClose = $i('dkClose'), btnShow = $i('dkShow'),
         nowEl = $i('dkNow'), icEl = $i('dkIc'), toTop = $i('toTop'),
         btnBack = $i('dkBack'), btnFwd = $i('dkFwd'), selStep = $i('dkStep'), timeEl = $i('dkTime'),
-        backLab = $i('dkBackLab'), fwdLab = $i('dkFwdLab'), prog = $i('dkProg');
+        backLab = $i('dkBackLab'), fwdLab = $i('dkFwdLab'), prog = $i('dkProg'),
+        boostBox = $i('dkBoostBox'), boostInp = $i('dkBoost'), boostPct = $i('dkBoostPct'), boostChips = $i('dkBoostChips'),
+        fileBtn = $i('dkFileBtn'), fileInp = $i('dkFileInp');
+  let objUrl = '';
   const SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z" fill="currentColor"/></svg>', SVG_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>';
   function stepLabels(){ if(backLab) backLab.textContent = st.step + 's'; if(fwdLab) fwdLab.textContent = st.step + 's'; }
 
@@ -7832,11 +7857,15 @@ renderStats();
   window.addEventListener('resize', syncH);
 
   /* ---------------- TRẠNG THÁI ---------------- */
-  const st = { url: '', kind: '', label: '', vol: 60, muted: false, playing: false, step: 10 };
-  let iframeEl = null, audioEl = null, pendingResume = false, cur = 0, dur = 0;
+  const st = { url: '', kind: '', label: '', vol: 60, muted: false, playing: false, step: 10, boost: 1,
+               local: false, localName: '' };
+  let iframeEl = null, audioEl = null, pendingResume = false, cur = 0, dur = 0, pendingSeekT = 0;
+  /* chuỗi Web Audio để khuếch đại > 100% (file âm thanh trực tiếp) */
+  let actx = null, srcNode = null, gainNode = null, anaNode = null, compNode = null, chainEl = null;
 
   function save(){
-    try { localStorage.setItem(KEY, JSON.stringify({ url: st.url, vol: st.vol, muted: st.muted, playing: st.playing, step: st.step })); } catch(e){}
+    try { localStorage.setItem(KEY, JSON.stringify({ url: st.local ? '' : st.url, vol: st.vol, muted: st.muted,
+      playing: st.local ? false : st.playing, step: st.step, boost: st.boost })); } catch(e){}
   }
   function note(html){ nowEl.innerHTML = html; }
   const fmtT = t => {
@@ -7880,6 +7909,7 @@ renderStats();
     }
     m = u.match(/tiktok\.com\/(?:@[^/]+\/)?video\/(\d+)/i);
     if(m) return { kind:'tt', label:'TikTok', embed:'https://www.tiktok.com/embed/v2/' + m[1] + '?lang=vi-VN' };
+    if(/^blob:/i.test(u)) return { kind:'au', label:'Tệp trong máy', src:u };
     if(/\.(mp3|m4a|aac|ogg|oga|wav|flac|opus|weba)(\?|#|$)/i.test(u)) return { kind:'au', label:'Tệp âm thanh', src:u };
     if(/^https?:\/\//i.test(u)) return { kind:'au', label:'Liên kết trực tiếp', src:u };
     return null;
@@ -7888,6 +7918,7 @@ renderStats();
 
   /* ---------------- TRÌNH PHÁT ---------------- */
   function clearPlayer(){
+    teardownChain();
     try { if(audioEl){ audioEl.pause(); audioEl.src = ''; } } catch(e){}
     host.innerHTML = '';
     iframeEl = null; audioEl = null; cur = 0; dur = 0; scrubbing = false;
@@ -7898,19 +7929,132 @@ renderStats();
     if(!iframeEl || !iframeEl.contentWindow) return;
     try { iframeEl.contentWindow.postMessage(JSON.stringify({ event:'command', func: func, args: args || [] }), '*'); } catch(e){}
   }
+  /* ---- KHUẾCH ĐẠI (100% – 500%) — chỉ áp dụng cho file âm thanh trực tiếp ---- */
+  const boostAllowed = () => st.kind === 'au';
+  function teardownChain(){
+    try { if(srcNode) srcNode.disconnect(); } catch(e){}
+    try { if(gainNode) gainNode.disconnect(); } catch(e){}
+    try { if(anaNode) anaNode.disconnect(); } catch(e){}
+    try { if(compNode) compNode.disconnect(); } catch(e){}
+    try { if(actx && actx.state !== 'closed') actx.close(); } catch(e){}
+    actx = srcNode = gainNode = anaNode = compNode = null; chainEl = null;
+  }
+  function ensureChain(el){
+    if(!el) return false;
+    if(chainEl === el && gainNode) return true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return false;
+      actx = new AC();
+      srcNode = actx.createMediaElementSource(el);
+      gainNode = actx.createGain();
+      anaNode = actx.createAnalyser();
+      anaNode.fftSize = 512;
+      /* bộ hạn chế đỉnh: khuếch đại mạnh mà không bị rè/chói */
+      compNode = actx.createDynamicsCompressor();
+      try {
+        compNode.threshold.value = -8;
+        compNode.knee.value = 6;
+        compNode.ratio.value = 12;
+        compNode.attack.value = 0.003;
+        compNode.release.value = 0.25;
+      } catch(e){}
+      srcNode.connect(gainNode);
+      gainNode.connect(compNode);
+      compNode.connect(actx.destination);
+      gainNode.connect(anaNode);          // nhánh đo mức tín hiệu
+      chainEl = el;
+      if(actx.state === 'suspended') actx.resume().catch(() => {});
+      return true;
+    } catch(e){
+      teardownChain();
+      return false;
+    }
+  }
+  /* kiểm tra link bị CORS: khuếch đại sẽ làm mất tiếng → tự trả về 100% */
+  function watchTainted(el, startT){
+    if(!anaNode) return;
+    const buf = new Uint8Array(anaNode.fftSize);
+    let tries = 0, heard = false;
+    const iv = setInterval(() => {
+      if(chainEl !== el || !anaNode){ clearInterval(iv); return; }
+      try { anaNode.getByteTimeDomainData(buf); } catch(e){ clearInterval(iv); return; }
+      let sum = 0;
+      for(let i = 0; i < buf.length; i++){ const d = buf[i] - 128; sum += d * d; }
+      if(Math.sqrt(sum / buf.length) > 0.6) heard = true;
+      if(++tries >= 8){
+        clearInterval(iv);
+        if(!heard && !el.paused && el.currentTime > startT + 0.3) corsBlocked(el);
+      }
+    }, 250);
+  }
+  function corsBlocked(el){
+    const t = el ? el.currentTime : 0, was = st.playing;
+    st.boost = 1;
+    note('⚠️ Link này chặn khuếch đại (CORS) — đã trả âm lượng về <b>100%</b>. Bấm <b>📁</b> để chọn file nhạc trong máy: khuếch đại được tới <b>500%</b>.');
+    teardownChain();
+    if(host.contains(el)) host.removeChild(el);
+    audioEl = null;
+    pendingSeekT = t;
+    build(was);
+    setVol(st.vol, false);
+    updateBoostUI();
+  }
+  function applyBoost(){
+    if(!audioEl){ if(gainNode) gainNode.gain.value = 1; return; }
+    const b = boostAllowed() ? Math.max(1, Math.min(5, st.boost)) : 1;
+    if(b <= 1){
+      if(gainNode) gainNode.gain.value = 1;
+      return;
+    }
+    const wasNew = chainEl !== audioEl;
+    if(!ensureChain(audioEl)){ return; }
+    if(actx && actx.state === 'suspended') actx.resume().catch(() => {});
+    gainNode.gain.value = b;
+    if(wasNew) watchTainted(audioEl, audioEl.currentTime);
+  }
+  function updateBoostUI(){
+    const b = Math.round(st.boost * 100) / 100;
+    boostInp.value = Math.round(b * 100);
+    boostPct.textContent = 'x' + (b % 1 ? b.toFixed(1) : b);
+    boostPct.classList.toggle('dk-over', b > 1);
+    const eff = Math.min(500, Math.round(st.vol * b));
+    boostBox.classList.toggle('off', !boostAllowed());
+    [...boostChips.querySelectorAll('button')].forEach(btn =>
+      btn.classList.toggle('on', Math.abs(+btn.dataset.b - b) < 0.05));
+    const noteTxt = boostAllowed()
+      ? (b > 1 ? 'Đang khuếch đại <b>x' + (b % 1 ? b.toFixed(1) : b) + '</b> → tổng <b>' + eff + '%</b> · có thể méo tiếng nếu bài hát đã to'
+               : 'Kéo lên tới <b>x5</b> (500%) — chỉ dùng cho file âm thanh trực tiếp (.mp3 …)')
+      : (st.kind && st.kind !== 'au'
+          ? 'Dịch vụ này chỉ cho tối đa <b>100%</b> — khuếch đại chỉ áp dụng cho file <b>.mp3/.wav…</b>'
+          : 'Khuếch đại tới <b>500%</b> cho file âm thanh trực tiếp (.mp3 .wav .ogg…)');
+    volNote.innerHTML = noteTxt;
+  }
+  function setBoost(v, saveIt){
+    st.boost = Math.max(1, Math.min(5, Math.round(v * 10) / 10));
+    applyBoost();
+    setVol(st.vol, false);           // cập nhật % tổng + icon
+    if(saveIt !== false) save();
+  }
+
   function setVol(v, saveIt){
     st.vol = Math.max(0, Math.min(100, Math.round(v)));
     st.muted = st.vol === 0;
     vol.value = st.vol;
-    pctEl.textContent = st.vol + '%';
     const lvl = st.muted ? 0 : st.vol;
+    const b = boostAllowed() && !st.muted ? st.boost : 1;
+    const eff = Math.min(500, Math.round(lvl * b));
+    pctEl.textContent = (b > 1 ? eff + '%' : st.vol + '%');
+    pctEl.classList.toggle('dk-over', b > 1);
     btnMute.textContent = lvl === 0 ? '🔇' : lvl < 34 ? '🔈' : lvl < 67 ? '🔉' : '🔊';
     btnMute.classList.toggle('off', lvl === 0);
     if(audioEl) audioEl.volume = lvl / 100;
     if(st.kind === 'yt') postYT('setVolume', [lvl]);
-    volNote.textContent = seekable()
-      ? 'Áp dụng cho YouTube & MP3'
-      : 'Trình phát tự quản âm lượng';
+    applyBoost();
+    updateBoostUI();
+    if(b === 1 && !boostAllowed()){
+      /* giữ nguyên ghi chú của updateBoostUI */
+    }
     if(saveIt !== false) save();
   }
   function autoplayNote(){
@@ -7937,7 +8081,12 @@ renderStats();
       });
       el.addEventListener('loadedmetadata', () => {
         if(audioEl !== el) return;
-        dur = isFinite(el.duration) ? el.duration : 0; updateTime();
+        dur = isFinite(el.duration) ? el.duration : 0;
+        if(pendingSeekT){
+          try { el.currentTime = dur > 0 ? Math.min(pendingSeekT, dur - 0.5) : pendingSeekT; } catch(e){}
+          pendingSeekT = 0;
+        }
+        updateTime();
       });
       el.addEventListener('error', () => {
         if(audioEl !== el) return;
@@ -8059,8 +8208,8 @@ renderStats();
     if(!st.url) return;
     const p = parseMusic(st.url);
     const badge = '<span class="dk-badge">' + ((p && p.label) || 'NHẠC NỀN') + '</span>';
-    note(badge + ' ' + (st.playing ? 'Đang phát' : 'Đang dừng') + ' — <b>' +
-      decodeURIComponent(st.url).replace(/</g, '&lt;') + '</b>');
+    const shown = st.local ? st.localName : decodeURIComponent(st.url);
+    note(badge + ' ' + (st.playing ? 'Đang phát' : 'Đang dừng') + ' — <b>' + shown.replace(/</g, '&lt;') + '</b>');
   }
 
   /* ---------------- POPUP ÂM LƯỢNG ---------------- */
@@ -8078,6 +8227,13 @@ renderStats();
   document.addEventListener('keydown', e => { if(e.key === 'Escape') popOpen(false); });
   vol.addEventListener('input', () => setVol(+vol.value, false));
   vol.addEventListener('change', () => setVol(+vol.value));
+  boostInp.addEventListener('input', () => setBoost(+boostInp.value / 100, false));
+  boostInp.addEventListener('change', () => setBoost(+boostInp.value / 100));
+  boostChips.addEventListener('click', e => {
+    const b = e.target.closest('button[data-b]');
+    if(!b) return;
+    setBoost(+b.dataset.b);
+  });
   chips.addEventListener('click', e => {
     const b = e.target.closest('button[data-v]');
     if(!b) return;
@@ -8087,7 +8243,7 @@ renderStats();
   /* ---------------- SỰ KIỆN CHÍNH ---------------- */
   btnPlay.addEventListener('click', () => {
     const v = inp.value.trim();
-    if(v && v !== st.url){ commit(); return; }
+    if(v && v !== st.url && !(st.local && v === st.localName)){ commit(); return; }
     toggle();
   });
   btnBack.addEventListener('click', () => seekBy(-st.step));
@@ -8123,10 +8279,32 @@ renderStats();
     dock.classList.remove('hide'); btnShow.classList.remove('on'); syncH();
   });
   inp.addEventListener('keydown', e => { if(e.key === 'Enter') commit(); });
+
+  /* ---- chọn file nhạc trong máy (blob → khuếch đại được tới 500%) ---- */
+  fileBtn.addEventListener('click', () => fileInp.click());
+  fileInp.addEventListener('change', () => {
+    const f = fileInp.files && fileInp.files[0];
+    fileInp.value = '';
+    if(!f) return;
+    if(objUrl){ try { URL.revokeObjectURL(objUrl); } catch(e){} }
+    objUrl = URL.createObjectURL(f);
+    st.local = true; st.localName = f.name;
+    st.url = objUrl; st.kind = 'au'; st.label = 'Tệp trong máy'; st.playing = false;
+    inp.value = f.name;
+    clearPlayer();
+    if(build(true)){ st.playing = true; save(); }
+    setVol(st.vol, false);
+    updateUI();
+    note('<span class="dk-badge">📁 ' + f.name.replace(/</g, '&lt;') + '</span> Đang phát từ máy — khuếch đại được tới <b>500%</b>');
+  });
+
   function commit(){
     const v = inp.value.trim();
     if(!v) return;
+    if(st.local && v === st.localName){ play(); return; }
     if(v === st.url){ play(); return; }
+    if(objUrl){ try { URL.revokeObjectURL(objUrl); } catch(e){} objUrl = ''; }
+    st.local = false; st.localName = '';
     st.url = v; st.playing = false;
     clearPlayer();
     if(build(true)){ st.playing = true; save(); }
@@ -8139,6 +8317,7 @@ renderStats();
     let d = null;
     try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
     if(d && d.step){ st.step = +d.step; selStep.value = String(st.step); }
+    if(d && typeof d.boost === 'number') st.boost = Math.max(1, Math.min(5, d.boost));
     if(d && d.url){
       st.url = d.url;
       inp.value = d.url;
@@ -8170,5 +8349,5 @@ renderStats();
   window.addEventListener('load', syncH);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6403e23199bdda0',t:'MTc5NjI3NjQ5MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6403e23199bdda0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a641632c3a5bcf3c',t:'MTc5NjI4ODQ5Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a641632c3a5bcf3c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
