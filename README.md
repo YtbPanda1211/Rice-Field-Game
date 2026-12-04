@@ -1,13 +1,13 @@
 # 🎲 RF Boardgame
 
-Sảnh board game giải trí + **trò chơi dân gian Việt Nam** chạy hoàn toàn trong trình duyệt — **1 file HTML duy nhất**, không cần mạng, không cần cài đặt, không cần server.
+Sảnh board game giải trí + **5 trò chơi dân gian Việt Nam** chạy hoàn toàn trong trình duyệt — **1 file HTML duy nhất**, không cần mạng, không cần cài đặt, không cần server.
 
 ## Cách dùng
 Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firefox / Edge).
 
 ---
 
-## 20 bàn chơi
+## 19 bàn chơi
 
 ### Cờ & bàn cờ chiến thuật
 | # | Trò chơi | Chế độ | Ghi chú |
@@ -35,26 +35,26 @@ Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firef
 | 13 | 🚢 **Đấu Tàu Chiến** | vs Máy / 2 người | Lưới 8×8, hạm đội 4 tàu, bắn toạ độ; chế độ 2 người có màn che chuyền máy |
 | 14 | 🐍 **Rắn & Thang** | vs Máy / 2 người | Xúc xắc có animation, 3 sơ đồ bàn theo độ khó |
 
-### 🇻🇳 Trò chơi dân gian Việt Nam (2D ⇄ 3D + phóng to/thu nhỏ)
+### 🇻🇳 Trò chơi dân gian Việt Nam (5 trò, phóng to/thu nhỏ)
 | # | Trò chơi | Chế độ | Ghi chú |
 |---|----------|--------|---------|
-| 15 | 🌰 **Ô Ăn Quan** | vs Máy / 2 người | Bàn **12 ô** (10 ô dân 5 quân + 2 ô quan 10 điểm): rải quân, bốc tiếp khi ô kế còn quân, **ăn quân qua ô trống**, ăn quan, chuỗi ăn liên tiếp. Chọn **chiều rải** trái/phải; máy mô phỏng cả 2 chiều trước khi đi |
-| 16 | 🎲 **Bầu Cua Tôm Cá** | 1 người (đặt cược) | **3 xúc xắc khối lập phương 3D** xoay thật (6 mặt Bầu · Cua · Tôm · Cá · Gà · Nai), chíp 50–500đ, vốn 2.000đ, 10 ván; con vật ra n lần trả **cược × n**. Mục tiêu lãi theo độ khó |
-| 17 | 🪶 **Đá Cầu** | vs Máy / 2 người | Cầu rơi theo trọng lực, bấm **ĐÁ** (hoặc Space) đúng nhịp — vòng sáng dưới sân báo thời điểm đá đẹp; chuỗi cú đá, 3 mạng, mục tiêu 8/15/25 cú |
-| 18 | 🪢 **Kéo Co** | vs Máy | Bấm **KÉO** liên tục để kéo dây qua vạch **+100**; máy kéo 1,4 / 2,3 / 3,3 lần mỗi giây theo độ khó. Có cột “thế trận” theo dõi dây |
-| 19 | 🎋 **Nhảy Sạp** | vs Máy / 2 người | Sạp đập **mở – đóng** theo nhịp nhanh dần; bước đúng lúc sạp mở, sạp đóng mà bước là **kẹp chân** (3 mạng) |
-| 20 | 🎯 **Ném Còn** | vs Máy / 2 người | Ném còn xuyên **vòng trên cây cột**: canh thanh lực ở **giữa (≈50%)**; lệch < 9% là trúng, < 4% là xuyên vòng hoàn hảo. 5 lượt/ván |
+| 15 | 🌰 **Ô Ăn Quan** | vs Máy / 2 người | Bàn **chuẩn dân gian: 10 ô dân (5 quân/ô) + 2 ô quan bán nguyệt** (1 quan = 10 điểm). Bốc cả ô rải **mỗi ô 1 quân** (rải vào cả ô quan), ô kế còn quân thì **bốc tiếp**; ô quan chỉ bốc **1 dân**; ăn khi **ô kế trống + ô sau có quân**, **ăn liên hoàn** qua các ô trống; gặp **ô quan rỗng / 2 ô trống** thì **mất lượt**; **quan non** (< 5 quân) không được ăn; hết quan → **thu quân**, thiếu quân thì **chiếu / vay 5 dân**. Chọn chiều rải trái/phải, AI 3 mức |
+| 16 | 🎲 **Bầu Cua Tôm Cá** | 1 người (đặt cược) | **3 xúc xắc 2D lăn tại chỗ** (mặt đổi liên tục rồi dừng ở kết quả thật): Bầu · Cua · Tôm · Cá · Gà · Nai. Chíp 50–500đ, vốn 2.000đ, 10 ván; con vật ra n lần trả **cược × n**. Mục tiêu lãi theo độ khó |
+| 17 | 🪢 **Kéo Co** | vs Máy | Bấm **KÉO** liên tục kéo dây qua vạch **+100** trước khi **hết giờ**; máy kéo **0,9 / 2,0 / 3,1** đơn vị mỗi giây và thời gian **34 / 27 / 21 giây** theo độ khó. Có cột “thế trận” và đồng hồ đếm ngược |
+| 18 | 🎋 **Nhảy Sạp** | vs Máy / 2 người | **Đúng mô hình dân gian**: **2 sạp cái** tre song song + các **cặp sạp con** gác ngang (5/7/9 cặp theo độ khó), mỗi cặp 2 người cầm gõ. Nhịp **4/4: 3 lần XÒE – 1 lần DẬP** (`tùng… cắc cắc tùng`), **nhanh dần** khi vào sâu. Đặt chân đúng nhịp **xòe**, **mỗi nhịp chỉ bước 1 lần**; sạp **dập** mà chân còn trong là **bị kẹp** (3 mạng). Dải đèn XÒE/DẬP + chữ “SẠP XÒE — BƯỚC NGAY” / “SẬP — ĐỪNG BƯỚC” |
+| 19 | 🎯 **Ném Còn** | vs Máy / 2 người | Ném còn xuyên **vòng trên cây cột**. **Thanh lực màu xanh tự chạy qua lại** (không cần giữ) — bấm khi lực nằm trong vùng vàng giữa (≈50%). Vùng trúng hẹp dần theo độ khó: **±15% / ±9,5% / ±6%**, tốc độ chạy **58 / 104 / 168 %-giây**. Vẫn giữ **2D ⇄ 3D**. 5 lượt/ván |
 
-**Khung nhìn 2D ⇄ 3D + zoom dùng chung cho cả 6 trò dân gian**
-- Thanh dưới bàn có **🗺 2D / 🧊 3D**, **－ · % · ＋**, **⤢** (về vừa khung) và dòng gợi ý thao tác.
-- **2D**: bàn phẳng, nhìn thẳng, chữ và số rõ nhất.
-- **3D**: cả bàn nghiêng như sa bàn (`rotateX/rotateZ` + perspective), các khối có **bóng đổ và độ dày**; riêng **Bầu Cua** là **xúc xắc khối 6 mặt** quay thật, **Đá Cầu** là quả cầu có **3 lông** dựng đứng, **Ném Còn** có vòng cột dày nghiêng.
-- **Phóng to/thu nhỏ tuỳ ý 45% – 300%**: nút **＋ －**, **Ctrl/⌘ + lăn chuột**, **chụm 2 ngón** trên điện thoại; **kéo** (hoặc vuốt) để **dịch chuyển** bàn khi đã zoom; **⤢** hoặc **nháy đúp** để về vừa khung.
-- Khung nhìn **tự canh vừa** (kể cả khi nghiêng 3D) nên bàn không bị cắt; trên điện thoại 420px không tràn ngang.
-- Bấm trong bàn vẫn chính xác khi đang nghiêng 3D — vùng bấm đi theo đúng hình đã nghiêng.
-- **Nút hành động nổi ngay trên bàn** (góc dưới bên phải): **▶ BẮT ĐẦU ĐÁ** · **▶ BẮT ĐẦU KÉO** → **💪 KÉO!** · **▶ BẮT ĐẦU BƯỚC** → **👣 BƯỚC** · **🎯 NÉM CÒN** · **🎲 LẮC XÚC XẮC**. Nút nằm trong khung bàn nên **chơi được ngay trên điện thoại** mà không phải cuộn xuống bảng bên; nút nhấp nháy khi đang chờ bắt đầu.
-- **Bấm vào giữa sân cũng chơi**: chạm/kích vào bàn = đá cầu, kéo co, bước sạp hoặc ném còn (phím **Space** cũng vậy). Bàn không còn "đứng im như ảnh": quả cầu **bồng bềnh** khi chờ, thanh lực **tự chạy** ở Ném Còn, ô còn quân của bạn ở Ô Ăn Quan **phát sáng**.
-- Bàn được **canh giữa tuyệt đối** và **tự vừa khung** — không còn hiện tượng lệch phải hay cắt mất ô ngoài cùng.
+**Khung nhìn dùng chung cho cả 5 trò (`folkStage`)**
+- Thanh dưới bàn có **－ · % · ＋**, **⤢** (về vừa khung) và dòng gợi ý thao tác. **Ném Còn** có thêm **🗺 2D / 🧊 3D**; 4 trò còn lại **chỉ 2D** nên nút 2D/3D đã được bỏ (`noToggle`).
+- **Phóng to/thu nhỏ tuỳ ý 22% – 300%**: nút **＋ －**, **Ctrl/⌘ + lăn chuột**, **chụm 2 ngón** trên điện thoại; **kéo** (hoặc vuốt) để **dịch chuyển** bàn khi đã zoom; **⤢** hoặc **nháy đúp** để về vừa khung.
+- Khung nhìn **tự canh vừa** nên bàn không bị cắt; trên điện thoại 420px không tràn ngang.
+- **Nút hành động nổi ngay trên bàn** (góc dưới bên phải): **▶ BẮT ĐẦU KÉO** → **💪 KÉO!** · **▶ VÀO SẠP** → **👣 BƯỚC** · **🎯 NÉM CÒN** · **🎲 LẮC XÚC XẮC**. Nút nằm trong khung bàn nên **chơi được ngay trên điện thoại** mà không phải cuộn xuống bảng bên; nút nhấp nháy khi đang chờ bắt đầu.
+- **Bấm vào giữa sân cũng chơi**: chạm/kích vào bàn = kéo co, bước sạp hoặc ném còn (phím **Space** cũng vậy). Bàn không “đứng im như ảnh”: thanh lực **tự chạy** ở Ném Còn, sạp **gõ nhịp liên tục** ở Nhảy Sạp, ô còn quân của bạn ở Ô Ăn Quan **phát sáng**.
+- Bàn được **canh giữa tuyệt đối** và **tự vừa khung** (thu nhỏ tới 22%).
+- **Trên điện thoại**, bàn Ô Ăn Quan xếp **2 hàng 6 ô** (hàng dưới đảo chiều để vẫn đúng **vòng khép kín**, 2 ô quan nằm cùng một đầu) — ô rộng ~46px, dễ chạm; Nhảy Sạp được nới khung cao 398px để dàn sạp không bị thu nhỏ.
+- **Mọi cú chạm đều có phản hồi**: một **gợn sóng cyan** lan ra ngay tại điểm chạm, nên không bao giờ rơi vào trạng thái “bấm mà im lặng”.
+- **Nếu trình duyệt gặp lỗi JS**, một **thanh đỏ ở đầu trang** hiện nguyên thông báo lỗi (thay vì im lặng) để báo lại.
+- Nhãn **“bản v2”** ở dòng mô tả sảnh giúp kiểm tra bạn đang mở đúng bản mới.
 
 ## 3 độ khó
 Mỗi bàn có thanh **Dễ · Vừa · Khó**. Độ khó thay đổi thật:
@@ -148,11 +148,11 @@ Nút ☀️ / 🌙 / ⚡ trên thanh tiêu đề: **Sáng – Tối – Neon**. 
 ## Bảng xếp hạng (🏆 Xếp hạng)
 - 4 thẻ tổng quan: **cấp bậc**, tổng số ván, **tỉ lệ thắng**, số game đã thử.
 - Bảng thành tích **theo từng bàn chơi**: ván / thắng / thua / hoà / tỉ lệ (thanh %).
-- **Kỷ lục cá nhân**: Lật Thẻ ít lượt nhất & nhanh nhất, Rắn & Thang ít lượt lắc nhất, Dò Mìn thời gian nhanh nhất, Rút Gỗ rút được nhiều thanh nhất, **Đá Cầu nhiều cú đá nhất**.
+- **Kỷ lục cá nhân**: Lật Thẻ ít lượt nhất & nhanh nhất, Rắn & Thang ít lượt lắc nhất, Dò Mìn thời gian nhanh nhất, Rút Gỗ rút được nhiều thanh nhất, **Nhảy Sạp qua nhiều cặp sạp nhất**.
 - 5 cấp bậc: 🌱 Tân binh (0) → 🎯 Nghiệp dư (100) → ⚔️ Cao thủ (300) → 🥇 Kiện tướng (700) → 👑 Đại kiện tướng (1500).
 
 ## Hướng dẫn chơi
-- **📖 Hướng dẫn** trên thanh tiêu đề: trang hướng dẫn đầy đủ cho cả 20 game (luật, điều khiển, mẹo, giải thích độ khó).
+- **📖 Hướng dẫn** trên thanh tiêu đề: trang hướng dẫn đầy đủ cho cả 19 game (luật, điều khiển, mẹo, giải thích độ khó).
 - **❓ Cách chơi** trong mỗi bàn: bảng tóm tắt luật ngay tại chỗ.
 
 ## Tính năng chung
@@ -174,7 +174,7 @@ boardgame/index.html
     ├── Router (sảnh ↔ bàn chơi) + render thẻ game
     ├── Hạ tầng: theme, chế độ chơi, độ khó, bảng xếp hạng, hướng dẫn
     ├── 17 khối game cổ điển — mỗi khối là <script> riêng
-    └── 1 khối trò chơi dân gian: khung nhìn 2D/3D + zoom dùng chung (`folkStage`) rồi 6 game (Ô Ăn Quan, Bầu Cua, Đá Cầu, Kéo Co, Nhảy Sạp, Ném Còn)
+    └── 1 khối trò chơi dân gian: khung nhìn 2D/3D + zoom dùng chung (`folkStage`) rồi 5 game (Ô Ăn Quan, Bầu Cua, Kéo Co, Nhảy Sạp, Ném Còn)
 ```
 
 **Thêm game mới:** khai báo một entry trong mảng `GAMES` (kèm `GUIDES` nếu muốn có hướng dẫn) rồi viết `GAME_IMPL.<key> = { mount(board, side){ ... return teardown; } }`.
