@@ -1236,11 +1236,22 @@ html[data-theme="light"] .dk-time{color:#0a6f8c;background:rgba(57,180,255,.14)}
 .vg-scene{position:relative;width:100%;height:470px;display:grid;place-items:center;perspective:1500px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:16px;background:radial-gradient(120% 100% at 50% 0%,rgba(57,230,255,.07),transparent 60%),rgba(6,10,22,.35)}
 .vg-scene:active{cursor:grabbing}
 .vg-scene.is3d{background:radial-gradient(120% 100% at 50% 0%,rgba(143,123,255,.12),transparent 62%),rgba(6,10,22,.45)}
-.vg-world{position:relative;transform-style:flat;transform-origin:50% 50%;will-change:transform;transition:transform .12s ease-out}
+.vg-world{position:absolute;left:50%;top:50%;transform-style:flat;transform-origin:50% 50%;will-change:transform;transition:transform .12s ease-out}
 .vg-bar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:8px 4px 2px}
 .vg-bar .btn.sm{min-width:34px}
 .vg-zoom{min-width:50px;text-align:center;font-size:11.5px;font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums;letter-spacing:.4px}
 .vg-hint{font-size:11.4px;color:var(--muted);max-width:100%;text-align:center;line-height:1.4}
+.vg-fab{position:absolute;right:14px;bottom:14px;z-index:6;border:0;cursor:pointer;font-family:inherit;
+  font-size:14.5px;font-weight:900;letter-spacing:.4px;color:#07131a;padding:13px 20px;border-radius:14px;
+  background:linear-gradient(120deg,#5cf0a8,#39e6ff);box-shadow:0 12px 26px -10px rgba(57,230,255,.95),0 4px 0 #1a9ab0;
+  transition:transform .1s ease,box-shadow .15s ease;animation:vgPulse 1.9s ease-in-out infinite}
+.vg-fab:hover{transform:translateY(-2px)}
+.vg-fab:active{transform:translateY(2px);box-shadow:0 6px 16px -10px rgba(57,230,255,.9),0 2px 0 #1a9ab0}
+.vg-fab.hot{background:linear-gradient(120deg,#ffce5c,#ff9f5c);box-shadow:0 12px 26px -10px rgba(255,206,92,.95),0 4px 0 #b8752a}
+@keyframes vgPulse{0%,100%{box-shadow:0 12px 26px -10px rgba(57,230,255,.75),0 4px 0 #1a9ab0}50%{box-shadow:0 12px 34px -6px rgba(57,230,255,1),0 4px 0 #1a9ab0}}
+.vg-scene.has-fab .vg-plate{margin-bottom:46px}
+.vg-scene .vg-piece{cursor:pointer}
+.vg-scene .vg-piece:hover{filter:brightness(1.08)}
 .vg-plate{position:relative;border-radius:18px;padding:14px;background:linear-gradient(160deg,#2a3350,#151b30);border:1px solid var(--line-2);box-shadow:0 18px 40px rgba(0,0,0,.45);transform-style:flat}
 .vg-scene.is3d .vg-plate{background:linear-gradient(160deg,#303b5e,#171d33);box-shadow:0 34px 54px rgba(0,0,0,.55),0 9px 0 #0e1424,0 13px 0 #0a0f1c}
 html[data-theme="light"] .vg-plate{background:linear-gradient(160deg,#f2f6fd,#dde6f6);border-color:#c3cee4}
@@ -1257,6 +1268,9 @@ html[data-theme="light"] .vg-hint{color:#5a6b96}
 .oq-row{display:flex;gap:6px;align-items:stretch;justify-content:center}
 .oq-cell{position:relative;width:70px;height:92px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;cursor:pointer;background:linear-gradient(180deg,#3b4a70,#212a45);border:1px solid #4c5d88;transition:transform .12s ease,box-shadow .16s ease,border-color .16s}
 .oq-cell:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.oq-cell.pickable{box-shadow:0 0 0 1px rgba(57,230,255,.55),0 0 18px -4px rgba(57,230,255,.65);animation:oqGlow 2s ease-in-out infinite}
+.oq-cell.side1.pickable{box-shadow:0 0 0 1px rgba(255,79,216,.55),0 0 18px -4px rgba(255,79,216,.6);animation:none}
+@keyframes oqGlow{0%,100%{box-shadow:0 0 0 1px rgba(57,230,255,.45),0 0 14px -6px rgba(57,230,255,.5)}50%{box-shadow:0 0 0 1px rgba(57,230,255,.85),0 0 22px -2px rgba(57,230,255,.85)}}
 .oq-cell.side1{background:linear-gradient(180deg,#4a3351,#2a1c30);border-color:#6a4a75}
 .oq-cell.quan{width:86px;height:108px;border-radius:50% 50% 14px 14px;background:linear-gradient(180deg,#8a6a1f,#4a3510);border-color:#d9b25a}
 .oq-num{font-size:14px;font-weight:900;color:#eef3ff;font-variant-numeric:tabular-nums}
@@ -1322,6 +1336,8 @@ html[data-theme="light"] .bc-name{color:#4d5878}
 .vg-scene.is3d .dc-base{box-shadow:0 8px 14px rgba(0,0,0,.55)}
 .dc-ground{position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(180deg,rgba(92,240,168,.14),rgba(92,240,168,.05));border-top:2px solid rgba(92,240,168,.4)}
 .dc-kick{position:absolute;left:50%;bottom:30px;width:64px;height:10px;margin-left:-32px;border-radius:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);transition:background .12s,box-shadow .12s}
+.dc-shuttle.idle{animation:dcBob 1.8s ease-in-out infinite}
+@keyframes dcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 .dc-kick.hot{background:rgba(92,240,168,.55);box-shadow:0 0 22px rgba(92,240,168,.85);border-color:rgba(92,240,168,.9)}
 .vg-scene.is3d .dc-kick{transform:translateZ(10px);box-shadow:0 10px 0 rgba(0,0,0,.35)}
 
@@ -1343,11 +1359,15 @@ html[data-theme="light"] .kc-plate{background:linear-gradient(160deg,#f7efdd,#e8
 /* ====== 5) NHẢY SẠP ====== */
 .ns-plate{padding:18px}
 .ns-yard{position:relative;width:440px;height:250px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,rgba(92,240,168,.16),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.16))}
-.ns-pole{position:absolute;bottom:28px;width:22px;height:190px;border-radius:9px;background:linear-gradient(180deg,#e0c58a,#b98f3f);box-shadow:inset -6px 0 0 rgba(0,0,0,.22),0 10px 18px rgba(0,0,0,.4);transition:transform .16s ease,background .2s}
-.ns-pole.left{left:calc(50% - 90px)}
-.ns-pole.right{left:calc(50% + 68px)}
-.ns-dancer{position:absolute;left:50%;bottom:34px;margin-left:-19px;font-size:38px;line-height:1;transition:transform .16s ease;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
-.ns-dancer.jump{transform:translateY(-16px) scale(1.06)}
+.ns-pole{position:absolute;left:70px;right:70px;height:20px;border-radius:10px;
+  background:linear-gradient(180deg,#f0dda8,#c39a4c 60%,#9a7530);
+  background-image:repeating-linear-gradient(90deg,rgba(120,80,20,.28) 0 3px,transparent 3px 46px),linear-gradient(180deg,#f0dda8,#c39a4c 60%,#9a7530);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),inset 0 3px 0 rgba(255,255,255,.35),0 10px 20px rgba(0,0,0,.45);
+  transition:transform .16s ease,background-image .2s}
+.ns-pole.left{bottom:104px}
+.ns-pole.right{bottom:62px}
+.ns-dancer{position:absolute;left:50%;bottom:74px;margin-left:-23px;font-size:46px;line-height:1;transition:transform .16s ease;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.ns-dancer.jump{transform:translateY(-22px) scale(1.06)}
 .ns-phase{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11.5px;font-weight:900;letter-spacing:1.4px;color:#ff9d9d}
 .ns-phase.open{color:#7ef2b4}
 
@@ -7163,7 +7183,7 @@ function folkStage(host, opts){
 
   function apply(){
     const t = mode === '3d' ? tilt : 0, r = mode === '3d' ? rz : 0;
-    world.style.transform = 'translate3d(' + panX + 'px,' + panY + 'px,0) scale(' + zoom + ') rotateX(' + t + 'deg) rotateZ(' + r + 'deg)';
+    world.style.transform = 'translate(-50%,-50%) translate3d(' + panX + 'px,' + panY + 'px,0) scale(' + zoom + ') rotateX(' + t + 'deg) rotateZ(' + r + 'deg)';
     scene.classList.toggle('is3d', mode === '3d');
     lbl.textContent = Math.round(zoom * 100) + '%';
     bTog.textContent = mode === '3d' ? '🧊 3D' : '🗺 2D';
@@ -7184,6 +7204,7 @@ function folkStage(host, opts){
     if(touched) return;
     const sw = scene.clientWidth - 26, sh = scene.clientHeight - 26;
     const w = world.scrollWidth || world.offsetWidth, h = world.scrollHeight || world.offsetHeight;
+    if(!w || !h) return;
     if(!w || !h || !sw || !sh) return;
     const k3 = mode === '3d' ? .78 : 1;            /* 3D nghiêng nên phình ra: bù lại */
     const z = Math.min(1.35, (sw / w) * k3, (sh / h) * k3);
@@ -7238,6 +7259,14 @@ function folkStage(host, opts){
   }, { passive: false });
   scene.addEventListener('dblclick', () => { resetView(); });
 
+  if(opts.onTap){
+    scene.addEventListener('click', e => {
+      if(moved) return;
+      if(e.target.closest('.vg-fab')) return;
+      opts.onTap(e);
+    });
+  }
+
   const onResize = () => { if(!touched) fit(); };
   window.addEventListener('resize', onResize);
 
@@ -7249,6 +7278,16 @@ function folkStage(host, opts){
     mode: () => mode,
     destroy(){ window.removeEventListener('resize', onResize); ptrs.clear(); }
   };
+}
+
+/* nút hành động nổi ngay trên bàn (điện thoại khỏi phải cuộn xuống bảng bên) */
+function folkFab(view, label, fn){
+  const b = el('button', 'vg-fab', label);
+  b.type = 'button';
+  b.addEventListener('click', e => { e.stopPropagation(); fn(); });
+  view.scene.appendChild(b);
+  view.scene.classList.add('has-fab');
+  return b;
 }
 
 /* =========================================================
@@ -7323,7 +7362,8 @@ GAME_IMPL.oquan = {
       cells = [];
       const row = el('div', 'oq-row');
       for(let i = 0; i < N; i++){
-        const c = el('div', 'vg-piece oq-cell' + (isQ(i) ? ' quan' : '') + (ownSide(i, 0) ? ' side0' : '') + (ownSide(i, 1) ? ' side1' : ''));
+        const pickable = !over && ownSide(i, turn) && slots[i] > 0;
+        const c = el('div', 'vg-piece oq-cell' + (isQ(i) ? ' quan' : '') + (ownSide(i, 0) ? ' side0' : '') + (ownSide(i, 1) ? ' side1' : '') + (pickable ? ' pickable' : ''));
         const num = el('div', 'oq-num', slots[i] > 0 ? String(slots[i]) : '');
         const dots = el('div', 'oq-dots');
         const dotMax = isQ(i) ? 1 : Math.min(slots[i], 10);
@@ -7576,7 +7616,8 @@ GAME_IMPL.baucua = {
       buildBoard(); setTurn('Đặt cược rồi bấm 🎲 Lắc xúc xắc', 'var(--cyan)');
     }
 
-    view = folkStage(board, { hint: 'Bấm con vật để đặt cược · 🎲 lắc 3 xúc xắc · 2D ⇄ 3D xúc xắc khối' });
+    view = folkStage(board, { hint: 'Bấm con vật để đặt cược rồi bấm 🎲 LẮC · 2D ⇄ 3D xúc xắc khối' });
+    folkFab(view, '🎲 LẮC XÚC XẮC', () => roll());
     plate = el('div', 'vg-plate bc-plate');
     view.world.appendChild(plate);
 
@@ -7618,7 +7659,7 @@ GAME_IMPL.dacau = {
   mount(board, side){
     const TARGET = { easy: 8, normal: 15, hard: 25 };
     let y = 60, vy = 0, running = false, score = 0, lives = 3, turn = 0, combo = 0, raf = 0, last = 0;
-    let view, shuttleEl, kickEl, turnEl, statEl, scoreEls, over = false;
+    let view, shuttleEl, kickEl, turnEl, statEl, scoreEls, fab = null, over = false;
     const pvp = () => getMode('dacau') === 'pvp';
     const names = ['Người 1', 'Người 2'];
     let pScore = [0, 0];
@@ -7646,6 +7687,7 @@ GAME_IMPL.dacau = {
     function paint(){
       const h = 300;
       shuttleEl.style.bottom = (24 + (y / 100) * (h - 60)) + 'px';
+      shuttleEl.classList.toggle('idle', !running);
       kickEl.classList.toggle('hot', y < 26);
       if(scoreEls){
         if(pvp()){ scoreEls[0].textContent = pScore[0] + ' cú'; scoreEls[1].textContent = pScore[1] + ' cú'; }
@@ -7674,6 +7716,7 @@ GAME_IMPL.dacau = {
       if(running) return;
       running = true; y = 62; vy = 40; last = performance.now();
       raf = requestAnimationFrame(loop);
+      if(fab){ fab.textContent = '👟 ĐÁ CẦU'; fab.classList.remove('hot'); }
       setTurn('Bấm 👟 ĐÁ (hoặc Space) khi cầu gần chân!', 'var(--cyan)');
     }
     function kick(){
@@ -7732,7 +7775,8 @@ GAME_IMPL.dacau = {
       setTurn('Bấm 👟 ĐÁ (hoặc Space) để bắt đầu', 'var(--cyan)');
     }
 
-    view = folkStage(board, { tilt: -13, rz: -1.5, hint: 'Bấm nút 👟 ĐÁ hoặc phím Space đúng lúc cầu xuống thấp · 2D ⇄ 3D' });
+    view = folkStage(board, { tilt: -13, rz: -1.5, onTap: () => kick(), hint: 'Bấm vào sân / nút 👟 ĐÁ hoặc phím Space khi cầu xuống thấp' });
+    fab = folkFab(view, '▶ BẮT ĐẦU ĐÁ', () => kick());
     side.innerHTML = '';
     turnEl = turnBox('Bấm 👟 ĐÁ để bắt đầu', 'var(--cyan)');
     side.appendChild(turnEl);
@@ -7779,7 +7823,7 @@ GAME_IMPL.keoco = {
     const AI_RATE = { easy: 1.4, normal: 2.3, hard: 3.3 };
     const TUG = 1.5;
     let pos = 0, running = false, over = false, power = 0, raf = 0, last = 0, pulls = 0;
-    let view, ropeEl, markEl, teamEls = [], turnEl, statEl, barEl;
+    let view, ropeEl, markEl, teamEls = [], turnEl, statEl, barEl, fab = null;
 
     function setTurn(t, c){ if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c + ';box-shadow:0 0 12px ' + c + '"></span><span>' + t + '</span>'; }
 
@@ -7836,6 +7880,7 @@ GAME_IMPL.keoco = {
     function start(){
       running = true; over = false; last = performance.now();
       raf = requestAnimationFrame(tick);
+      if(fab){ fab.textContent = '💪 KÉO!'; fab.classList.remove('hot'); }
       setTurn('Bấm 💪 KÉO (hoặc Space) thật nhanh!', 'var(--cyan)');
     }
     function finish(res){
@@ -7857,7 +7902,8 @@ GAME_IMPL.keoco = {
       setTurn('Bấm 💪 KÉO (hoặc Space) để bắt đầu', 'var(--cyan)');
     }
 
-    view = folkStage(board, { h: 360, hint: 'Bấm liên tục để kéo · Space cũng được · 2D ⇄ 3D' });
+    view = folkStage(board, { h: 360, onTap: () => pull(), hint: 'Bấm vào sân / nút 💪 KÉO liên tục · Space cũng được' });
+    fab = folkFab(view, '▶ BẮT ĐẦU KÉO', () => pull());
     side.innerHTML = '';
     turnEl = turnBox('Bấm 💪 KÉO để bắt đầu', 'var(--cyan)');
     side.appendChild(turnEl);
@@ -7895,7 +7941,7 @@ GAME_IMPL.nhaysap = {
   mount(board, side){
     const SPEED = { easy: 1200, normal: 900, hard: 620 };
     let open = false, running = false, over = false, steps = 0, lives = 3, timer = 0, closeT = 0, turn = 0, pSteps = [0, 0];
-    let view, polesEl, dancerEl, turnEl, statEl, scoreEls, phaseEl;
+    let view, polesEl, dancerEl, turnEl, statEl, scoreEls, phaseEl, fab = null;
     const pvp = () => getMode('nhaysap') === 'pvp';
     const names = ['Người 1', 'Người 2'];
 
@@ -7917,9 +7963,10 @@ GAME_IMPL.nhaysap = {
     }
     function paint(){
       if(polesEl){
-        polesEl.left.style.transform = open ? 'translateX(-70px)' : 'translateX(0)';
-        polesEl.right.style.transform = open ? 'translateX(70px)' : 'translateX(0)';
-        polesEl.left.style.background = polesEl.right.style.background = open ? 'linear-gradient(180deg,#a8e063,#56ab2f)' : 'linear-gradient(180deg,#e0c58a,#b98f3f)';
+        polesEl.left.style.transform = open ? 'translateY(-46px)' : 'translateY(0)';
+        polesEl.right.style.transform = 'translateY(0)';
+        const g = open ? 'linear-gradient(180deg,#b8f07a,#5fbe35 60%,#3f8f22)' : 'linear-gradient(180deg,#f0dda8,#c39a4c 60%,#9a7530)';
+        polesEl.left.style.backgroundImage = polesEl.right.style.backgroundImage = g;
       }
       if(dancerEl) dancerEl.classList.toggle('jump', open);
       if(phaseEl){ phaseEl.textContent = open ? 'MỞ — BƯỚC NGAY!' : 'ĐÓNG'; phaseEl.className = 'ns-phase' + (open ? ' open' : ''); }
@@ -7945,6 +7992,7 @@ GAME_IMPL.nhaysap = {
       if(running) return;
       running = true; over = false;
       cycle();
+      if(fab){ fab.textContent = '👣 BƯỚC'; fab.classList.remove('hot'); }
       setTurn('Bấm 👣 BƯỚC (hoặc Space) đúng lúc sạp MỞ', 'var(--cyan)');
     }
     function step(){
@@ -7994,7 +8042,8 @@ GAME_IMPL.nhaysap = {
       setTurn('Bấm 👣 BƯỚC (hoặc Space) để bắt đầu', 'var(--cyan)');
     }
 
-    view = folkStage(board, { hint: 'Bấm 👣 BƯỚC / Space khi sạp MỞ · 2D ⇄ 3D' });
+    view = folkStage(board, { onTap: () => step(), hint: 'Bấm vào sân / nút 👣 BƯỚC hoặc Space đúng lúc sạp MỞ' });
+    fab = folkFab(view, '▶ BẮT ĐẦU BƯỚC', () => step());
     side.innerHTML = '';
     turnEl = turnBox('Bấm 👣 BƯỚC để bắt đầu', 'var(--cyan)');
     side.appendChild(turnEl);
@@ -8039,7 +8088,7 @@ GAME_IMPL.nemcon = {
   mount(board, side){
     const THROWS = 5;
     let power = 0, dir = 1, flying = false, throwsLeft = THROWS, hits = 0, running = false, raf = 0;
-    let view, ballEl, ringEl, powerBar, turnEl, statEl, scoreEls, sweetEl;
+    let view, ballEl, ringEl, powerBar, turnEl, statEl, scoreEls, sweetEl, fab = null;
     const pvp = () => getMode('nemcon') === 'pvp';
     const names = ['Người 1', 'Người 2'];
     let pScore = [0, 0], pLeft = [THROWS, THROWS];
@@ -8085,6 +8134,7 @@ GAME_IMPL.nemcon = {
     function start(){
       if(running) return;
       running = true; power = 0; dir = 1; raf = requestAnimationFrame(loop);
+      if(fab){ fab.textContent = '🎯 NÉM CÒN'; fab.classList.remove('hot'); }
       setTurn(pvp() ? 'Lượt của ' + names[turn] + ' — canh lực rồi bấm 🎯 NÉM'
                     : 'Bấm 🎯 NÉM khi thanh lực ở đúng vùng sáng', turn === 0 ? 'var(--cyan)' : 'var(--magenta)');
     }
@@ -8143,7 +8193,8 @@ GAME_IMPL.nemcon = {
       setTurn('Bấm 🎯 NÉM để bắt đầu', 'var(--cyan)');
     }
 
-    view = folkStage(board, { tilt: -13, rz: -1.5, hint: 'Bấm 🎯 NÉM khi thanh lực nằm giữa vùng sáng · 2D ⇄ 3D' });
+    view = folkStage(board, { tilt: -13, rz: -1.5, onTap: () => throwBall(), hint: 'Bấm vào sân / nút 🎯 NÉM khi thanh lực nằm giữa vùng sáng' });
+    fab = folkFab(view, '▶ BẮT ĐẦU NÉM', () => throwBall());
     side.innerHTML = '';
     turnEl = turnBox('Bấm 🎯 NÉM để bắt đầu', 'var(--cyan)');
     side.appendChild(turnEl);
@@ -8184,6 +8235,7 @@ GAME_IMPL.nemcon = {
     side.appendChild(block('Điểm thưởng', xpNote('nemcon', 65)));
 
     reset();
+    start();                                  /* thanh lực chạy ngay khi mở bàn */
     return () => { running = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', onKey); view.destroy(); };
   }
 };
@@ -8916,5 +8968,5 @@ GAME_IMPL.nemcon = {
   window.addEventListener('load', syncH);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6474ae31ecd6e63',t:'MTc5NjM1MDQxMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6474ae31ecd6e63',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64765c088c37d6c',t:'MTc5NjM1MTUxMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64765c088c37d6c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
