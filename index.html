@@ -952,6 +952,10 @@ html[data-theme="light"] .bt-tbtn,html[data-theme="light"] .bt-act{background:rg
 .jg3-shadow{position:absolute;left:0;top:0;width:240px;height:170px;margin-left:-120px;margin-top:-85px;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),rgba(0,0,0,.22) 55%,transparent 72%);filter:blur(6px);pointer-events:none}
 .jg3-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;flex-wrap:wrap;padding:0 10px 4px}
 .jg3-hint{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.jg3-zoom{min-width:46px;text-align:center;font-size:11px;font-weight:900;color:var(--cyan);
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.jg3-bar .btn.sm{min-width:32px}
+.jg3-scene.zoomed{cursor:grab}
 html[data-theme="light"] .jg3-hint{color:#5a6b96}
 @media(max-width:620px){.jg3-scene{height:400px}}
 /* ====== KHỐI TỰ SẮP XẾP QUÂN ====== */
@@ -998,20 +1002,6 @@ html[data-theme="light"] .jg3-hint{color:#5a6b96}
 .bs-c.sunk{background:radial-gradient(circle,#8d1220,#3c0710);border-color:#ff6b7d}
 .bs-c.dead{cursor:default;transform:none}
 
-/* ====== UNO ====== */
-.uo-c{width:64px;height:94px;border-radius:11px;display:grid;place-items:center;font:800 29px/1 system-ui;color:#fff;position:relative;border:3px solid #fff;box-shadow:0 8px 18px -8px #000;cursor:pointer;transition:.15s;text-shadow:0 2px 6px rgba(0,0,0,.4);padding:0}
-.uo-c.r{background:linear-gradient(155deg,#ff5a6e,#c1132c)}
-.uo-c.g{background:linear-gradient(155deg,#4ade80,#15803d)}
-.uo-c.b{background:linear-gradient(155deg,#60a5fa,#1d4ed8)}
-.uo-c.y{background:linear-gradient(155deg,#fde047,#ca8a04)}
-.uo-c.w{background:conic-gradient(from 45deg,#ff5a6e,#fde047,#4ade80,#60a5fa,#ff5a6e);color:#fff}
-.uo-c.sm{width:36px;height:52px;font-size:16px;border-width:2px;border-radius:8px;cursor:default}
-.uo-c.play:hover{transform:translateY(-9px) scale(1.04);box-shadow:0 16px 26px -12px #000}
-.uo-c.dim{filter:grayscale(.8) brightness(.55);cursor:not-allowed;transform:none!important}
-.uo-hand{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;min-height:100px}
-.uo-piles{display:flex;gap:30px;align-items:center;justify-content:center;margin:6px 0 16px}
-.uo-pile{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:10.5px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-.uo-back{background:linear-gradient(155deg,#2b3350,#11162a);border:3px solid #4a5480;color:#96a2c9;font-size:12px}
 
 /* ====== CỜ CÁ NGỰA ====== */
 .cn-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:4px;width:min(440px,86vw);aspect-ratio:1;margin:0 auto}
@@ -1029,16 +1019,6 @@ html[data-theme="light"] .jg3-hint{color:#5a6b96}
 .cn-h.sel{outline:2px solid var(--gold);outline-offset:1px}
 .cn-hs{display:flex;gap:1px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:100%;padding:1px}
 
-/* ====== MẠT CHƯỢC ====== */
-.mj-t{width:37px;height:49px;border-radius:6px;background:linear-gradient(170deg,#fdfaf0,#e7e0c9);border:1px solid #b9ad8a;color:#2a2418;display:grid;place-items:center;font:700 12.5px/1.1 system-ui;text-align:center;box-shadow:0 3px 8px -3px rgba(0,0,0,.5);cursor:pointer;transition:.12s;padding:0}
-.mj-t.sm{width:29px;height:39px;font-size:10.5px;cursor:default;box-shadow:none}
-.mj-t.sel{outline:2px solid var(--gold);outline-offset:1px;transform:translateY(-6px)}
-.mj-t.play:hover{transform:translateY(-7px);box-shadow:0 12px 18px -8px rgba(0,0,0,.7)}
-.mj-t.hon{background:linear-gradient(170deg,#fff7f7,#f2dede);color:#a11a2a}
-.mj-t.back{background:linear-gradient(160deg,#1e6b46,#0c3a26);border-color:#2c8f5f;color:#0a2a1a;cursor:default}
-.mj-hand{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
-.mj-river{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:8px;border-radius:10px;background:rgba(8,16,34,.4);min-height:50px;align-content:flex-start}
-.mj-seatline{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;color:var(--muted);margin:6px 0}
 .bs-cover{position:absolute;inset:-8px;background:rgba(6,9,20,.955);display:grid;place-items:center;border-radius:16px;z-index:9;padding:20px;backdrop-filter:blur(6px)}
 .bs-cover.hidden{display:none}
 html[data-theme="light"] .bs-cover{background:rgba(240,244,255,.97)}
@@ -1252,6 +1232,140 @@ html[data-theme="light"] .dk-time{color:#0a6f8c;background:rgba(57,180,255,.14)}
   .dk-pop{width:198px;right:-2px}
   .dk-time{font-size:9.5px;padding:2px 5px}
 }
+/* ====== KHUNG NHÌN 2D/3D + PHÓNG TO/THU NHỎ (game dân gian) ====== */
+.vg-scene{position:relative;width:100%;height:470px;display:grid;place-items:center;perspective:1500px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:16px;background:radial-gradient(120% 100% at 50% 0%,rgba(57,230,255,.07),transparent 60%),rgba(6,10,22,.35)}
+.vg-scene:active{cursor:grabbing}
+.vg-scene.is3d{background:radial-gradient(120% 100% at 50% 0%,rgba(143,123,255,.12),transparent 62%),rgba(6,10,22,.45)}
+.vg-world{position:relative;transform-style:flat;transform-origin:50% 50%;will-change:transform;transition:transform .12s ease-out}
+.vg-bar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:8px 4px 2px}
+.vg-bar .btn.sm{min-width:34px}
+.vg-zoom{min-width:50px;text-align:center;font-size:11.5px;font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.vg-hint{font-size:11.4px;color:var(--muted);max-width:100%;text-align:center;line-height:1.4}
+.vg-plate{position:relative;border-radius:18px;padding:14px;background:linear-gradient(160deg,#2a3350,#151b30);border:1px solid var(--line-2);box-shadow:0 18px 40px rgba(0,0,0,.45);transform-style:flat}
+.vg-scene.is3d .vg-plate{background:linear-gradient(160deg,#303b5e,#171d33);box-shadow:0 34px 54px rgba(0,0,0,.55),0 9px 0 #0e1424,0 13px 0 #0a0f1c}
+html[data-theme="light"] .vg-plate{background:linear-gradient(160deg,#f2f6fd,#dde6f6);border-color:#c3cee4}
+html[data-theme="light"] .vg-scene{background:radial-gradient(120% 100% at 50% 0%,rgba(57,230,255,.12),transparent 60%),rgba(16,24,51,.05)}
+html[data-theme="light"] .vg-hint{color:#5a6b96}
+
+@media (max-width:760px){
+  .vg-scene{height:360px}
+  .vg-hint{display:none}
+}
+
+/* ====== 1) Ô ĂN QUAN ====== */
+.oq-plate{padding:16px 14px 10px}
+.oq-row{display:flex;gap:6px;align-items:stretch;justify-content:center}
+.oq-cell{position:relative;width:70px;height:92px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;cursor:pointer;background:linear-gradient(180deg,#3b4a70,#212a45);border:1px solid #4c5d88;transition:transform .12s ease,box-shadow .16s ease,border-color .16s}
+.oq-cell:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.oq-cell.side1{background:linear-gradient(180deg,#4a3351,#2a1c30);border-color:#6a4a75}
+.oq-cell.quan{width:86px;height:108px;border-radius:50% 50% 14px 14px;background:linear-gradient(180deg,#8a6a1f,#4a3510);border-color:#d9b25a}
+.oq-num{font-size:14px;font-weight:900;color:#eef3ff;font-variant-numeric:tabular-nums}
+.oq-dots{flex:1;display:flex;flex-wrap:wrap;gap:2px;align-content:flex-end;justify-content:center;padding:3px 2px 0;max-width:56px}
+.oq-seed{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d0,#e8c25a);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.oq-cell.quan .oq-seed{width:13px;height:13px;background:radial-gradient(circle at 35% 30%,#fff3b0,#d99f24)}
+.oq-mid{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:11.4px;color:#9fb0d6;font-weight:700}
+.oq-dir{color:var(--cyan)}
+.oq-scores{display:flex;gap:8px}
+.oq-score{flex:1;border-radius:12px;padding:8px 10px;background:rgba(57,230,255,.09);border:1px solid rgba(57,230,255,.3);text-align:center}
+.oq-score.b{background:rgba(255,79,216,.09);border-color:rgba(255,79,216,.3)}
+.oq-score b{display:block;font-size:16px;color:#eef3ff}
+.oq-score span{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#9fb0d6;font-weight:800}
+html[data-theme="light"] .oq-cell{background:linear-gradient(180deg,#eaf1ff,#d6e0f2);border-color:#bfcbe2}
+html[data-theme="light"] .oq-cell.side1{background:linear-gradient(180deg,#f7e9fb,#e9d7ef);border-color:#d0b6da}
+html[data-theme="light"] .oq-cell.quan{background:linear-gradient(180deg,#f6e2ae,#e2c47a);border-color:#c9a457}
+html[data-theme="light"] .oq-num,html[data-theme="light"] .oq-score b{color:#16203c}
+html[data-theme="light"] .oq-mid{color:#54638a}
+
+/* ====== 2) BẦU CUA ====== */
+.bc-plate{padding:14px}
+.bc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.bc-cell{position:relative;width:112px;height:88px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;background:linear-gradient(170deg,#39476b,#1d253c);border:1px solid #4c5d88;transition:transform .12s,box-shadow .16s,border-color .16s}
+.bc-cell:hover{transform:translateY(-3px);border-color:var(--gold)}
+.bc-cell.has-bet{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 12px 26px -14px rgba(255,206,92,.9)}
+.bc-ico{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.bc-name{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#b7c4e2}
+.bc-bet{margin-top:2px;font-size:11.5px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.bc-tray{display:flex;justify-content:center;gap:20px;margin-top:16px;height:82px;align-items:center;perspective:900px}
+.bc-diebox{position:relative;width:80px;height:80px;display:grid;place-items:center;transform-style:preserve-3d;perspective:780px}
+.bc-card{display:grid;place-items:center;width:74px;height:74px;border-radius:14px;font-size:40px;background:linear-gradient(160deg,#fff,#dbe3f4);border:1px solid #b9c4dd;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.bc-cube{display:none;position:relative;width:74px;height:74px;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.75,.2,1)}
+.bc-face{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;border-radius:10px;background:linear-gradient(165deg,#fff,#e4eaf6);border:1px solid #bcc7dc;backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.bc-f0{transform:translateZ(37px);filter:brightness(1.03)}
+.bc-f1{transform:rotateY(90deg) translateZ(37px);filter:brightness(.9)}
+.bc-f2{transform:rotateY(180deg) translateZ(37px);filter:brightness(.82)}
+.bc-f3{transform:rotateY(-90deg) translateZ(37px);filter:brightness(.86)}
+.bc-f4{transform:rotateX(90deg) translateZ(37px);filter:brightness(.94)}
+.bc-f5{transform:rotateX(-90deg) translateZ(37px);filter:brightness(.76)}
+.vg-scene.is3d .bc-cube{display:block}
+.vg-scene.is3d .bc-diebox{transform:rotateX(-7deg) rotateY(-17deg)}
+.vg-scene.is3d .bc-card{display:none}
+.bc-ctl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.bc-money{font-size:22px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.bc-round{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+html[data-theme="light"] .bc-cell{background:linear-gradient(170deg,#eef3fc,#d9e2f3);border-color:#c1cde3}
+html[data-theme="light"] .bc-name{color:#4d5878}
+
+/* ====== 3) ĐÁ CẦU ====== */
+.dc-plate{padding:0;overflow:hidden;background:linear-gradient(180deg,#111a33,#0a1020)}
+.dc-court{position:relative;width:470px;height:352px}
+.dc-sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(57,230,255,.10),rgba(143,123,255,.06) 55%,transparent)}
+.dc-shuttle{position:absolute;left:50%;margin-left:-17px;width:34px;height:34px;transition:bottom .05s linear}
+.dc-mark-c{position:absolute;left:50%;bottom:30px;width:176px;height:176px;margin-left:-88px;border-radius:50%;border:2px dashed rgba(255,255,255,.10)}
+.dc-foot{position:absolute;left:50%;bottom:16px;margin-left:-64px;font-size:22px;opacity:.85;transition:transform .1s}
+.dc-kick.hot + .dc-foot{transform:translateY(-8px) rotate(-16deg)}
+.dc-base{position:absolute;left:50%;bottom:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ff8a8a 58%,#d63a3a);box-shadow:0 4px 10px rgba(0,0,0,.55)}
+.dc-feather{display:none;position:absolute;left:50%;top:auto;bottom:22px;width:11px;height:42px;margin-left:-5.5px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#fff,#a8e0ff 60%,#3f9dd8);transform-origin:50% 100%;opacity:.96;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 6px 12px rgba(0,0,0,.35)}
+.dc-feather.f1{transform:rotate(-34deg)}
+.dc-feather.f2{transform:rotate(-2deg) scaleY(1.08)}
+.dc-feather.f3{transform:rotate(30deg)}
+.vg-scene.is3d .dc-feather{display:block}
+.vg-scene.is3d .dc-base{box-shadow:0 8px 14px rgba(0,0,0,.55)}
+.dc-ground{position:absolute;left:0;right:0;bottom:0;height:74px;background:linear-gradient(180deg,rgba(92,240,168,.14),rgba(92,240,168,.05));border-top:2px solid rgba(92,240,168,.4)}
+.dc-kick{position:absolute;left:50%;bottom:30px;width:64px;height:10px;margin-left:-32px;border-radius:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);transition:background .12s,box-shadow .12s}
+.dc-kick.hot{background:rgba(92,240,168,.55);box-shadow:0 0 22px rgba(92,240,168,.85);border-color:rgba(92,240,168,.9)}
+.vg-scene.is3d .dc-kick{transform:translateZ(10px);box-shadow:0 10px 0 rgba(0,0,0,.35)}
+
+/* ====== 4) KÉO CO ====== */
+.kc-plate{padding:26px 22px}
+.kc-wrap{position:relative;width:520px;height:210px;display:flex;align-items:center;justify-content:space-between}
+.kc-team{display:flex;gap:4px;align-items:center;font-size:30px;transform:translateX(calc(var(--tug,0) * 0.28px));transition:transform .08s linear;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.kc-team.right{flex-direction:row-reverse}
+.kc-mascot{line-height:1}
+.kc-line{position:absolute;left:50%;top:6px;bottom:6px;width:3px;margin-left:-1.5px;background:repeating-linear-gradient(180deg,var(--red) 0 10px,transparent 10px 20px);opacity:.85;border-radius:2px}
+.kc-rope{position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;border-radius:8px;background:repeating-linear-gradient(90deg,#c89a5b 0 7px,#a97c3f 7px 14px);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+.kc-mark{position:absolute;top:50%;width:16px;height:34px;margin-top:-17px;margin-left:-8px;border-radius:5px;background:linear-gradient(180deg,#ff5c5c,#b81f1f);box-shadow:0 0 16px rgba(255,92,92,.85);transition:left .08s linear}
+.vg-scene.is3d .kc-rope{height:20px;margin-top:-10px;box-shadow:0 14px 20px rgba(0,0,0,.5),0 5px 0 #7d5a2c}
+.vg-scene.is3d .kc-mark{transform:translateZ(16px)}
+.kc-track{height:12px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin:2px 0 6px}
+.kc-track i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#39e6ff,#5cf0a8);transition:width .08s linear}
+html[data-theme="light"] .kc-plate{background:linear-gradient(160deg,#f7efdd,#e8dcc2)}
+
+/* ====== 5) NHẢY SẠP ====== */
+.ns-plate{padding:18px}
+.ns-yard{position:relative;width:440px;height:250px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,rgba(92,240,168,.16),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.16))}
+.ns-pole{position:absolute;bottom:28px;width:22px;height:190px;border-radius:9px;background:linear-gradient(180deg,#e0c58a,#b98f3f);box-shadow:inset -6px 0 0 rgba(0,0,0,.22),0 10px 18px rgba(0,0,0,.4);transition:transform .16s ease,background .2s}
+.ns-pole.left{left:calc(50% - 90px)}
+.ns-pole.right{left:calc(50% + 68px)}
+.ns-dancer{position:absolute;left:50%;bottom:34px;margin-left:-19px;font-size:38px;line-height:1;transition:transform .16s ease;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.ns-dancer.jump{transform:translateY(-16px) scale(1.06)}
+.ns-phase{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11.5px;font-weight:900;letter-spacing:1.4px;color:#ff9d9d}
+.ns-phase.open{color:#7ef2b4}
+
+/* ====== 6) NÉM CÒN ====== */
+.nc-plate{padding:0;overflow:hidden;background:linear-gradient(180deg,#0f1830,#0a1020)}
+.nc-court{position:relative;width:470px;height:352px;background:radial-gradient(90% 70% at 50% 0%,rgba(255,206,92,.10),transparent 60%)}
+.nc-pole{position:absolute;left:50%;top:26px;width:12px;height:284px;margin-left:-6px;border-radius:6px;background:linear-gradient(90deg,#b98f3f,#e0c58a 45%,#a97c3f);box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.nc-ring{position:absolute;left:50%;top:56px;width:132px;height:132px;margin-left:-66px;border-radius:50%;border:11px solid #ffce5c;box-shadow:0 0 26px rgba(255,206,92,.5),inset 0 0 22px rgba(255,206,92,.35);transform:rotateX(0deg)}
+.nc-sweet{position:absolute;left:-10px;right:-10px;height:22px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle,rgba(92,240,168,.85),rgba(92,240,168,0) 70%)}
+.vg-scene.is3d .nc-ring{border-width:15px;transform:rotateX(16deg);box-shadow:0 22px 30px rgba(0,0,0,.5),0 0 30px rgba(255,206,92,.55)}
+.nc-ball{position:absolute;left:calc(50% - 11px);bottom:26px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#ff6fae 60%,#b81f6a);box-shadow:0 4px 10px rgba(0,0,0,.5);transition:transform .6s cubic-bezier(.25,.6,.3,1),opacity .3s}
+.nc-ball.fly{transform:translate(0,-206px) scale(.8)}
+.nc-ball.in{opacity:.25;transform:translate(0,-206px) scale(.35)}
+.vg-scene.is3d .nc-ball{box-shadow:0 10px 16px rgba(0,0,0,.6)}
+.nc-power{height:14px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.nc-power:before{content:"";position:absolute;left:41%;width:18%;top:0;bottom:0;background:rgba(92,240,168,.35);border-left:1px solid rgba(92,240,168,.8);border-right:1px solid rgba(92,240,168,.8)}
+.nc-power i{display:block;height:100%;width:0;background:linear-gradient(90deg,#39e6ff,#ffce5c,#ff4fd8)}
+
 </style>
 </head>
 <body>
@@ -1266,7 +1380,7 @@ html[data-theme="light"] .dk-time{color:#0a6f8c;background:rgba(57,180,255,.14)}
       <div class="logo">🎲</div>
       <div>
         <h1>RF BOARDGAME</h1>
-        <p>Sảnh board game giải trí — 17 bàn chơi, chơi ngay trên trình duyệt</p>
+        <p>Sảnh board game giải trí — 20 bàn chơi (14 board game + 6 trò dân gian Việt), chơi ngay trên trình duyệt</p>
       </div>
     </div>
     <div class="stats">
@@ -1289,7 +1403,7 @@ html[data-theme="light"] .dk-time{color:#0a6f8c;background:rgba(57,180,255,.14)}
       <div class="hero-text">
         <span class="eyebrow">● Đang mở bàn — vào chơi thôi</span>
         <h2>Lắc xúc xắc, mở bàn cờ,<br><em>và giành chiến thắng</em></h2>
-        <p>Từ cờ vua, cờ tướng, mạt chược cho tới domino, UNO, dò mìn và cờ tỷ phú — tất cả đều chơi được ngay, không cần đăng ký, không cần tải về. Chọn <b>3 độ khó Dễ · Vừa · Khó</b>, thắng càng khó nhận càng nhiều XP.</p>
+        <p>Từ cờ vua, cờ tướng, cờ gánh cho tới cờ tỷ phú, rút gỗ, dò mìn và đấu tàu chiến — tất cả đều chơi được ngay, không cần đăng ký, không cần tải về. Chọn <b>3 độ khó Dễ · Vừa · Khó</b>, thắng càng khó nhận càng nhiều XP.</p>
         <div class="filters" id="filters"></div>
       </div>
       <div class="hero-art">
@@ -1318,7 +1432,7 @@ html[data-theme="light"] .dk-time{color:#0a6f8c;background:rgba(57,180,255,.14)}
     </div>
     <div class="section-title">
       <h3>🎯 Chọn bàn chơi</h3>
-      <span id="countLabel">17 trò chơi</span>
+      <span id="countLabel">14 trò chơi</span>
       <button class="btn sm" id="guideBtn2" style="margin-left:auto">📖 Hướng dẫn chơi</button>
     </div>
     <div class="cards" id="cards"></div>
@@ -1437,7 +1551,8 @@ const CATS = [
   { id: 'doikhang', label: '⚔️ Đối kháng' },
   { id: 'triTue', label: '🧠 Trí tuệ' },
   { id: 'mayMan', label: '🍀 May mắn' },
-  { id: 'giaiTri', label: '🎉 Giải trí' }
+  { id: 'giaiTri', label: '🎉 Giải trí' },
+  { id: 'danGian', label: '🇻🇳 Dân gian' }
 ];
 const GAMES = [
   { key:'xiangqi', emoji:'🀄', name:'Cờ Tướng', en:'Xiangqi', cat:['doikhang','triTue'], lv:3, players:'2 người / vs Máy',
@@ -1458,8 +1573,6 @@ const GAMES = [
     desc:'Đủ luật: nhập thành, bắt tốt qua đường, phong cấp, chiếu bí. Máy dùng minimax + alpha-beta.' },
   { key:'ganh', emoji:'🪙', name:'Cờ Gánh', en:'Vietnamese Ganh', cat:['doikhang','giaiTri'], lv:2, players:'1 người vs Máy / 2 người',
     desc:'Cờ dân gian Việt trên bàn 5×5: đi 1 bước, "gánh" quân bị kẹp giữa, "chém" hai quân địch liền kề.' },
-  { key:'domino', emoji:'🎴', name:'Domino', en:'Dominoes', cat:['triTue','giaiTri'], lv:2, players:'1 người vs Máy / 2 người',
-    desc:'Bộ 28 quân domino: nối hai đầu dây, hết quân trước hoặc ít điểm hơn khi bí thì thắng.' },
   { key:'monopoly', emoji:'🎩', name:'Cờ Tỷ Phú', en:'Monopoly × Business Tour', cat:['mayMan','giaiTri'], lv:2, players:'1–4 người',
     desc:'Bàn gộp 76 ô: 22 đất Việt Nam + 24 thành phố Business Tour + khu nghỉ dưỡng, giải vô địch, sân bay, đảo hoang, sở thuế, bãi đậu xe và 20+20 thẻ Cơ hội / Khí vận xếp ngẫu nhiên mỗi ván.' }  ,{ key:'canua', emoji:'🐴', name:'Cờ Cá Ngựa', en:'Horse Race', cat:['mayMan','giaiTri'], lv:1, players:'1 người vs Máy / 2 người',
     desc:'Đổ xúc xắc đưa 4 chú ngựa về đích: ra chuồng khi được 6 hoặc 1, đá ngựa đối phương, về đích đúng số.' },
@@ -1467,12 +1580,20 @@ const GAMES = [
     desc:'Mở các ô an toàn, cắm cờ chỗ có mìn. Chế độ 2 người: ai mở trúng mìn trước thì thua.' },
   { key:'battleship', emoji:'🚢', name:'Đấu Tàu Chiến', en:'Battleship', cat:['doikhang','triTue'], lv:2, players:'1 người vs Máy / 2 người',
     desc:'Bố trí hạm đội trên lưới 8×8 rồi bắn toạ độ để đánh chìm hết tàu đối phương.' },
-  { key:'uno', emoji:'🎴', name:'Bài UNO', en:'UNO', cat:['giaiTri','doikhang'], lv:1, players:'1 người vs Máy / 2 người',
-    desc:'Đánh lá cùng màu hoặc cùng số, dùng +2, +4, đổi màu để hết bài trước đối thủ.' },
   { key:'jenga', emoji:'🧱', name:'Rút Gỗ', en:'Jenga', cat:['mayMan','giaiTri'], lv:1, players:'1 người vs Máy / 2 người',
     desc:'Rút từng thanh gỗ khỏi tháp mà không làm sập. Ai làm đổ tháp thì thua.' },
-  { key:'mahjong', emoji:'🧧', name:'Mạt Chược', en:'Mahjong', cat:['triTue','doikhang'], lv:3, players:'1 người vs Máy / 2 người',
-    desc:'Bốc – đánh – phỗng – ăn, gom đủ 4 bộ và 1 đôi để HÙ trước đối thủ.' }
+  { key:'oquan', emoji:'🌰', name:'Ô Ăn Quan', en:'Mandarin Square Capturing', cat:['danGian','triTue'], lv:2, players:'1 người vs Máy / 2 người',
+    desc:'Trò dân gian Việt trên bàn 12 ô: rải quân, ăn quân qua ô trống và ăn quan 10 điểm. Có bàn 2D và mô hình 3D.' },
+  { key:'baucua', emoji:'🎲', name:'Bầu Cua Tôm Cá', en:'Bau Cua', cat:['danGian','mayMan'], lv:1, players:'1 người (đặt cược)',
+    desc:'Lắc 3 xúc xắc khối 3D: Bầu, Cua, Tôm, Cá, Gà, Nai. Đặt chíp vào con vật, trúng bao nhiêu lần ăn bấy nhiêu.' },
+  { key:'dacau', emoji:'🪶', name:'Đá Cầu', en:'Jianzi', cat:['danGian','giaiTri'], lv:1, players:'1 người vs Máy / 2 người',
+    desc:'Giữ quả cầu trên không bằng những cú đá đúng nhịp. Cầu 3D có lông, sân 2D phẳng.' },
+  { key:'keoco', emoji:'🪢', name:'Kéo Co', en:'Tug of War', cat:['danGian','doikhang'], lv:1, players:'1 người vs Máy',
+    desc:'Bấm thật nhanh để kéo dây qua vạch. Đối thủ kéo liên tục theo độ khó — thua là bị lôi qua vạch.' },
+  { key:'nhaysap', emoji:'🎋', name:'Nhảy Sạp', en:'Bamboo Dance', cat:['danGian','giaiTri'], lv:2, players:'1 người vs Máy / 2 người',
+    desc:'Bước qua cây sạp đang đập mở – đóng theo nhịp. Sạp đóng mà bước là bị kẹp chân.' },
+  { key:'nemcon', emoji:'🎯', name:'Ném Còn', en:'Con Throwing', cat:['danGian','mayMan'], lv:1, players:'1 người vs Máy / 2 người',
+    desc:'Ném quả còn xuyên vòng trên cây cột: canh thanh lực ở giữa để trúng. Vòng cột có bản 3D.' }
 ];
 const GAME_IMPL = {};
 </script>
@@ -1795,27 +1916,6 @@ const GUIDES = {
       hard: 'Máy nhìn trước 1 lượt: vừa ăn quân vừa bẫy bạn.'
     }
   },
-  domino: {
-    steps: [
-      'Bộ 28 quân (0-0 đến 6-6). Mỗi người 7 quân, số còn lại là "nọc".',
-      'Người đi trước đặt một quân bất kỳ xuống bàn.',
-      'Lượt sau: đặt quân có số khớp với <b>một trong hai đầu dây</b>.',
-      'Nếu không có quân hợp lệ, bấm <b>Bốc nọc</b> đến khi có quân đi được (hết nọc thì mất lượt).',
-      'Ai hết quân trên tay trước thì thắng. Nếu cả hai bị chặn → ai ít điểm hơn thắng.'
-    ],
-    tips: [
-      'Giữ quân "đôi" (0-0, 5-5…) để chặn hai đầu dây cuối ván.',
-      'Ưu tiên đánh quân có tổng điểm cao để giảm điểm trên tay.',
-      'Nhớ những số đã ra — đầu dây nào còn mở là lợi thế.',
-      'Khi bí, hãy bốc nọc thay vì bỏ lượt (nếu còn nọc).'
-    ],
-    controls: 'Chuột / chạm vào quân trên tay. Nếu đi được cả 2 đầu, bấm ◀ Trái hoặc Phải ▶.',
-    diffs: {
-      easy: 'Máy đánh ngẫu nhiên trong các quân hợp lệ.',
-      normal: 'Máy ưu tiên quân điểm cao và giữ đôi.',
-      hard: 'Máy tính điểm cuối ván và chặn đầu dây khó chịu.'
-    }
-  },
   monopoly: {
     steps: [
       'Bàn gộp <b>76 ô</b>: 22 đất Cờ Tỷ Phú Việt Nam + 24 thành phố Business Tour + <b>4 khu nghỉ dưỡng</b>, 4 bến xe, 2 công ty, 2 thuế, và các ô đặc biệt của cả hai bàn.',
@@ -1906,27 +2006,6 @@ const GUIDES = {
       hard: 'Máy truy lùng thông minh, quét theo ô cờ vua rất khó chịu.'
     }
   },
-  uno: {
-    steps: [
-      'Mỗi người 7 lá. Đánh lá cùng <b>màu</b> hoặc cùng <b>số/ký hiệu</b> với lá trên cùng.',
-      'Không đánh được thì bấm <b>Bốc bài</b>; bốc xong có thể đánh ngay lá vừa bốc.',
-      'Lá <b>+2</b> bắt đối thủ bốc 2 lá và mất lượt; <b>+4</b> bắt bốc 4 lá và bạn chọn màu.',
-      'Lá <b>⊘</b> mất lượt, <b>⇄</b> đổi chiều (2 người = mất lượt), lá <b>màu</b> cho bạn đổi màu bất kỳ.',
-      'Ai hết bài trước thì thắng.'
-    ],
-    tips: [
-      'Giữ lá +4 và đổi màu cho lúc cần thoát hiểm.',
-      'Đánh đổi màu sang màu bạn đang có nhiều.',
-      'Nhớ màu đối thủ hay đánh để chặn họ.',
-      'Đừng giữ nhiều lá cùng số — dễ bị dồn.'
-    ],
-    controls: 'Bấm lá trên tay để đánh · Bấm màu khi dùng lá đổi màu · Nút Bốc bài khi không đánh được.',
-    diffs: {
-      easy: 'Máy đánh lá đầu tiên hợp lệ, dùng lá mạnh rất phí.',
-      normal: 'Máy biết giữ lá đổi màu và +4 cho tình huống xấu.',
-      hard: 'Máy chơi sắc sảo: giữ lá mạnh, ép bạn bốc bài liên tục.'
-    }
-  },
   jenga: {
     steps: [
       'Tháp gỗ 3D xếp từng tầng 3 thanh. Bấm một thanh để rút ra.',
@@ -1936,38 +2015,134 @@ const GUIDES = {
     ],
     tips: [
       'Ưu tiên rút thanh ở tầng còn đủ 3 thanh và ở gần đáy.',
+      'Phóng to khối gỗ (nút ＋) rồi Shift + kéo để nhìn rõ và bấm trúng thanh giữa.',
       'Để ý cột <b>Độ vững</b> — xuống thấp thì hãy chơi an toàn.',
       'Tầng đã mất 2 thanh gần như không nên chạm vào.',
       'Đôi khi phải mạo hiểm khi đối thủ sắp thắng — nhưng đổ là thua ngay.'
     ],
-    controls: '<b>Kéo chuột / vuốt</b> trên tháp để xoay 360° ngắm các mặt; nút ⟲ ⟳ để xoay từng nấc, nút ⟳ 90° về góc nhìn chuẩn; <b>bấm trực tiếp vào thanh gỗ</b> muốn rút — thanh vàng sáng là thanh đang trỏ tới.',
+    controls: '<b>Kéo chuột / vuốt</b> trên tháp để xoay 360° ngắm các mặt; nút ⟲ ⟳ để xoay từng nấc, nút ⟳ 90° về góc nhìn chuẩn. Dùng <b>－ % ＋</b> (hoặc <b>Ctrl + lăn chuột</b>, <b>chụm 2 ngón</b>) để <b>phóng to tới 300%</b> cho dễ bấm trúng thanh gỗ, <b>Shift + kéo</b> để dịch chuyển, <b>⤢ / nháy đúp</b> để về vừa khung. <b>Bấm trực tiếp vào thanh gỗ</b> muốn rút — thanh sáng lên là thanh đang trỏ tới, rê chuột sẽ thấy “Tầng N · thanh M”.',
     diffs: {
       easy: 'Tháp 10 tầng, máy rút bừa.',
       normal: 'Tháp 14 tầng, máy biết chọn tầng chắc.',
       hard: 'Tháp 18 tầng, máy rút rất khôn và để lại tháp yếu cho bạn.'
     }
   },
-  mahjong: {
+  oquan: {
     steps: [
-      'Mỗi người 13 quân, tới lượt thì bốc 1 quân (thành 14) rồi đánh đi 1 quân.',
-      'Bạn có thể <b>Phỗng</b> (3 quân giống nhau) hoặc <b>Ăn</b> (3 quân liên tiếp cùng chất) từ quân người trước vừa đánh.',
-      'Mục tiêu: gom đủ <b>4 bộ</b> (3 quân giống nhau hoặc 3 quân liên tiếp) + <b>1 đôi</b> để <b>HÙ</b>.',
-      'Tới lượt mình mà bài đã đủ thì bấm <b>HÙ</b> để thắng.',
-      'Chế độ 2 người: bạn và người thứ hai chơi chung máy, máy thứ ba vẫn đánh tự động.'
+      'Bàn có 10 ô dân (mỗi bên 5 ô, 5 dân/ô) và 2 ô quan ở hai đầu, mỗi quan 10 điểm.',
+      'Đến lượt, bấm một ô bên phần của bạn: bốc hết quân trong ô và rải mỗi ô kế tiếp 1 quân theo chiều đang chọn.',
+      'Rải hết quân mà ô kế tiếp còn quân → bốc tiếp ô đó rải tiếp cho đến khi gặp ô trống hoặc ô quan.',
+      'Ô kế tiếp trống mà ô sau đó có quân → ăn hết quân ô đó; tiếp tục ăn theo chuỗi khi vẫn còn ô trống ngăn cách.',
+      'Hết cả 2 quan là hết ván: ai nhiều điểm hơn thắng (dân 1 điểm, quan 10 điểm).'
     ],
     tips: [
-      'Bỏ những quân lẻ loi trước — nhất là quân chữ (Đông, Nam, Trung, Phát, Bạch).',
-      'Giữ các quân gần nhau để dễ thành bộ liên tiếp.',
-      'Một đôi mắt (đôi bất kỳ) là bắt buộc để HÙ.',
-      'Đừng ăn nhiều bộ lộ — sẽ khó HÙ hơn.'
+      'Đổi chiều rải ở bảng bên để tránh mở đường ăn cho đối thủ.',
+      'Đừng để ô sát quan của bạn trống khi quan còn — đối thủ sẽ ăn quan ngay.',
+      'Rải từ ô nhiều quân để đi vòng dài, dễ tạo chuỗi ăn liên tiếp.',
+      'Máy ở mức Khó mô phỏng cả hai chiều rải trước khi đi — hãy giữ quân phòng thủ.'
     ],
-    controls: 'Bấm quân trên tay để đánh · Nút Phỗng / Ăn / HÙ khi có quyền.',
+    controls: '<b>Bấm ô</b> để rải quân. Nút <b>⟳ Sang phải / ⬅ Sang trái</b> ở bảng bên để đổi chiều rải. Khung nhìn có <b>2D ⇄ 3D</b>, zoom bằng <b>－ % ＋</b>, <b>Ctrl + lăn chuột</b> hoặc <b>chụm 2 ngón</b>, <b>kéo</b> để dịch bàn, <b>⤢ / nháy đúp</b> về vừa khung.',
     diffs: {
-      easy: 'Máy đánh khá ngẫu nhiên, ít khi HÙ.',
-      normal: 'Máy giữ quân hợp lý và biết phỗng.',
-      hard: 'Máy chơi chặt, giữ quân ghép bộ và HÙ rất nhanh.'
+      easy: 'Máy chọn ô ngẫu nhiên, thường rải sai hướng.',
+      normal: 'Máy thử cả 2 chiều và chọn nước ăn nhiều trong 70% lượt.',
+      hard: 'Máy luôn chọn nước ăn nhiều nhất, đồng thời hạn chế mở ô trống cho bạn.'
     }
-  }
+  },
+  baucua: {
+    steps: [
+      'Chọn mệnh giá chíp (50 / 100 / 200 / 500đ) rồi bấm vào con vật muốn đặt cược.',
+      'Có thể đặt nhiều con trong cùng một ván; bấm ✖ Xoá cược để đặt lại.',
+      'Bấm 🎲 Lắc xúc xắc: 3 xúc xắc khối quay và dừng ở 3 con vật.',
+      'Con vật xuất hiện n lần thì trả thưởng cược × n. Chơi 10 ván, vốn 2.000đ.'
+    ],
+    tips: [
+      'Rải cược ra 3–4 con để giảm rủi ro thay vì dồn một con.',
+      'Mục tiêu lãi tăng theo độ khó: Dễ hoà vốn, Vừa +600đ, Khó +1.500đ.',
+      'Cược con xuất hiện nhiều lần ăn gấp bội — nhưng xác suất mỗi con chỉ 1/6.'
+    ],
+    controls: 'Bấm trực tiếp vào ô con vật để đặt cược, bấm lại để cược thêm. Khung nhìn có <b>2D ⇄ 3D</b>: ở 3D xúc xắc là khối lập phương xoay thật. Zoom bằng <b>－ % ＋</b>, <b>Ctrl + lăn chuột</b>, <b>chụm 2 ngón</b>; <b>kéo</b> để dịch bàn.',
+    diffs: {
+      easy: 'Chỉ cần không lỗ sau 10 ván.',
+      normal: 'Cần lãi ít nhất 600đ.',
+      hard: 'Cần lãi ít nhất 1.500đ sau 10 ván.'
+    }
+  },
+  dacau: {
+    steps: [
+      'Quả cầu rơi xuống theo trọng lực; bấm 👟 ĐÁ CẦU (hoặc phím Space) khi cầu ở tầm thấp.',
+      'Đá đúng nhịp → cầu bay cao và tính chuỗi; đá quá sớm/quá muộn → cầu bay thấp, dễ rơi.',
+      'Cầu chạm đất là mất 1 mạng (3 mạng). Đạt số cú đá mục tiêu là thắng.',
+      'Chế độ 2 người: hai người thay phiên đá, ai để cầu rơi thì thua.'
+    ],
+    tips: [
+      'Canh vòng sáng trên sân: khi vòng sáng lên là lúc đá đẹp nhất.',
+      'Mục tiêu: Dễ 8 cú, Vừa 15 cú, Khó 25 cú.',
+      'Đừng đá khi cầu còn quá cao — cú đá sẽ rất yếu.'
+    ],
+    controls: 'Bấm nút <b>👟 ĐÁ CẦU</b> hoặc nhấn <b>Space</b>. Khung nhìn <b>2D ⇄ 3D</b> (3D hiện đủ lông cầu), zoom <b>－ % ＋</b> / <b>Ctrl + lăn</b> / <b>chụm 2 ngón</b>, <b>kéo</b> để dịch sân.',
+    diffs: {
+      easy: 'Cần 8 cú đá, cầu rơi chậm.',
+      normal: 'Cần 15 cú đá.',
+      hard: 'Cần 25 cú đá, cầu rơi nhanh hơn.'
+    }
+  },
+  keoco: {
+    steps: [
+      'Hai đội kéo hai đầu dây, vạch đỏ ở giữa bàn.',
+      'Bấm 💪 KÉO (hoặc Space) liên tục để kéo dây về phía bạn.',
+      'Đối thủ (Máy) kéo đều theo thời gian; mức Khó kéo rất khoẻ.',
+      'Kéo dây qua +100 là thắng, bị kéo về −100 là thua.'
+    ],
+    tips: [
+      'Bấm đều và nhanh hơn tốc độ kéo của máy là thắng.',
+      'Mức Dễ máy kéo 1,4 lần/giây — chỉ cần ~2 lần bấm/giây.',
+      'Đừng bấm giữ: mỗi lần bấm chỉ tính một lần kéo.'
+    ],
+    controls: 'Bấm nút <b>💪 KÉO!</b> hoặc <b>Space</b> liên tục. Zoom/pan và <b>2D ⇄ 3D</b> ở thanh dưới khung nhìn (3D: dây dày và nổi khối).',
+    diffs: {
+      easy: 'Máy kéo 1,4 lần/giây.',
+      normal: 'Máy kéo 2,3 lần/giây.',
+      hard: 'Máy kéo 3,3 lần/giây — phải bấm rất nhanh.'
+    }
+  },
+  nhaysap: {
+    steps: [
+      'Hai cây sạp đập mở – đóng liên tục theo nhịp.',
+      'Bấm 👣 BƯỚC (hoặc Space) đúng lúc sạp đang MỞ để bước qua.',
+      'Bước khi sạp đóng → bị kẹp chân, mất 1 mạng (3 mạng).',
+      'Đạt số bước mục tiêu là thắng; 2 người thì ai trượt trước người đó thua.'
+    ],
+    tips: [
+      'Nhìn chữ MỞ / ĐÓNG dưới sân và màu cây sạp (xanh = mở).',
+      'Mục tiêu: Dễ 6 bước, Vừa 10 bước, Khó 15 bước.',
+      'Bấm sớm một nhịp luôn an toàn hơn bấm muộn.'
+    ],
+    controls: 'Bấm nút <b>👣 BƯỚC</b> hoặc <b>Space</b>. Thanh dưới khung nhìn có <b>2D ⇄ 3D</b> và zoom <b>－ % ＋</b> / <b>Ctrl + lăn</b> / <b>chụm 2 ngón</b>, <b>kéo</b> để dịch sân.',
+    diffs: {
+      easy: 'Nhịp 1,2 giây, cần 6 bước.',
+      normal: 'Nhịp 0,9 giây, cần 10 bước.',
+      hard: 'Nhịp 0,62 giây, cần 15 bước.'
+    }
+  },
+  nemcon: {
+    steps: [
+      'Thanh lực chạy qua lại từ 0 đến 100%.',
+      'Bấm 🎯 NÉM CÒN khi thanh lực ở giữa (vùng sáng ≈ 50%).',
+      'Lệch dưới 9% là trúng vòng; lệch dưới 4% là xuyên vòng hoàn hảo.',
+      'Mỗi ván 5 lượt; 2 người thì mỗi người 5 lượt, ai trúng nhiều hơn thắng.'
+    ],
+    tips: [
+      'Canh nhịp thanh lực: nó chạy 0 → 100% rồi quay lại, đều và chậm.',
+      'Mục tiêu: Dễ 2 lần trúng, Vừa 3 lần, Khó 4 lần trên 5 lượt.',
+      'Bấm sớm một chút khi thanh lực đang tăng sẽ dễ canh hơn.'
+    ],
+    controls: 'Bấm nút <b>🎯 NÉM CÒN</b> hoặc <b>Space</b>. Khung nhìn <b>2D ⇄ 3D</b> (3D: vòng cột dày, nghiêng và đổ bóng), zoom bằng <b>－ % ＋</b>, <b>Ctrl + lăn chuột</b>, <b>chụm 2 ngón</b>; <b>kéo</b> để dịch sân.',
+    diffs: {
+      easy: 'Cần 2/5 lần trúng.',
+      normal: 'Cần 3/5 lần trúng.',
+      hard: 'Cần 4/5 lần trúng.'
+    }
+  },
 };
 
 /* ---------- thanh chọn độ khó ---------- */
@@ -2186,14 +2361,13 @@ function renderLB(){
   });
   $('#lbTable').innerHTML = rows;
 
-  const mem = LB.memory || {}, snk = LB.snake || {}, mns = LB.mines || {}, mjn = LB.mahjong || {};
+  const mem = LB.memory || {}, snk = LB.snake || {}, mns = LB.mines || {};
   const rec = (ico, name, val, unit) => '<div class="rec"><span>' + ico + ' ' + name + '</span><b>' + (val != null ? val + ' ' + unit : '—') + '</b></div>';
   $('#lbRecords').innerHTML =
     rec('🃏', 'Lật Thẻ — ít lượt nhất', mem.bestMoves, 'lượt') +
     rec('⏱️', 'Lật Thẻ — nhanh nhất', mem.bestTime, 'giây') +
     rec('🐍', 'Rắn & Thang — ít lượt lắc nhất', snk.bestRolls, 'lần') +
     rec('💣', 'Dò Mìn — gỡ nhanh nhất', mns.bestTime, 'giây') +
-    rec('🧧', 'Mạt Chược — HÙ sớm nhất (còn)', mjn.bestWall, 'quân') +
     rec('🧱', 'Rút Gỗ — rút được nhiều nhất', (LB.jenga || {}).bestPulls, 'thanh') +
     rec('⚡', 'Tổng XP', ST.xp, 'XP');
 
@@ -4402,234 +4576,6 @@ GAME_IMPL.ganh = {
 
 <script>
 /* =========================================================
-   GAME 10 — DOMINO
-   ========================================================= */
-GAME_IMPL.domino = {
-  mount(board, side){
-    let hands, boneyard, chain, turn, over, busy, pending, passes, mySide;
-    const PIPS = { 0: [], 1: [4], 2: [0,8], 3: [0,4,8], 4: [0,2,6,8], 5: [0,2,4,6,8], 6: [0,2,3,5,6,8] };
-
-    const wrap = el('div', '');
-    wrap.style.width = '100%';
-    wrap.style.maxWidth = '560px';
-    const chainEl = el('div', 'dom-chain');
-    const handEl = el('div', 'dom-hand');
-    const sideEl = el('div', 'dom-sides');
-    wrap.appendChild(chainEl); wrap.appendChild(handEl); wrap.appendChild(sideEl);
-    board.appendChild(wrap);
-
-    function tileHTML(l, r, extra){
-      return '<div class="dom-tile ' + (extra || '') + '">' + halfHTML(l) + halfHTML(r) + '</div>';
-    }
-    function halfHTML(n){
-      let h = '<div class="half">';
-      for(let i = 0; i < 9; i++) h += '<i class="' + (PIPS[n].includes(i) ? 'on' : '') + '"></i>';
-      return h + '</div>';
-    }
-    function newDeck(){
-      const d = [];
-      for(let a = 0; a <= 6; a++) for(let b = a; b <= 6; b++) d.push({ a, b });
-      for(let i = d.length - 1; i > 0; i--){ const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; }
-      return d;
-    }
-    const pips = t => t.a + t.b;
-    const handPips = h => h.reduce((s, t) => s + t.a + t.b, 0);
-
-    let turnEl, statEl, drawBtn;
-    function buildSide(){
-      side.innerHTML = '';
-      turnEl = turnBox('Lượt của bạn', 'var(--cyan)');
-      side.appendChild(turnEl);
-      side.appendChild(modeBar('domino', () => reset()));
-      side.appendChild(diffBar('domino', null));
-      statEl = miniRow([{ k:'Bạn', v:7 }, { k:'Máy', v:7 }, { k:'Nọc', v:14 }]);
-      side.appendChild(statEl);
-      const btns = el('div', 'row');
-      drawBtn = el('button', 'btn', '⬇ Bốc nọc');
-      drawBtn.addEventListener('click', () => humanDraw());
-      const nb = el('button', 'btn primary', '↻ Ván mới');
-      nb.addEventListener('click', () => { sClick(); reset(); });
-      btns.appendChild(drawBtn); btns.appendChild(nb);
-      side.appendChild(btns);
-      side.appendChild(block('Luật chơi', '<ul><li>Mỗi người 7 quân, nối quân khớp số với <b>một trong hai đầu dây</b>.</li><li>Không có quân hợp lệ → bấm <b>Bốc nọc</b>.</li><li>Hết quân trước → thắng. Bị chặn cả hai → ai ít điểm hơn thắng.</li><li>Quân đi được cả 2 đầu sẽ hiện nút ◀ Trái / Phải ▶.</li></ul>'));
-      side.appendChild(block('Điểm thưởng', xpNote('domino', 80)));
-    }
-    function syncStat(){
-      const ai = mySide === 0 ? 1 : 0;
-      statEl.innerHTML = '';
-      [{ k:'Bạn', v:hands[0].length }, { k:'Máy', v:hands[1].length }, { k:'Nọc', v:boneyard.length }]
-        .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
-    }
-    function setTurn(txt, color){
-      turnEl.innerHTML = '<span class="dot" style="background:' + color + ';box-shadow:0 0 12px ' + color + '"></span><span>' + txt + '</span>';
-    }
-    const leftOpen = () => chain.length ? chain[0].l : null;
-    const rightOpen = () => chain.length ? chain[chain.length - 1].r : null;
-    function validSides(t){
-      if(!chain.length) return ['first'];
-      const L = leftOpen(), R = rightOpen();
-      const out = [];
-      if(t.a === L || t.b === L) out.push('left');
-      if(t.a === R || t.b === R) out.push('right');
-      return out;
-    }
-    function canPlay(h){ return h.some(t => validSides(t).length > 0); }
-
-    function render(){
-      chainEl.innerHTML = chain.length
-        ? chain.map(t => tileHTML(t.l, t.r)).join('')
-        : '<span style="font-size:12.5px;color:var(--muted)">Chưa có quân nào trên bàn — đánh quân đầu tiên!</span>';
-      const human = turn === 0;
-      handEl.innerHTML = '';
-      hands[0].forEach((t, idx) => {
-        const sides = validSides(t);
-        const playable = human && !over && !busy && sides.length > 0;
-        const d = el('div', '');
-        d.innerHTML = tileHTML(t.a, t.b, playable ? '' : 'dead');
-        const tile = d.firstChild;
-        const blocked = getMode('domino') === 'ai' && turn !== 0;
-        if(playable && !blocked){
-          tile.addEventListener('click', () => chooseTile(idx, sides));
-        } else {
-          tile.classList.add('dead');
-        }
-        handEl.appendChild(tile);
-      });
-      sideEl.innerHTML = '';
-      if(pending != null){
-        const box = el('div', '');
-        box.style.cssText = 'display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:var(--muted)';
-        const l = el('button', 'btn sm', '◀ Trái'); l.addEventListener('click', () => { sClick(); play(0, pending, 'left'); });
-        const r = el('button', 'btn sm', 'Phải ▶'); r.addEventListener('click', () => { sClick(); play(0, pending, 'right'); });
-        const c = el('button', 'btn sm', 'Huỷ'); c.addEventListener('click', () => { pending = null; render(); });
-        box.appendChild(l); box.appendChild(r); box.appendChild(c);
-        sideEl.appendChild(box);
-      }
-      syncStat();
-    }
-    function chooseTile(idx, sides){
-      if(sides.length === 1 && sides[0] === 'first') return play(0, idx, 'first');
-      if(sides.length === 1) return play(0, idx, sides[0]);
-      pending = idx; sClick(); render();
-    }
-    function play(player, idx, side){
-      const t = hands[player][idx];
-      if(!t) return;
-      if(!chain.length){
-        chain.push({ l: t.a, r: t.b });
-      } else if(side === 'left'){
-        const L = leftOpen();
-        chain.unshift(t.b === L ? { l: t.a, r: t.b } : { l: t.b, r: t.a });
-      } else {
-        const R = rightOpen();
-        chain.push(t.a === R ? { l: t.a, r: t.b } : { l: t.b, r: t.a });
-      }
-      hands[player].splice(idx, 1);
-      pending = null; passes = 0;
-      sMove();
-      render();
-      if(!hands[player].length) return finish(player);
-      turn = player === 0 ? 1 : 0;
-      nextTurn();
-    }
-    function nextTurn(){
-      if(over) return;
-      const pvp = getMode('domino') === 'pvp';
-      if(turn === 1 && !pvp){
-        busy = true; setTurn('Máy đang suy nghĩ…', 'var(--magenta)');
-        setTimeout(aiTurn, 620);
-      } else {
-        busy = false;
-        setTurn(pvp ? ('Lượt của ' + (turn === 0 ? 'Người 1' : 'Người 2')) : 'Lượt của bạn', turn === 0 ? 'var(--cyan)' : 'var(--magenta)');
-      }
-    }
-    function drawTile(player){
-      if(!boneyard.length) return false;
-      hands[player].push(boneyard.pop());
-      return true;
-    }
-    function humanDraw(){
-      if(over || busy || turn !== 0) return;
-      if(canPlay(hands[0])) return toast('Bạn vẫn còn quân đi được mà!');
-      if(!boneyard.length){ toast('Nọc đã hết — bạn mất lượt'); return pass(0); }
-      drawTile(0); sClick(); render();
-      if(canPlay(hands[0])) toast('Bốc được quân mới, hãy đánh tiếp!');
-      else humanDraw();
-    }
-    function pass(player){
-      passes++;
-      if(passes >= 2) return blockedEnd();
-      turn = player === 0 ? 1 : 0;
-      render(); nextTurn();
-    }
-    function blockedEnd(){
-      over = true;
-      const p0 = handPips(hands[0]), p1 = handPips(hands[1]);
-      const pvp = getMode('domino') === 'pvp';
-      const winner = p0 < p1 ? 0 : p1 < p0 ? 1 : -1;
-      if(pvp){
-        toast(winner < 0 ? '🤝 Hoà — hai bên bằng điểm!' : '🏆 ' + (winner === 0 ? 'Người 1' : 'Người 2') + ' thắng (ít điểm hơn)');
-        setTurn(winner < 0 ? 'Hoà (bí cả hai)' : (winner === 0 ? 'Người 1' : 'Người 2') + ' thắng — ít điểm hơn', 'var(--gold)');
-        return;
-      }
-      if(winner === 0){ sWin(); toast('🏆 Bạn thắng! ' + p0 + ' vs ' + p1 + ' điểm · +' + xpFor('domino', 80) + ' XP', 'good'); reward('win', xpFor('domino', 80)); setTurn('Bạn thắng — ít điểm hơn (' + p0 + ' vs ' + p1 + ')', 'var(--gold)'); }
-      else if(winner === 1){ sBad(); toast('💀 Máy thắng ' + p1 + ' vs ' + p0 + ' · +' + Math.floor(xpFor('domino', 80) / 4) + ' XP', 'bad'); reward('lose', xpFor('domino', 80)); setTurn('Máy thắng — ít điểm hơn', 'var(--red)'); }
-      else { toast('🤝 Hoà!'); reward('draw', xpFor('domino', 80)); setTurn('Hoà — hai bên bằng điểm', 'var(--gold)'); }
-    }
-    function aiTurn(){
-      if(over) return;
-      const lv = getDiff('domino');
-      const h = hands[1];
-      let opts = [];
-      h.forEach((t, i) => validSides(t).forEach(s => opts.push({ i, s })));
-      if(!opts.length){
-        if(boneyard.length){ drawTile(1); render(); return setTimeout(aiTurn, 420); }
-        busy = false; toast('Máy không có quân — mất lượt'); return pass(1);
-      }
-      let best;
-      if(lv === 'easy') best = pick(opts);
-      else {
-        const score = o => {
-          const t = h[o.i];
-          let v = pips(t);
-          if(t.a === t.b) v += lv === 'hard' ? 6 : 3;
-          return v;
-        };
-        opts.sort((x, y) => score(y) - score(x));
-        best = opts[0];
-      }
-      busy = false;
-      play(1, best.i, best.s);
-    }
-    function finish(player){
-      over = true; busy = false; render();
-      const pvp = getMode('domino') === 'pvp';
-      if(pvp){
-        sWin(); toast('🏆 ' + (player === 0 ? 'Người 1' : 'Người 2') + ' hết quân trước — thắng!');
-        setTurn((player === 0 ? 'Người 1' : 'Người 2') + ' thắng!', 'var(--gold)');
-        return;
-      }
-      if(player === 0){ sWin(); toast('🏆 Bạn hết quân trước — thắng! +' + xpFor('domino', 80) + ' XP', 'good'); reward('win', xpFor('domino', 80)); setTurn('Bạn thắng — hết quân trước 🎉', 'var(--gold)'); }
-      else { sBad(); toast('💀 Máy hết quân trước! +' + Math.floor(xpFor('domino', 80) / 4) + ' XP', 'bad'); reward('lose', xpFor('domino', 80)); setTurn('Máy thắng ván này', 'var(--red)'); }
-    }
-    function reset(){
-      const deck = newDeck();
-      hands = [deck.slice(0, 7), deck.slice(7, 14)];
-      boneyard = deck.slice(14);
-      chain = []; turn = 0; over = false; busy = false; pending = null; passes = 0;
-      mySide = 0;
-      render();
-      setTurn('Lượt của bạn — đánh quân đầu tiên', 'var(--cyan)');
-      if(drawBtn) drawBtn.disabled = false;
-    }
-    buildSide(); reset();
-    return () => { over = true; };
-  }
-};
-</script>
-
-<script>
-/* =========================================================
    GAME 11 — CỜ TỶ PHÚ 3D (phong cách Business Tour)
    40 ô · 2–4 người · 2D ⇄ 3D · nhà/khách sạn 3D · xúc xắc 3D
    ========================================================= */
@@ -6313,6 +6259,9 @@ GAME_IMPL.jenga = {
     const LAYERS = { easy: 10, normal: 14, hard: 18 };
     const L = 76, W = 24, H = 18, STEP = H + 2;
     let tower, pulled, over, turn = 0, busy, blockEls = [], rotX = -20, rotY = -32, sc = 1, dragged = false, dragStart = null;
+    /* phóng to / thu nhỏ + dịch chuyển khối gỗ */
+    let zoom = 1, panX = 0, panY = 0, zoomLbl = null;
+    const pointers = new Map(); let pinch = null;
 
     const scene = el('div', 'jg3-scene');
     const world = el('div', 'jg3-world');
@@ -6320,12 +6269,19 @@ GAME_IMPL.jenga = {
     board.appendChild(scene);
 
     const bar = el('div', 'jg3-bar');
-    const hint = el('span', 'jg3-hint', '👆 Kéo để xoay 360° · bấm thanh gỗ để rút');
+    const hint = el('span', 'jg3-hint', '👆 Kéo để xoay · Shift + kéo để dịch · ＋/－ hoặc chụm 2 ngón để phóng to');
     const mkBtn = (txt, fn) => { const b = el('button', 'btn sm', txt); b.addEventListener('click', () => { sClick(); fn(); }); return b; };
     const rotL = mkBtn('⟲', () => { rotY -= 20; applyView(); });
     const rotR = mkBtn('⟳', () => { rotY += 20; applyView(); });
     const rotZ = mkBtn('⟳ 90°', () => { rotY = -32; rotX = -20; applyView(); });
-    bar.appendChild(rotL); bar.appendChild(rotR); bar.appendChild(rotZ); bar.appendChild(hint);
+    const zOut = mkBtn('－', () => setZoom(zoom / 1.25));
+    const zIn  = mkBtn('＋', () => setZoom(zoom * 1.25));
+    const zFit = mkBtn('⤢', () => { zoom = 1; panX = 0; panY = 0; rotX = -20; rotY = -32; applyView(); });
+    zOut.title = 'Thu nhỏ khối gỗ'; zIn.title = 'Phóng to khối gỗ'; zFit.title = 'Về vừa khung';
+    zoomLbl = el('span', 'jg3-zoom', '100%');
+    bar.appendChild(rotL); bar.appendChild(rotR); bar.appendChild(rotZ);
+    bar.appendChild(zOut); bar.appendChild(zoomLbl); bar.appendChild(zIn); bar.appendChild(zFit);
+    bar.appendChild(hint);
     board.appendChild(bar);
 
     let turnEl, statEl, stabEl;
@@ -6352,7 +6308,7 @@ GAME_IMPL.jenga = {
       const nb = el('button', 'btn primary', '↻ Xây tháp mới');
       nb.addEventListener('click', () => { sClick(); reset(); });
       row.appendChild(nb); side.appendChild(row);
-      side.appendChild(block('Luật chơi', '<ul><li>Bấm một thanh gỗ để rút ra.</li><li>Càng rút nhiều, tháp càng chông chênh.</li><li>Ai làm tháp đổ thì thua.</li><li>Kéo chuột trên tháp để xoay góc nhìn.</li></ul>'));
+      side.appendChild(block('Luật chơi', '<ul><li>Bấm một thanh gỗ để rút ra.</li><li>Càng rút nhiều, tháp càng chông chênh.</li><li>Ai làm tháp đổ thì thua.</li><li>Kéo chuột trên tháp để xoay góc nhìn.</li><li>Dùng <b>＋ / －</b> để phóng to khối gỗ, <b>Shift + kéo</b> để dịch chuyển.</li></ul>'));
       side.appendChild(block('Điểm thưởng', xpNote('jenga', 70)));
     }
     function box3d(sx, sy, sz){
@@ -6368,8 +6324,16 @@ GAME_IMPL.jenga = {
       const w = scene.clientWidth || 560, h = scene.clientHeight || 460;
       const n = Math.max(3, tower.length);
       sc = Math.max(.36, Math.min(1.45, w / 430, (h - 34) / (n * STEP * .92 + H)));
-      world.style.setProperty('--sc', sc);
-      world.style.transform = 'scale(' + sc + ') rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+      const total = sc * zoom;
+      world.style.setProperty('--sc', total);
+      world.style.transform = 'translate3d(' + panX + 'px,' + panY + 'px,0) scale(' + total + ') rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+      if(zoomLbl) zoomLbl.textContent = Math.round(zoom * 100) + '%';
+      scene.classList.toggle('zoomed', zoom > 1.02 || panX !== 0 || panY !== 0);
+    }
+    function setZoom(z){
+      zoom = Math.max(.6, Math.min(3, z));
+      if(zoom <= 1.02){ panX = 0; panY = 0; }
+      applyView();
     }
     function stability(){
       let s = 100;
@@ -6403,6 +6367,7 @@ GAME_IMPL.jenga = {
           slot.style.transform = 'translate3d(' + x + 'px,' + (-(li * STEP) + yOff) + 'px,' + z + 'px)';
           const blk = el('div', 'jg3-blk');
           blk.innerHTML = even ? box3d(L, H, W) : box3d(W, H, L);
+          blk.title = 'Tầng ' + (li + 1) + ' · thanh ' + (bi + 1);
           blk.addEventListener('click', () => { if(dragged || over || busy) return; humanPull(li, bi); });
           slot.appendChild(blk);
           world.appendChild(slot);
@@ -6490,7 +6455,7 @@ GAME_IMPL.jenga = {
       tower = [];
       for(let i = 0; i < Ln; i++) tower.push({ alive: [true, true, true] });
       pulled = 0; over = false; busy = false; turn = 0;
-      rotX = -20; rotY = -32;
+      rotX = -20; rotY = -32; zoom = 1; panX = 0; panY = 0;
       world.classList.remove('fall');
       scene.classList.remove('shake');
       render();
@@ -6498,24 +6463,56 @@ GAME_IMPL.jenga = {
     }
     /* ---- xoay bằng chuột / chạm ---- */
     scene.addEventListener('pointerdown', e => {
-      dragStart = { x: e.clientX, y: e.clientY, rx: rotX, ry: rotY };
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if(pointers.size === 2){                       // chụm 2 ngón = phóng to
+        const p = [...pointers.values()];
+        pinch = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1, z: zoom };
+        dragStart = null; dragged = true;
+        return;
+      }
+      dragStart = { x: e.clientX, y: e.clientY, rx: rotX, ry: rotY, px: panX, py: panY,
+                    pan: e.shiftKey || e.button === 1 };
       dragged = false;
       try { scene.setPointerCapture(e.pointerId); } catch(err){}
     });
     scene.addEventListener('pointermove', e => {
+      if(pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if(pointers.size === 2 && pinch){               // chụm 2 ngón
+        const p = [...pointers.values()];
+        const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1;
+        setZoom(pinch.z * (d / pinch.d));
+        return;
+      }
       if(!dragStart) return;
       const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
       if(!dragged && Math.abs(dx) + Math.abs(dy) > 6) dragged = true;
       if(dragged){
-        rotY = dragStart.ry + dx * 0.5;
-        rotX = Math.max(-72, Math.min(12, dragStart.rx - dy * 0.32));
+        if(dragStart.pan){                            // Shift + kéo = dịch chuyển
+          panX = dragStart.px + dx; panY = dragStart.py + dy;
+        } else {
+          rotY = dragStart.ry + dx * 0.5;
+          rotX = Math.max(-72, Math.min(12, dragStart.rx - dy * 0.32));
+        }
         applyView();
       }
     });
-    const endDrag = () => { dragStart = null; setTimeout(() => { dragged = false; }, 80); };
+    const endDrag = (e) => {
+      if(e && e.pointerId != null) pointers.delete(e.pointerId);
+      if(pointers.size < 2) pinch = null;
+      dragStart = null;
+      setTimeout(() => { dragged = false; }, 80);
+    };
     scene.addEventListener('pointerup', endDrag);
     scene.addEventListener('pointercancel', endDrag);
-    scene.addEventListener('pointerleave', () => { if(dragStart) endDrag(); });
+    scene.addEventListener('pointerleave', e => { if(dragStart) endDrag(e); });
+    /* Ctrl/⌘ + lăn chuột = phóng to, thu nhỏ */
+    scene.addEventListener('wheel', e => {
+      if(!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      setZoom(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12));
+    }, { passive: false });
+    /* nháy đúp = về vừa khung */
+    scene.addEventListener('dblclick', () => { zoom = 1; panX = 0; panY = 0; rotX = -20; rotY = -32; applyView(); });
 
     buildSide(); reset();
     return () => { over = true; };
@@ -6858,268 +6855,6 @@ GAME_IMPL.battleship = {
 
 <script>
 /* =========================================================
-   GAME 15 — BÀI UNO
-   ========================================================= */
-GAME_IMPL.uno = {
-  mount(board, side){
-    const COLS = ['r', 'g', 'b', 'y'];
-    const LBL = { skip:'⊘', rev:'⇄', d2:'+2', wild:'★', wd4:'+4' };
-    const label = v => LBL[v] || v;
-    let deck, discard, hands, over, turn, color, busy, choosing, pendingWild, pendingPlayer, drew, wrap;
-
-    const pvp = () => getMode('uno') === 'pvp';
-    const names = ['Người 1', 'Người 2'];
-    const nameOf = p => pvp() ? names[p] : (p === 0 ? 'bạn' : 'Máy');
-    const top = () => discard[discard.length - 1];
-    const legal = c => c && (c.c === 'w' || c.c === color || c.v === top().v);
-
-    let turnEl, statEl, drawBtn, passBtn;
-    const setTurn = (txt, c2) => { if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c2 + ';box-shadow:0 0 12px ' + c2 + '"></span><span>' + txt + '</span>'; };
-
-    function shuffleArr(a){
-      for(let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; }
-      return a;
-    }
-    function buildDeck(){
-      const d = [];
-      COLS.forEach(c => {
-        d.push({ c, v:'0' });
-        for(let k = 1; k <= 9; k++){ d.push({ c, v:'' + k }); d.push({ c, v:'' + k }); }
-        ['skip', 'rev', 'd2'].forEach(v => { d.push({ c, v }); d.push({ c, v }); });
-      });
-      for(let k = 0; k < 4; k++){ d.push({ c:'w', v:'wild' }); d.push({ c:'w', v:'wd4' }); }
-      return shuffleArr(d);
-    }
-    function reshuffle(){
-      if(deck.length) return;
-      const t = discard.pop();
-      deck = shuffleArr(discard.slice());
-      discard = [t];
-      toast('Xào lại bộ bài ♻️');
-    }
-    function drawTo(p, n){
-      for(let k = 0; k < n; k++){
-        reshuffle();
-        if(!deck.length) break;
-        hands[p].push(deck.pop());
-      }
-    }
-    function buildSide(){
-      side.innerHTML = '';
-      turnEl = turnBox('Lượt của bạn', 'var(--cyan)');
-      side.appendChild(turnEl);
-      side.appendChild(modeBar('uno', () => reset()));
-      side.appendChild(diffBar('uno', () => reset()));
-      statEl = miniRow([{ k:'Tay bạn', v:7 }, { k:'Tay đối thủ', v:7 }, { k:'Nọc', v:0 }]);
-      side.appendChild(statEl);
-      const box = el('div', 'side-block');
-      box.innerHTML = '<h5>Hành động</h5>';
-      drawBtn = el('button', 'btn primary', '🃏 Bốc bài');
-      drawBtn.style.width = '100%';
-      drawBtn.addEventListener('click', humanDraw);
-      box.appendChild(drawBtn);
-      const row = el('div', 'row'); row.style.marginTop = '8px';
-      passBtn = el('button', 'btn', '» Bỏ lượt');
-      passBtn.addEventListener('click', () => { if(drew && !over){ drew = false; endTurn(0); } });
-      row.appendChild(passBtn);
-      const nb = el('button', 'btn', '↻ Ván mới');
-      nb.addEventListener('click', () => { sClick(); reset(); });
-      row.appendChild(nb);
-      box.appendChild(row); side.appendChild(box);
-      side.appendChild(block('Luật chơi', '<ul><li>Đánh lá cùng màu hoặc cùng số với lá trên cùng.</li><li>Không có lá hợp lệ → bấm Bốc bài.</li><li>+2 / +4 bắt đối thủ bốc và mất lượt.</li><li>Hết bài trước là thắng.</li></ul>'));
-      side.appendChild(block('Điểm thưởng', xpNote('uno', 100)));
-    }
-    function cardHTML(c, extra, clickable){
-      const col = c.c === 'w' ? 'w' : c.c;
-      return '<button type="button" class="uo-c ' + col + ' ' + (extra || '') + '"' +
-        (clickable ? '' : ' tabindex="-1"') + '>' + label(c.v) + '</button>';
-    }
-    function render(){
-      const me = pvp() ? turn : 0;
-      wrap.innerHTML = '';
-      const piles = el('div', 'uo-piles');
-      piles.innerHTML =
-        '<div class="uo-pile"><div class="uo-c uo-back sm">' + hands[1 - me].length + '</div><span>' + nameOf(1 - me) + '</span></div>' +
-        '<div class="uo-pile">' + cardHTML(top(), '', false) + '<span>Trên cùng · màu ' + colorName(color) + '</span></div>' +
-        '<div class="uo-pile"><div class="uo-c uo-back sm">' + deck.length + '</div><span>Nọc</span></div>';
-      wrap.appendChild(piles);
-
-      const handEl = el('div', 'uo-hand');
-      hands[me].forEach((c, i) => {
-        const ok = legal(c) && !over && !busy && !choosing && (pvp() || turn === 0);
-        const holder = el('div', '', cardHTML(c, ok ? 'play' : 'dim'));
-        const btn = holder.firstChild;
-        if(ok) btn.addEventListener('click', () => humanPlay(i));
-        handEl.appendChild(btn);
-      });
-      wrap.appendChild(handEl);
-
-      if(choosing && (pvp() || pendingPlayer === 0)){
-        const ch = el('div', 'row');
-        ch.style.marginTop = '14px';
-        ch.style.justifyContent = 'center';
-        COLS.forEach(c => {
-          const b = el('button', 'btn', colorDot(c));
-          b.style.width = '54px';
-          b.addEventListener('click', () => chooseColor(c));
-          ch.appendChild(b);
-        });
-        wrap.appendChild(el('div', '', '<p style="text-align:center;margin:12px 0 0;font-size:12.5px;color:var(--muted)">Chọn màu cho lá đổi màu:</p>'));
-        wrap.appendChild(ch);
-      }
-      if(statEl){
-        statEl.innerHTML = '';
-        [{ k: pvp() ? 'Tay ' + names[turn] : 'Tay bạn', v: hands[pvp() ? turn : 0].length },
-         { k:'Tay đối thủ', v: hands[1 - (pvp() ? turn : 0)].length },
-         { k:'Nọc', v: deck.length }]
-          .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
-      }
-      drawBtn.disabled = over || !!busy || choosing || (pvp() ? false : turn !== 0);
-      passBtn.disabled = !drew || over || choosing;
-    }
-    const colorName = c => ({ r:'Đỏ', g:'Xanh lá', b:'Xanh dương', y:'Vàng', w:'đổi màu' })[c] || '—';
-    const colorDot = c => '<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:' +
-      ({ r:'#e11d48', g:'#22c55e', b:'#3b82f6', y:'#eab308' })[c] + '"></span>';
-    function humanPlay(i){
-      if(over || busy || choosing) return;
-      const seat = pvp() ? turn : 0;
-      if(!legal(hands[seat][i])){ sBad(); return; }
-      play(seat, i);
-    }
-    function play(p, idx){
-      const card = hands[p].splice(idx, 1)[0];
-      discard.push(card);
-      sMove();
-      drew = false;
-      if(card.c === 'w'){
-        pendingWild = card; pendingPlayer = p;
-        choosing = true; render();
-        setTurn('Chọn màu cho lá ' + label(card.v), 'var(--gold)');
-        if(!pvp() && p === 1) setTimeout(() => chooseColor(aiBestColor()), 650);
-        return;
-      }
-      color = card.c;
-      afterPlay(p, card);
-    }
-    function chooseColor(c){
-      if(!choosing) return;
-      color = c; choosing = false; sClick();
-      const p = pendingPlayer, card = pendingWild;
-      pendingWild = null;
-      afterPlay(p, card);
-    }
-    function afterPlay(p, card){
-      const opp = 1 - p;
-      const n = card.v === 'd2' ? 2 : card.v === 'wd4' ? 4 : 0;
-      if(n) drawTo(opp, n);
-      if(hands[p].length === 0) return finish(p);
-      const again = ['skip', 'rev', 'd2', 'wd4'].indexOf(card.v) >= 0;
-      endTurn(again ? p : opp);
-    }
-    function endTurn(nextP){
-      turn = nextP;
-      render();
-      if(!pvp() && turn === 1){
-        setTurn('Máy đang suy nghĩ…', 'var(--magenta)');
-        setTimeout(aiTurn, 780);
-      } else {
-        setTurn(pvp() ? 'Lượt của ' + names[turn] : 'Lượt của bạn', turn === 0 ? 'var(--cyan)' : 'var(--magenta)');
-      }
-    }
-    function humanDraw(){
-      if(over || busy || choosing) return;
-      if(!pvp() && turn !== 0) return;
-      const seat = pvp() ? turn : 0;
-      drawTo(seat, 1); sClick(); drew = true; render();
-      const idx = hands[seat].length - 1;
-      if(legal(hands[seat][idx])){
-        setTurn('Bốc được lá hợp lệ — đánh hoặc bấm Bỏ lượt', 'var(--gold)');
-      } else {
-        toast('Không có lá hợp lệ — mất lượt');
-        drew = false;
-        endTurn(1 - seat);
-      }
-    }
-    function aiBestColor(){
-      const cnt = { r:0, g:0, b:0, y:0 };
-      hands[1].forEach(c => { if(c.c !== 'w') cnt[c.c]++; });
-      return COLS.slice().sort((x, y) => cnt[y] - cnt[x])[0];
-    }
-    function aiTurn(){
-      if(over || pvp()) return;
-      const h = hands[1];
-      let opts = h.map((c, i) => ({ c, i })).filter(o => legal(o.c));
-      if(!opts.length){
-        drawTo(1, 1); render();
-        const idx = h.length - 1;
-        if(idx >= 0 && legal(h[idx])){ play(1, idx); }
-        else { toast('Máy không đánh được'); endTurn(0); }
-        return;
-      }
-      const lv = getDiff('uno');
-      let mv;
-      if(lv === 'easy') mv = opts[0];
-      else {
-        const attack = o => o.c.v === 'd2' || o.c.v === 'wd4';
-        const oppLow = hands[0].length <= 2;
-        let pool = opts.filter(o => o.c.c !== 'w');
-        if(!pool.length) pool = opts;
-        if(lv === 'hard' && oppLow){
-          const atk = opts.filter(attack);
-          if(atk.length) pool = atk;
-        }
-        const same = pool.filter(o => o.c.c === color);
-        mv = (same.length ? same : pool)[0];
-      }
-      if(!mv) mv = opts[0];
-      play(1, mv.i);
-    }
-    function finish(p){
-      over = true; render();
-      const humanWin = pvp() ? false : p === 0;
-      if(pvp()){
-        sWin();
-        toast('🏆 ' + names[p] + ' hết bài trước — thắng!');
-        setTurn(names[p] + ' thắng!', 'var(--gold)');
-        return;
-      }
-      if(humanWin){
-        sWin();
-        const bonus = xpFor('uno', 100);
-        toast('🎉 Hết bài! Bạn thắng UNO +' + bonus + ' XP', 'good');
-        reward('win', bonus);
-        setTurn('Bạn thắng — hết bài trước 🎉', 'var(--gold)');
-      } else {
-        toast('😖 Máy đã hết bài trước.', 'bad');
-        setTurn('Bạn thua ván này 😖', 'var(--red)');
-        reward('lose', 15);
-      }
-    }
-    function reset(){
-      deck = buildDeck(); discard = []; hands = [[], []];
-      for(let k = 0; k < 7; k++){ hands[0].push(deck.pop()); hands[1].push(deck.pop()); }
-      let first = null;
-      while(!first && deck.length){
-        const c = deck.pop();
-        if(c.c === 'w') deck.unshift(c); else first = c;
-      }
-      discard.push(first || { c:'r', v:'7' });
-      color = discard[0].c;
-      turn = 0; over = false; busy = false; choosing = false; drew = false;
-      pendingWild = null; pendingPlayer = 0;
-      render();
-      setTurn(pvp() ? 'Lượt của Người 1' : 'Lượt của bạn', 'var(--cyan)');
-    }
-    wrap = el('div');
-    board.appendChild(wrap);
-    buildSide(); reset();
-    return () => { over = true; };
-  }
-};
-</script>
-
-<script>
-/* =========================================================
    GAME 16 — CỜ CÁ NGỰA (HORSE RACE)
    ========================================================= */
 GAME_IMPL.canua = {
@@ -7389,378 +7124,1070 @@ GAME_IMPL.canua = {
 
 <script>
 /* =========================================================
-   GAME 17 — MẠT CHƯỢC (MAHJONG 3 NGƯỜI)
-   ========================================================= */
-GAME_IMPL.mahjong = {
-  mount(board, side){
-    const HONOR = ['東', '南', '西', '北', '中', '發', '白'];
-    let wall, hands, melds, river, turn, over, busy, pendingClaim, wrap, manualSort = false, sortSel = -1, sortBtn;
-
-    const pvp = () => getMode('mahjong') === 'pvp';
-    const isHuman = p => p === 0 || (pvp() && p === 1);
-    const seatName = p => p === 0 ? 'Bạn' : ('Máy ' + (p === 1 ? 'A' : 'B'));
-    const tileLabel = t => t < 9 ? (t + 1) + 'V' : t < 18 ? (t - 8) + 'S' : t < 27 ? (t - 17) + 'Đ' : HONOR[t - 27];
-    const namesVN = t => t < 9 ? 'Vạn ' + (t + 1) : t < 18 ? 'Sách ' + (t - 8) : t < 27 ? 'Đồng ' + (t - 17) : HONOR[t - 27];
-
-    let turnEl, statEl, actEl;
-    const setTurn = (txt, c) => { if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c + ';box-shadow:0 0 12px ' + c + '"></span><span>' + txt + '</span>'; };
-
-    function buildSide(){
-      side.innerHTML = '';
-      turnEl = turnBox('Bốc bài để bắt đầu', 'var(--cyan)');
-      side.appendChild(turnEl);
-      side.appendChild(modeBar('mahjong', () => reset()));
-      side.appendChild(diffBar('mahjong', () => reset()));
-      statEl = miniRow([{ k:'Tường', v:0 }, { k:'Bài bạn', v:13 }, { k:'Bộ', v:0 }]);
-      side.appendChild(statEl);
-      const box = el('div', 'side-block');
-      box.innerHTML = '<h5>Hành động</h5>';
-      actEl = el('div', 'row');
-      box.appendChild(actEl);
-      const sbox = el('div', 'side-block setup-block');
-      sbox.style.marginTop = '10px';
-      sbox.innerHTML = '<h5>Sắp xếp bài</h5>';
-      sortBtn = el('button', 'btn', '🔀 Tự xếp bài');
-      sortBtn.style.width = '100%';
-      sortBtn.addEventListener('click', () => {
-        manualSort = !manualSort; sortSel = -1;
-        sortBtn.classList.toggle('primary', manualSort);
-        sortBtn.textContent = manualSort ? '✋ Đang xếp — bấm để đánh bài' : '🔀 Tự xếp bài';
-        sClick(); render();
-        if(manualSort){
-          toast('Bấm 2 quân trên tay để đổi chỗ cho nhau');
-          setTurn('Đang sắp xếp bài — bấm nút để trở lại đánh bài', 'var(--gold)');
-        }
-      });
-      sbox.appendChild(sortBtn);
-      sbox.appendChild(el('div', 'diff-note', 'Tự sắp quân trên tay theo ý bạn, không đổi luật chơi.'));
-      side.appendChild(sbox);
-      const row = el('div', 'row');
-      row.style.marginTop = '8px';
-      const nb = el('button', 'btn primary', '↻ Ván mới');
-      nb.addEventListener('click', () => { sClick(); reset(); });
-      row.appendChild(nb); box.appendChild(row);
-      side.appendChild(box);
-      side.appendChild(block('Luật chơi', '<ul><li>13 quân trong tay, tới lượt bốc 1 quân rồi đánh 1 quân.</li><li>Đủ <b>4 bộ + 1 đôi</b> là HÙ.</li><li>Bộ = 3 quân giống nhau (phỗng) hoặc 3 quân liên tiếp cùng chất (ăn).</li><li>Ăn/phỗng quân người trước vừa đánh để hoàn thiện bài.</li></ul>'));
-      side.appendChild(block('Điểm thưởng', xpNote('mahjong', 160)));
-    }
-    const countArr = arr => {
-      const c = new Array(34).fill(0);
-      arr.forEach(t => c[t]++);
-      return c;
-    };
-    function canFormSets(cnt, need){
-      if(need === 0) return cnt.every(x => x === 0);
-      let t = -1;
-      for(let i = 0; i < 34; i++) if(cnt[i] > 0){ t = i; break; }
-      if(t < 0) return false;
-      if(cnt[t] >= 3){
-        cnt[t] -= 3;
-        const ok = canFormSets(cnt, need - 1);
-        cnt[t] += 3;
-        if(ok) return true;
-      }
-      if(t < 27 && (t % 9) <= 6 && cnt[t + 1] > 0 && cnt[t + 2] > 0){
-        cnt[t]--; cnt[t + 1]--; cnt[t + 2]--;
-        const ok = canFormSets(cnt, need - 1);
-        cnt[t]++; cnt[t + 1]++; cnt[t + 2]++;
-        if(ok) return true;
-      }
-      return false;
-    }
-    function isWin(cnt, need){
-      for(let t = 0; t < 34; t++){
-        if(cnt[t] >= 2){
-          cnt[t] -= 2;
-          const ok = canFormSets(cnt, need);
-          cnt[t] += 2;
-          if(ok) return true;
-        }
-      }
-      return false;
-    }
-    function canWinNow(p){
-      const c = countArr(hands[p]);
-      return isWin(c, 4 - melds[p].length);
-    }
-    function tileHTML(t, extra, cls){
-      return '<button type="button" class="mj-t ' + (cls || '') + (t >= 27 ? ' hon' : '') + ' ' + (extra || '') + '" data-t="' + t + '">' + tileLabel(t) + '</button>';
-    }
-    function meldsHTML(p){
-      if(!melds[p].length) return '';
-      return '<span style="display:inline-flex;gap:3px;margin-left:6px">' +
-        melds[p].map(m => '<span style="display:inline-flex;gap:1px">' + m.tiles.map(t => tileHTML(t, '', 'sm')).join('') + '</span>').join('') + '</span>';
-    }
-    function render(){
-      wrap.innerHTML = '';
-      [1, 2].forEach(p => {
-        const line = el('div', 'mj-seatline');
-        line.innerHTML = '<span>' + (isHuman(p) ? '🙋 ' + seatName(p) : '🤖 ' + seatName(p)) + ' · ' + hands[p].length + ' quân</span>' + meldsHTML(p);
-        wrap.appendChild(line);
-        if(!isHuman(p)){
-          const backs = el('div', 'mj-hand');
-          backs.style.marginBottom = '4px';
-          for(let i = 0; i < hands[p].length; i++) backs.insertAdjacentHTML('beforeend', '<span class="mj-t sm back"></span>');
-          wrap.appendChild(backs);
-        }
-        if(isHuman(p) && !(p === 0)){
-          const canP = !over && !busy && turn === p && !pendingClaim && !manualSort;
-          const h = el('div', 'mj-hand');
-          hands[p].forEach((t, i) => { h.insertAdjacentHTML('beforeend', tileHTML(t, canP ? 'play' : '', sortSel === i && manualSort ? 'sel' : '')); });
-          wrap.appendChild(h);
-          if(!over && !busy && turn === p && !pendingClaim){
-            if(manualSort) h.querySelectorAll('.mj-t').forEach((btn, i) => btn.addEventListener('click', () => sortClick(p, i)));
-            else h.querySelectorAll('.mj-t').forEach((btn, i) => btn.addEventListener('click', () => humanDiscard(p, i)));
-          }
-        }
-      });
-      const rv = el('div', 'mj-river');
-      rv.innerHTML = river.slice(-30).map(r => tileHTML(r.tile, '', 'sm')).join('') || '<span style="font-size:11.5px;color:var(--muted)">Bàn chưa có quân nào</span>';
-      wrap.appendChild(rv);
-      const mine = el('div', 'mj-hand');
-      mine.style.marginTop = '10px';
-      const canPlay0 = !over && !busy && turn === 0 && !pendingClaim && !manualSort;
-      hands[0].forEach((t, i) => { mine.insertAdjacentHTML('beforeend', tileHTML(t, canPlay0 ? 'play' : '', sortSel === i && manualSort ? 'sel' : '')); });
-      wrap.appendChild(mine);
-      if(!over && !busy && turn === 0 && !pendingClaim){
-        if(manualSort) mine.querySelectorAll('.mj-t').forEach((btn, i) => btn.addEventListener('click', () => sortClick(0, i)));
-        else mine.querySelectorAll('.mj-t').forEach((btn, i) => btn.addEventListener('click', () => humanDiscard(0, i)));
-      }
-      if(statEl){
-        statEl.innerHTML = '';
-        [{ k:'Tường', v: wall.length }, { k:'Bài bạn', v: hands[0].length }, { k:'Bộ', v: melds[0].length }]
-          .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
-      }
-      renderActions();
-    }
-    function renderActions(){
-      if(!actEl) return;
-      actEl.innerHTML = '';
-      const btn = (txt, fn, primary) => {
-        const b = el('button', 'btn' + (primary ? ' primary' : ''), txt);
-        b.style.flex = '1';
-        b.addEventListener('click', fn);
-        actEl.appendChild(b);
-      };
-      if(pendingClaim && isHuman(pendingClaim.seat)){
-        const P = pendingClaim;
-        P.opts.forEach(o => {
-          const label = o.type === 'hu' ? '🏆 HÙ' : o.type === 'pong' ? '🀫 Phỗng ' + tileLabel(P.tile) : '🥢 Ăn ' + o.tiles.map(tileLabel).join('-') + '-' + tileLabel(P.tile);
-          btn(label, () => { const seat = P.seat; pendingClaim = null; applyClaim(seat, o, P.tile, P.fromSeat); }, o.type === 'hu');
-        });
-        btn('✋ Bỏ qua', () => humanPass());
-        return;
-      }
-      if(!over && !busy && !pendingClaim && isHuman(turn) && canWinNow(turn)){
-        btn('🏆 HÙ (bài đã đủ)', () => finish(turn), true);
-      }
-    }
-    function sortClick(seat, i){
-      if(!manualSort || over || busy || turn !== seat) return;
-      if(sortSel < 0){ sortSel = i; sClick(); render(); return; }
-      if(sortSel === i){ sortSel = -1; render(); return; }
-      const h = hands[seat];
-      const tmp = h[sortSel]; h[sortSel] = h[i]; h[i] = tmp;
-      sortSel = -1; sMove(); render();
-    }
-    function humanDiscard(seat, i){
-      if(over || busy || turn !== seat || pendingClaim) return;
-      const tile = hands[seat].splice(i, 1)[0];
-      afterDiscard(seat, tile);
-    }
-    function humanClaim(opt){
-      if(!pendingClaim) return;
-      const P = pendingClaim;
-      pendingClaim = null;
-      applyClaim(0, opt, P.tile, P.fromSeat);
-    }
-    function humanPass(){
-      if(!pendingClaim) return;
-      const P = pendingClaim;
-      pendingClaim = null;
-      resolveAI(P.tile, P.fromSeat);
-    }
-    function humanClaimUnused(){}
-    function claimOptions(p, tile, fromSeat){
-      const out = [];
-      const cnt = countArr(hands[p]);
-      const test = cnt.slice(); test[tile]++;
-      if(isWin(test, 4 - melds[p].length)) out.push({ type:'hu' });
-      if(cnt[tile] >= 2) out.push({ type:'pong' });
-      if(p === (fromSeat + 1) % 3 && tile < 27){
-        const n = tile % 9;
-        if(n >= 2 && cnt[tile - 2] && cnt[tile - 1]) out.push({ type:'chow', tiles:[tile - 2, tile - 1] });
-        if(n >= 1 && n <= 7 && cnt[tile - 1] && cnt[tile + 1]) out.push({ type:'chow', tiles:[tile - 1, tile + 1] });
-        if(n <= 6 && cnt[tile + 1] && cnt[tile + 2]) out.push({ type:'chow', tiles:[tile + 1, tile + 2] });
-      }
-      return out;
-    }
-    function afterDiscard(seat, tile){
-      river.push({ seat, tile });
-      sClick(); render();
-      const humanSeat = [0].concat(pvp() ? [1] : []).filter(p => p !== seat && claimOptions(p, tile, seat).length);
-      if(humanSeat.length){
-        const p = humanSeat[0];
-        pendingClaim = { tile, fromSeat: seat, seat: p, opts: claimOptions(p, tile, seat) };
-        render();
-        setTurn('Bạn có thể ' + (pendingClaim.opts.some(o => o.type === 'hu') ? 'HÙ ' : '') + 'ăn quân ' + namesVN(tile), 'var(--gold)');
-        return;
-      }
-      resolveAI(tile, seat);
-    }
-    function resolveAI(tile, fromSeat){
-      const cands = [0, 1, 2].filter(p => p !== fromSeat && !isHuman(p))
-        .map(p => ({ p, opts: claimOptions(p, tile, fromSeat) }))
-        .filter(x => x.opts.length);
-      const hu = cands.find(x => x.opts.some(o => o.type === 'hu'));
-      if(hu) return applyClaim(hu.p, hu.opts.find(o => o.type === 'hu'), tile, fromSeat);
-      const lv = getDiff('mahjong');
-      for(const c of cands){
-        const pong = c.opts.find(o => o.type === 'pong');
-        if(pong && (lv !== 'easy' || Math.random() < .6)) return applyClaim(c.p, pong, tile, fromSeat);
-        const chow = c.opts.find(o => o.type === 'chow');
-        if(chow && lv !== 'easy' && Math.random() < .5) return applyClaim(c.p, chow, tile, fromSeat);
-      }
-      nextSeat(fromSeat);
-    }
-    function removeTiles(p, tiles){
-      tiles.forEach(t => {
-        const i = hands[p].indexOf(t);
-        if(i >= 0) hands[p].splice(i, 1);
-      });
-    }
-    function applyClaim(p, opt, tile, fromSeat){
-      pendingClaim = null;
-      if(opt.type === 'hu'){
-        finish(p, tile, fromSeat);
-        return;
-      }
-      if(opt.type === 'pong'){
-        removeTiles(p, [tile, tile]);
-        melds[p].push({ type:'pong', tiles:[tile, tile, tile] });
-      } else {
-        removeTiles(p, opt.tiles);
-        melds[p].push({ type:'chow', tiles: opt.tiles.concat([tile]).sort((a, b) => a - b) });
-      }
-      river.pop();
-      sMove();
-      turn = p;
-      render();
-      if(isHuman(p)){
-        setTurn('Bạn đã ' + (opt.type === 'pong' ? 'phỗng' : 'ăn') + ' — đánh 1 quân', 'var(--cyan)');
-      } else {
-        setTurn('Máy ' + (p === 1 ? 'A' : 'B') + ' vừa ' + (opt.type === 'pong' ? 'phỗng' : 'ăn'), 'var(--magenta)');
-        busy = true;
-        setTimeout(() => { busy = false; aiDiscard(p); }, 900);
-      }
-    }
-    function nextSeat(seat){
-      turn = (seat + 1) % 3;
-      drawPhase(turn);
-    }
-    function drawPhase(seat){
-      if(over) return;
-      if(!wall.length) return endDraw();
-      const t = wall.pop();
-      hands[seat].push(t);
-      if(!manualSort) hands[seat].sort((a, b) => a - b);
-      render();
-      if(isHuman(seat)){
-        setTurn('Lượt của ' + seatName(seat) + ' — bốc được ' + namesVN(t), seat === 0 ? 'var(--cyan)' : 'var(--magenta)');
-        if(canWinNow(seat)) toast('🎉 Bài đã đủ — bấm HÙ!', 'good');
-        render();
-      } else {
-        busy = true;
-        setTurn('Máy ' + (seat === 1 ? 'A' : 'B') + ' đang tính…', 'var(--magenta)');
-        setTimeout(() => { busy = false; aiDiscard(seat); }, 850);
-      }
-    }
-    function aiDiscard(seat){
-      if(over) return;
-      if(canWinNow(seat)) return finish(seat);
-      const h = hands[seat];
-      const cnt = countArr(h);
-      const lv = getDiff('mahjong');
-      const score = t => {
-        let s = (cnt[t] - 1) * 28;
-        if(t < 27){
-          const n = t % 9;
-          if(n > 0 && cnt[t - 1]) s += 12;
-          if(n < 8 && cnt[t + 1]) s += 12;
-          if(n > 1 && cnt[t - 2]) s += 5;
-          if(n < 7 && cnt[t + 2]) s += 5;
-          if(n >= 2 && n <= 6) s += 4;
-        } else s -= 8;
-        return s;
-      };
-      let worst = 0, ws = 1e9;
-      h.forEach((t, i) => {
-        const s = score(t) + (lv === 'easy' ? Math.random() * 14 : Math.random() * 2);
-        if(s < ws){ ws = s; worst = i; }
-      });
-      const tile = h.splice(worst, 1)[0];
-      afterDiscard(seat, tile);
-    }
-    function endDraw(){
-      over = true; render();
-      toast('Hết quân trên tường — ván hoà 🤝');
-      setTurn('Hoà — hết quân trên tường', 'var(--gold)');
-    }
-    function finish(p, tile, fromSeat){
-      over = true;
-      if(tile != null) river.push({ seat: fromSeat, tile });
-      render();
-      if(pvp() && p === 1){
-        sWin();
-        toast('🏆 Người 2 đã HÙ!');
-        setTurn('Người 2 thắng — HÙ!', 'var(--gold)');
-        return;
-      }
-      if(p === 0 || (pvp() && p === 0)){
-        sWin();
-        const bonus = xpFor('mahjong', 160);
-        lbRecord('mahjong', 'bestWall', wall.length, false);
-        toast('🏆 HÙ! Bạn thắng ván mạt chược +' + bonus + ' XP', 'good');
-        reward('win', bonus);
-        setTurn('Bạn đã HÙ — thắng ván! 🏆', 'var(--gold)');
-      } else {
-        toast('😖 Máy đã HÙ trước bạn.', 'bad');
-        setTurn('Máy HÙ — bạn thua ván này 😖', 'var(--red)');
-        reward('lose', 18);
-      }
-    }
-    function reset(){
-      wall = [];
-      for(let t = 0; t < 34; t++){
-        const reps = t < 27 ? 4 : 4;
-        for(let k = 0; k < reps; k++) wall.push(t);
-      }
-      for(let i = wall.length - 1; i > 0; i--){ const j = rnd(i + 1); const tmp = wall[i]; wall[i] = wall[j]; wall[j] = tmp; }
-      hands = [[], [], []];
-      melds = [[], [], []];
-      river = [];
-      for(let k = 0; k < 13; k++) for(let p = 0; p < 3; p++) hands[p].push(wall.pop());
-      hands.forEach(h => h.sort((a, b) => a - b));
-      turn = 0; over = false; busy = false; pendingClaim = null; sortSel = -1;
-      render();
-      setTurn('Lượt của bạn — bốc bài', 'var(--cyan)');
-      setTimeout(() => { if(!over) drawPhase(0); }, 400);
-    }
-    wrap = el('div');
-    board.appendChild(wrap);
-    buildSide(); reset();
-    return () => { over = true; };
-  }
-};
-</script>
-
-<script>
-/* =========================================================
    KHỞI ĐỘNG
    ========================================================= */
 renderFilters();
 renderCards();
 renderStats();
+</script>
+
+<script>
+/* =========================================================
+   TRÒ CHƠI DÂN GIAN VIỆT NAM (6 trò · 2D/3D · zoom)
+   ========================================================= */
+/* =========================================================
+   TRÒ CHƠI DÂN GIAN VIỆT NAM — khung nhìn 2D/3D + phóng to/thu nhỏ
+   ========================================================= */
+function folkStage(host, opts){
+  opts = opts || {};
+  const scene = el('div', 'vg-scene');
+  if(opts.h) scene.style.height = opts.h + 'px';
+  const world = el('div', 'vg-world');
+  scene.appendChild(world);
+  host.appendChild(scene);
+  const bar = el('div', 'vg-bar');
+  host.appendChild(bar);
+
+  let zoom = 1, panX = 0, panY = 0, moved = false, touched = false;
+  let mode = opts.mode === '3d' ? '3d' : '2d';
+  const tilt = opts.tilt == null ? -21 : opts.tilt;
+  const rz = opts.rz == null ? -3 : opts.rz;
+
+  const lbl = el('span', 'vg-zoom', '100%');
+  const bTog = el('button', 'btn sm', '');
+  const bOut = el('button', 'btn sm', '－');
+  const bIn = el('button', 'btn sm', '＋');
+  const bFit = el('button', 'btn sm', '⤢');
+  const hint = el('span', 'vg-hint', opts.hint || 'Kéo để dịch · Ctrl + lăn chuột / chụm 2 ngón để phóng to');
+  bOut.title = 'Thu nhỏ'; bIn.title = 'Phóng to'; bFit.title = 'Về vừa khung'; bTog.title = 'Đổi góc nhìn 2D / 3D';
+
+  function apply(){
+    const t = mode === '3d' ? tilt : 0, r = mode === '3d' ? rz : 0;
+    world.style.transform = 'translate3d(' + panX + 'px,' + panY + 'px,0) scale(' + zoom + ') rotateX(' + t + 'deg) rotateZ(' + r + 'deg)';
+    scene.classList.toggle('is3d', mode === '3d');
+    lbl.textContent = Math.round(zoom * 100) + '%';
+    bTog.textContent = mode === '3d' ? '🧊 3D' : '🗺 2D';
+  }
+  function setZoom(z, byUser){
+    zoom = Math.max(.45, Math.min(3, z));
+    if(byUser) touched = true;
+    if(zoom <= 1){ panX = 0; panY = 0; }
+    apply();
+  }
+  function setMode(m){
+    mode = m === '3d' ? '3d' : '2d';
+    apply();
+    if(opts.onMode) opts.onMode(mode);
+  }
+  function resetView(){ zoom = 1; panX = 0; panY = 0; touched = false; apply(); fit(); }
+  function fit(){
+    if(touched) return;
+    const sw = scene.clientWidth - 26, sh = scene.clientHeight - 26;
+    const w = world.scrollWidth || world.offsetWidth, h = world.scrollHeight || world.offsetHeight;
+    if(!w || !h || !sw || !sh) return;
+    const k3 = mode === '3d' ? .78 : 1;            /* 3D nghiêng nên phình ra: bù lại */
+    const z = Math.min(1.35, (sw / w) * k3, (sh / h) * k3);
+    if(Math.abs(z - zoom) > .015){ zoom = Math.max(.45, Math.min(3, z)); panX = 0; panY = 0; apply(); }
+  }
+
+  bTog.addEventListener('click', () => { sClick(); const had = touched; touched = false; setMode(mode === '3d' ? '2d' : '3d'); fit(); touched = had; });
+  bOut.addEventListener('click', () => { sClick(); setZoom(zoom / 1.25, true); });
+  bIn.addEventListener('click', () => { sClick(); setZoom(zoom * 1.25, true); });
+  bFit.addEventListener('click', () => { sClick(); resetView(); });
+  bar.appendChild(bTog); bar.appendChild(bOut); bar.appendChild(lbl); bar.appendChild(bIn); bar.appendChild(bFit); bar.appendChild(hint);
+
+  const ptrs = new Map();
+  let drag = null, pinch = null;
+  scene.addEventListener('pointerdown', e => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = false;
+    if(ptrs.size === 2){
+      const p = Array.from(ptrs.values());
+      pinch = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1, z: zoom };
+      drag = null; return;
+    }
+    drag = { x: e.clientX, y: e.clientY, px: panX, py: panY };
+  });
+  scene.addEventListener('pointermove', e => {
+    if(ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if(ptrs.size === 2 && pinch){
+      const p = Array.from(ptrs.values());
+      const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1;
+      setZoom(pinch.z * (d / pinch.d), true); return;
+    }
+    if(!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if(Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+    if(moved){
+      if(!drag.cap){ drag.cap = 1; try { scene.setPointerCapture(e.pointerId); } catch(err){} }
+      panX = drag.px + dx; panY = drag.py + dy; apply();
+    }
+  });
+  const up = e => {
+    if(e && e.pointerId != null) ptrs.delete(e.pointerId);
+    if(ptrs.size < 2) pinch = null;
+    drag = null;
+  };
+  scene.addEventListener('pointerup', up);
+  scene.addEventListener('pointercancel', up);
+  scene.addEventListener('pointerleave', up);
+  scene.addEventListener('wheel', e => {
+    if(!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    setZoom(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), true);
+  }, { passive: false });
+  scene.addEventListener('dblclick', () => { resetView(); });
+
+  const onResize = () => { if(!touched) fit(); };
+  window.addEventListener('resize', onResize);
+
+  apply();
+  setTimeout(fit, 40);
+  return {
+    scene, world, bar, apply, fit, setZoom, setMode, resetView,
+    moved: () => moved,
+    mode: () => mode,
+    destroy(){ window.removeEventListener('resize', onResize); ptrs.clear(); }
+  };
+}
+
+/* =========================================================
+   1) Ô ĂN QUAN
+   ========================================================= */
+GAME_IMPL.oquan = {
+  mount(board, side){
+    const N = 12, QUAN_PT = 10;
+    const isQ = i => i === 0 || i === 11;
+    const nxt = (i, d) => (i + d + N) % N;
+    const ownSide = (i, p) => p === 0 ? (i >= 1 && i <= 5) : (i >= 6 && i <= 10);
+
+    let slots, turn, over, busy, dir = 1, score, cells = [], view, turnEl, statEl, dirBtns, scoreEls;
+    const pvp = () => getMode('oquan') === 'pvp';
+    const names = ['Người 1', 'Người 2'];
+    const whoName = p => pvp() ? names[p] : (p === 0 ? 'bạn' : 'Máy');
+
+    function newGame(){
+      slots = new Array(N).fill(0);
+      for(let i = 1; i <= 10; i++) slots[i] = 5;
+      slots[0] = 1; slots[11] = 1;
+      turn = 0; over = false; busy = false; score = [0, 0];
+      render();
+      setTurn(pvp() ? 'Lượt của Người 1 — bấm một ô bên trái' : 'Lượt của bạn — bấm một ô bên trái để rải', 'var(--cyan)');
+    }
+    function setTurn(txt, color){ if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + (color || 'var(--cyan)') + ';box-shadow:0 0 12px ' + (color || 'var(--cyan)') + '"></span><span>' + txt + '</span>'; }
+
+    /* rải quân trên bản sao trạng thái; trả về điểm ăn được */
+    function sow(s, from, d){
+      let gain = 0, cur = from, guard = 0;
+      let hand = s[cur]; s[cur] = 0;
+      while(guard++ < 300){
+        let i = cur;
+        while(hand > 0){
+          i = nxt(i, d);
+          if(isQ(i)) continue;
+          s[i]++; hand--;
+        }
+        const nx = nxt(i, d);
+        if(isQ(nx)){                                   /* ô kế tiếp là ô quan */
+          if(s[nx] > 0){ gain += s[nx] * QUAN_PT; s[nx] = 0; }
+          return gain;
+        }
+        if(s[nx] > 0){ cur = nx; hand = s[nx]; s[nx] = 0; continue; }   /* còn quân → rải tiếp */
+        /* nx trống → ăn ô ngay sau nó; muốn ăn tiếp phải có một ô trống ngăn cách */
+        let e = nx;
+        for(let k = 0; k < 14; k++){
+          const grab = nxt(e, d);
+          if(isQ(grab)){
+            if(s[grab] > 0){ gain += s[grab] * QUAN_PT; s[grab] = 0; }
+            break;
+          }
+          if(s[grab] <= 0) break;
+          gain += s[grab]; s[grab] = 0;
+          const after = nxt(grab, d);
+          if(isQ(after)){ if(s[after] > 0){ gain += s[after] * QUAN_PT; s[after] = 0; } break; }
+          if(s[after] > 0) break;
+          e = after;
+        }
+        return gain;
+      }
+      return gain;
+    }
+    function simGain(from, d){
+      const s = slots.slice();
+      return sow(s, from, d);
+    }
+
+    function render(){
+      const plate = view.world.querySelector('.oq-plate');
+      plate.innerHTML = '';
+      cells = [];
+      const row = el('div', 'oq-row');
+      for(let i = 0; i < N; i++){
+        const c = el('div', 'vg-piece oq-cell' + (isQ(i) ? ' quan' : '') + (ownSide(i, 0) ? ' side0' : '') + (ownSide(i, 1) ? ' side1' : ''));
+        const num = el('div', 'oq-num', slots[i] > 0 ? String(slots[i]) : '');
+        const dots = el('div', 'oq-dots');
+        const dotMax = isQ(i) ? 1 : Math.min(slots[i], 10);
+        for(let k = 0; k < dotMax; k++) dots.appendChild(el('i', 'oq-seed'));
+        c.appendChild(dots); c.appendChild(num);
+        c.addEventListener('click', () => onPit(i));
+        row.appendChild(c);
+        cells.push(c);
+      }
+      plate.appendChild(row);
+      const mid = el('div', 'oq-mid');
+      mid.innerHTML = '<span>⬅ ô của ' + (pvp() ? 'Người 1' : 'bạn') + '</span><span class="oq-dir">Chiều rải: ' + (dir > 0 ? '⟳ phải ➡' : '⬅ trái ⟲') + '</span><span>ô của ' + (pvp() ? 'Người 2' : 'Máy') + ' ➡</span>';
+      plate.appendChild(mid);
+      if(scoreEls) scoreEls.forEach((n, k) => n.textContent = score[k] + ' điểm');
+      if(view) view.fit();
+    }
+
+    function onPit(i){
+      if(over || busy || view.moved()) return;
+      if(!pvp() && turn !== 0) return;
+      if(!ownSide(i, turn)) return toast(turn === 0 ? 'Chỉ chọn ô bên phần của bạn!' : 'Chọn ô bên phần của đối thủ!');
+      if(slots[i] <= 0) return toast('Ô này trống — chọn ô khác');
+      busy = true; sClick();
+      const gain = sow(slots, i, dir);
+      score[turn] += gain;
+      if(gain > 0){ sWin(); toast('🎉 Ăn được ' + gain + ' điểm!', 'good'); }
+      else sMove();
+      render();
+      if(slots[0] === 0 && slots[11] === 0){ endGame(); return; }
+      turn = 1 - turn;
+      busy = false;
+      if(!hasMove(turn)){ toast('Hết quân để đi — đổi lượt'); turn = 1 - turn; }
+      if(!pvp() && turn === 1){
+        setTurn('Máy đang tính…', 'var(--magenta)');
+        setTimeout(() => aiTurn(), 520);
+      } else {
+        setTurn('Lượt của ' + whoName(turn) + ' — bấm một ô bên ' + (turn === 0 ? 'trái' : 'phải'), turn === 0 ? 'var(--cyan)' : 'var(--magenta)');
+      }
+    }
+    function hasMove(p){
+      for(let i = 1; i <= 10; i++) if(ownSide(i, p) && slots[i] > 0) return true;
+      return false;
+    }
+    function aiTurn(){
+      if(over) return;
+      const lv = getDiff('oquan');
+      const opts = [];
+      for(let i = 6; i <= 10; i++) if(slots[i] > 0) [1, -1].forEach(d => opts.push({ i, d, g: simGain(i, d) }));
+      if(!opts.length) return endGame();
+      opts.sort((a, b) => b.g - a.g);
+      let mv;
+      if(lv === 'easy') mv = pick(opts);
+      else if(lv === 'normal') mv = Math.random() < .7 ? opts[0] : pick(opts);
+      else mv = opts[0];
+      const gain = sow(slots, mv.i, mv.d);
+      score[1] += gain;
+      if(gain > 0) toast('Máy ăn ' + gain + ' điểm', 'bad');
+      sMove(); render();
+      if(slots[0] === 0 && slots[11] === 0) return endGame();
+      turn = 0;
+      setTurn('Lượt của bạn — bấm một ô bên trái', 'var(--cyan)');
+    }
+    function endGame(){
+      over = true; busy = false;
+      render();
+      const a = score[0], b = score[1];
+      const res = a > b ? 'win' : a < b ? 'lose' : 'draw';
+      if(pvp()){
+        setTurn((a > b ? names[0] : a < b ? names[1] : 'Hoà') + ' thắng! ' + a + ' : ' + b, 'var(--gold)');
+        toast('🏁 ' + a + ' : ' + b);
+        return;
+      }
+      if(res === 'win'){ sWin(); const xp = xpFor('oquan', 90); reward('win', xp); toast('🏆 Bạn thắng ' + a + ' : ' + b + ' · +' + xp + ' XP', 'good'); setTurn('Bạn thắng ' + a + ' : ' + b + ' 🎉', 'var(--gold)'); }
+      else if(res === 'lose'){ sBad(); reward('lose', xpFor('oquan', 90)); toast('💀 Máy thắng ' + b + ' : ' + a); setTurn('Máy thắng ' + b + ' : ' + a, 'var(--red)'); }
+      else { toast('🤝 Hoà ' + a + ' : ' + b); reward('draw', xpFor('oquan', 90)); setTurn('Hoà ' + a + ' : ' + b, 'var(--gold)'); }
+    }
+
+    view = folkStage(board, { h: 330, hint: 'Bấm ô để rải quân · đổi chiều rải ở bảng bên · kéo / Ctrl+lăn để phóng to' });
+    const plate = el('div', 'vg-plate oq-plate');
+    view.world.appendChild(plate);
+
+    function buildSide(){
+      side.innerHTML = '';
+      turnEl = turnBox('Lượt của bạn — bấm một ô bên trái', 'var(--cyan)');
+      side.appendChild(turnEl);
+      side.appendChild(modeBar('oquan', () => newGame()));
+      side.appendChild(diffBar('oquan', () => newGame()));
+      const sc = el('div', 'side-block');
+      sc.innerHTML = '<h5>Điểm ăn được</h5>';
+      const row = el('div', 'oq-scores');
+      scoreEls = [];
+      [pvp() ? 'Người 1' : 'Bạn', pvp() ? 'Người 2' : 'Máy'].forEach((n, k) => {
+        const b = el('div', 'oq-score' + (k ? ' b' : ' a'));
+        const v = el('b', '', '0 điểm'); const l = el('span', '', n);
+        b.appendChild(v); b.appendChild(l); row.appendChild(b); scoreEls.push(v);
+      });
+      sc.appendChild(row); side.appendChild(sc);
+      const db = el('div', 'side-block');
+      db.innerHTML = '<h5>Chiều rải quân</h5>';
+      const dr = el('div', 'diff-row');
+      dirBtns = [['1', '⟳ Sang phải'], ['-1', '⬅ Sang trái']].map(([v, t]) => {
+        const b = el('button', 'diff-btn' + (dir === +v ? ' active' : ''), t);
+        b.addEventListener('click', () => {
+          dir = +v; sClick();
+          dirBtns.forEach(x => x.classList.toggle('active', x === b));
+          render();
+        });
+        dr.appendChild(b); return b;
+      });
+      db.appendChild(dr);
+      db.appendChild(el('div', 'diff-note', 'Bấm ô của bạn → quân được rải theo chiều đang chọn.'));
+      side.appendChild(db);
+      const nb = el('button', 'btn primary', '↻ Ván mới');
+      nb.addEventListener('click', () => { sClick(); newGame(); });
+      side.appendChild(nb);
+      side.appendChild(block('Luật chơi', '<ul><li>Bàn có <b>10 ô dân</b> (mỗi bên 5 ô, 5 dân/ô) và <b>2 ô quan</b> ở hai đầu.</li><li>Bấm một ô bên phần của bạn để bốc hết quân và rải mỗi ô 1 quân theo chiều đã chọn.</li><li>Rải xong mà ô kế tiếp <b>còn quân</b> → bốc tiếp ô đó rải tiếp.</li><li>Ô kế tiếp <b>trống</b> và ô sau đó có quân → <b>ăn</b> ô đó; ăn được liên tiếp nếu tiếp tục gặp ô trống.</li><li>Ô kế tiếp là <b>ô quan</b> → ăn quan (<b>' + QUAN_PT + ' điểm</b>).</li><li>Hết cả 2 quan → ai nhiều điểm hơn thắng (dân 1 điểm).</li></ul>'));
+      side.appendChild(block('Điểm thưởng', xpNote('oquan', 90)));
+    }
+    buildSide(); newGame();
+    return () => { over = true; view.destroy(); };
+  }
+};
+
+/* =========================================================
+   2) BẦU CUA TÔM CÁ
+   ========================================================= */
+GAME_IMPL.baucua = {
+  mount(board, side){
+    const FACES = [
+      { e: '🍈', n: 'Bầu' }, { e: '🦀', n: 'Cua' }, { e: '🦐', n: 'Tôm' },
+      { e: '🐟', n: 'Cá' }, { e: '🐓', n: 'Gà' }, { e: '🦌', n: 'Nai' }
+    ];
+    const CHIPS = [50, 100, 200, 500];
+    const PROFIT = { easy: 0, normal: 600, hard: 1500 };
+    let money = 2000, bets = [0, 0, 0, 0, 0, 0], dice = [0, 1, 2], rolling = false, round = 0, chip = 100;
+    const MAX = 10;
+    let view, plate, moneyEl, roundEl, betEls, dieEls, turnEl, statEl;
+
+    function totalBet(){ return bets.reduce((a, b) => a + b, 0); }
+    function setTurn(t, c){ if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c + ';box-shadow:0 0 12px ' + c + '"></span><span>' + t + '</span>'; }
+
+    function render(){
+      if(moneyEl) moneyEl.textContent = money.toLocaleString('vi-VN') + ' đ';
+      if(roundEl) roundEl.textContent = 'Ván ' + Math.min(round + 1, MAX) + '/' + MAX;
+      betEls.forEach((b, i) => {
+        b.textContent = bets[i] ? bets[i].toLocaleString('vi-VN') : '+';
+        b.parentElement.classList.toggle('has-bet', bets[i] > 0);
+      });
+      if(statEl){
+        statEl.innerHTML = '';
+        [{ k: 'Tiền cược', v: totalBet() }, { k: 'Ván', v: Math.min(round + 1, MAX) + '/' + MAX }, { k: 'Chíp', v: chip }]
+          .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
+      }
+    }
+
+    function buildBoard(){
+      plate.innerHTML = '';
+      const grid = el('div', 'bc-grid');
+      betEls = [];
+      FACES.forEach((f, i) => {
+        const c = el('div', 'vg-piece bc-cell');
+        c.innerHTML = '<div class="bc-ico">' + f.e + '</div><div class="bc-name">' + f.n + '</div>';
+        const bet = el('div', 'bc-bet', '+');
+        c.appendChild(bet);
+        c.addEventListener('click', () => placeBet(i));
+        grid.appendChild(c);
+        betEls.push(bet);
+      });
+      plate.appendChild(grid);
+      const tray = el('div', 'bc-tray');
+      dieEls = [];
+      for(let k = 0; k < 3; k++){
+        const wrap = el('div', 'bc-diebox');
+        const card = el('div', 'bc-card', FACES[dice[k]].e);
+        const cube = el('div', 'bc-cube');
+        FACES.forEach((f, fi) => cube.appendChild(el('div', 'bc-face bc-f' + fi, f.e)));
+        wrap.appendChild(card); wrap.appendChild(cube);
+        tray.appendChild(wrap);
+        dieEls.push({ card, cube });
+      }
+      plate.appendChild(tray);
+      const ctl = el('div', 'bc-ctl');
+      CHIPS.forEach(v => {
+        const b = el('button', 'btn sm' + (v === chip ? ' primary' : ''), v + 'đ');
+        b.addEventListener('click', () => {
+          chip = v; sClick();
+          Array.from(ctl.querySelectorAll('button[data-chip]')).forEach(x => x.classList.toggle('primary', +x.dataset.chip === v));
+        });
+        b.dataset.chip = v;
+        ctl.appendChild(b);
+      });
+      const bClear = el('button', 'btn sm', '✖ Xoá cược');
+      bClear.addEventListener('click', () => { sClick(); bets = [0, 0, 0, 0, 0, 0]; render(); });
+      ctl.appendChild(bClear);
+      plate.appendChild(ctl);
+      render();
+      view.fit();
+    }
+
+    function placeBet(i){
+      if(rolling || round >= MAX) return;
+      if(money < chip) return toast('Không đủ tiền để đặt thêm');
+      money -= chip; bets[i] += chip; sClick(); render();
+    }
+    function roll(){
+      if(rolling || round >= MAX) return;
+      if(totalBet() <= 0) return toast('Hãy đặt cược vào ít nhất một con vật');
+      rolling = true;
+      setTurn('Đang lắc…', 'var(--gold)');
+      dice = [rnd(6), rnd(6), rnd(6)];
+      dieEls.forEach((d, k) => {
+        d.card.textContent = FACES[dice[k]].e;
+        const spinX = 720 + rnd(3) * 360, spinY = 720 + rnd(3) * 360;
+        const ori = [{ x: 0, y: 0 }, { x: 0, y: -90 }, { x: 0, y: 180 }, { x: 0, y: 90 }, { x: -90, y: 0 }, { x: 90, y: 0 }][dice[k]];
+        d.cube.style.transform = 'rotateX(' + (ori.x + spinX) + 'deg) rotateY(' + (ori.y + spinY) + 'deg)';
+      });
+      sfx(300, .06, 'square', .04);
+      setTimeout(() => { sfx(420, .06, 'square', .04); }, 260);
+      setTimeout(settle, 1000);
+    }
+    function settle(){
+      const win = [0, 0, 0, 0, 0, 0];
+      dice.forEach(f => win[f]++);
+      let payout = 0;
+      win.forEach((c, i) => { if(c && bets[i]) payout += bets[i] * c; });
+      const bet = totalBet();
+      money += payout;
+      round++;
+      const delta = payout - bet;
+      if(delta > 0){ sWin(); toast('🎉 Trúng ' + payout.toLocaleString('vi-VN') + 'đ (lãi +' + delta.toLocaleString('vi-VN') + 'đ)', 'good'); }
+      else if(delta < 0){ sBad(); toast('😖 Mất ' + Math.abs(delta).toLocaleString('vi-VN') + 'đ'); }
+      else toast('🤝 Hoà tiền');
+      bets = [0, 0, 0, 0, 0, 0];
+      rolling = false;
+      render();
+      if(round >= MAX || money < 50) endGame();
+      else setTurn('Đặt cược rồi bấm 🎲 Lắc xúc xắc', 'var(--cyan)');
+    }
+    function endGame(){
+      rolling = true;
+      const target = PROFIT[getDiff('baucua')] || 0;
+      const profit = money - 2000;
+      const res = profit >= target ? 'win' : profit < 0 ? 'lose' : 'draw';
+      if(res === 'win'){ sWin(); const xp = xpFor('baucua', 60); reward('win', xp); toast('🏆 Lãi ' + (money - 2000).toLocaleString('vi-VN') + 'đ · +' + xp + ' XP', 'good'); setTurn('Bạn thắng — còn ' + money.toLocaleString('vi-VN') + 'đ', 'var(--gold)'); }
+      else if(res === 'lose'){ sBad(); reward('lose', xpFor('baucua', 60)); toast('💀 Lỗ ' + (2000 - money).toLocaleString('vi-VN') + 'đ'); setTurn('Hết ván — lỗ vốn', 'var(--red)'); }
+      else { toast('🤝 Chưa đạt mục tiêu +' + target.toLocaleString('vi-VN') + 'đ'); reward('draw', xpFor('baucua', 60)); setTurn('Chưa đạt mục tiêu +' + target.toLocaleString('vi-VN') + 'đ', 'var(--gold)'); }
+    }
+    function reset(){
+      money = 2000; bets = [0, 0, 0, 0, 0, 0]; dice = [0, 1, 2]; round = 0; rolling = false;
+      buildBoard(); setTurn('Đặt cược rồi bấm 🎲 Lắc xúc xắc', 'var(--cyan)');
+    }
+
+    view = folkStage(board, { hint: 'Bấm con vật để đặt cược · 🎲 lắc 3 xúc xắc · 2D ⇄ 3D xúc xắc khối' });
+    plate = el('div', 'vg-plate bc-plate');
+    view.world.appendChild(plate);
+
+    side.innerHTML = '';
+    turnEl = turnBox('Đặt cược rồi bấm 🎲 Lắc xúc xắc', 'var(--cyan)');
+    side.appendChild(turnEl);
+    side.appendChild(diffBar('baucua', () => reset()));
+    const mb = el('div', 'side-block');
+    mb.innerHTML = '<h5>Tiền của bạn</h5>';
+    moneyEl = el('div', 'bc-money', '2.000 đ');
+    mb.appendChild(moneyEl);
+    roundEl = el('div', 'bc-round', 'Ván 1/' + MAX);
+    mb.appendChild(roundEl);
+    mb.appendChild(el('div', 'diff-note', 'Mục tiêu lãi: <b>+' + (PROFIT[getDiff('baucua')] || 0).toLocaleString('vi-VN') + 'đ</b> sau 10 ván'));
+    side.appendChild(mb);
+    const sb = el('div', 'side-block');
+    statEl = miniRow([]);
+    sb.appendChild(statEl); side.appendChild(sb);
+    const row = el('div', 'row');
+    const rollBtn = el('button', 'btn primary', '🎲 Lắc xúc xắc');
+    rollBtn.addEventListener('click', () => { sClick(); roll(); });
+    row.appendChild(rollBtn); side.appendChild(row);
+    const nb = el('button', 'btn', '↻ Ván mới (2.000đ)');
+    nb.addEventListener('click', () => { sClick(); reset(); });
+    side.appendChild(nb);
+    side.appendChild(block('Luật chơi', '<ul><li>6 con vật: 🍈 Bầu · 🦀 Cua · 🦐 Tôm · 🐟 Cá · 🐓 Gà · 🦌 Nai.</li><li>Chọn chíp rồi bấm vào con vật để đặt cược (đặt được nhiều con).</li><li>Lắc 3 xúc xắc: con vật xuất hiện <b>n lần</b> → trả thưởng <b>cược × n</b>.</li><li>Chơi 10 ván, vốn 2.000đ — cuối ván nhiều tiền hơn vốn là thắng.</li></ul>'));
+    side.appendChild(block('Điểm thưởng', xpNote('baucua', 60)));
+
+    buildBoard();
+    setTurn('Đặt cược rồi bấm 🎲 Lắc xúc xắc', 'var(--cyan)');
+    return () => { rolling = true; view.destroy(); };
+  }
+};
+
+/* =========================================================
+   3) ĐÁ CẦU
+   ========================================================= */
+GAME_IMPL.dacau = {
+  mount(board, side){
+    const TARGET = { easy: 8, normal: 15, hard: 25 };
+    let y = 60, vy = 0, running = false, score = 0, lives = 3, turn = 0, combo = 0, raf = 0, last = 0;
+    let view, shuttleEl, kickEl, turnEl, statEl, scoreEls, over = false;
+    const pvp = () => getMode('dacau') === 'pvp';
+    const names = ['Người 1', 'Người 2'];
+    let pScore = [0, 0];
+
+    function setTurn(t, c){ if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c + ';box-shadow:0 0 12px ' + c + '"></span><span>' + t + '</span>'; }
+
+    function buildBoard(){
+      view.world.innerHTML = '';
+      const stageEl = el('div', 'vg-plate dc-plate');
+      const court = el('div', 'dc-court');
+      const sky = el('div', 'dc-sky');
+      shuttleEl = el('div', 'vg-piece dc-shuttle');
+      shuttleEl.innerHTML = '<i class="dc-feather f1"></i><i class="dc-feather f2"></i><i class="dc-feather f3"></i><b class="dc-base"></b>';
+      sky.appendChild(shuttleEl);
+      const ground = el('div', 'dc-ground');
+      kickEl = el('div', 'dc-kick');
+      ground.appendChild(kickEl);
+      ground.appendChild(el('span', 'dc-foot', '🦶'));
+      court.appendChild(sky); court.appendChild(el('div', 'dc-mark-c')); court.appendChild(ground);
+      stageEl.appendChild(court);
+      view.world.appendChild(stageEl);
+      view.fit();
+      paint();
+    }
+    function paint(){
+      const h = 300;
+      shuttleEl.style.bottom = (24 + (y / 100) * (h - 60)) + 'px';
+      kickEl.classList.toggle('hot', y < 26);
+      if(scoreEls){
+        if(pvp()){ scoreEls[0].textContent = pScore[0] + ' cú'; scoreEls[1].textContent = pScore[1] + ' cú'; }
+        else scoreEls[0].textContent = score + ' cú';
+      }
+      if(statEl) statEl.innerHTML = '';
+      if(statEl){
+        [{ k: 'Cú đá', v: pvp() ? pScore[0] + ':' + pScore[1] : score },
+         { k: 'Mạng', v: pvp() ? '—' : lives },
+         { k: 'Chuỗi', v: combo },
+         { k: 'Mục tiêu', v: TARGET[getDiff('dacau')] }]
+          .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
+      }
+    }
+    function loop(t){
+      if(!running) return;
+      const dt = Math.min(.05, (t - last) / 1000 || .016);
+      last = t;
+      vy -= 210 * dt;
+      y += vy * dt;
+      if(y <= 0 && vy < 0){ y = 0; miss(); }
+      paint();
+      raf = requestAnimationFrame(loop);
+    }
+    function start(){
+      if(running) return;
+      running = true; y = 62; vy = 40; last = performance.now();
+      raf = requestAnimationFrame(loop);
+      setTurn('Bấm 👟 ĐÁ (hoặc Space) khi cầu gần chân!', 'var(--cyan)');
+    }
+    function kick(){
+      if(over) return;
+      if(!running){ start(); return; }
+      if(view.moved()) return;
+      const p = pvp() ? turn : 0;
+      let power;
+      if(y < 12) { power = 62 + rnd(8); combo = 0; toast('😅 Cầu sát đất — đá yếu!'); }
+      else if(y < 30){ power = 78 + rnd(10); combo++; sClick(); }
+      else if(y < 55){ power = 48 + rnd(10); combo = 0; toast('🙂 Đá hụt nhịp — cầu bay thấp'); }
+      else { power = 26; combo = 0; toast('😵 Đá quá sớm!'); }
+      vy = power;
+      if(pvp()) pScore[p]++; else score++;
+      sfx(520 + combo * 40, .06, 'triangle', .05);
+      paint();
+      if(pvp()){ turn = 1 - turn; setTurn('Lượt của ' + names[turn] + ' — đá tiếp!', turn === 0 ? 'var(--cyan)' : 'var(--magenta)'); return; }
+      const target = TARGET[getDiff('dacau')];
+      if(score >= target) win();
+    }
+    function miss(){
+      sBad();
+      if(pvp()){
+        const other = 1 - turn;
+        over = true; running = false;
+        toast('💥 ' + names[turn] + ' đá trượt — ' + names[other] + ' thắng!');
+        setTurn(names[other] + ' thắng ' + pScore[other] + ' : ' + pScore[turn], 'var(--gold)');
+        return;
+      }
+      lives--; combo = 0;
+      if(lives <= 0){ running = false; endGame(); return; }
+      toast('💥 Trượt cầu! Còn ' + lives + ' mạng');
+      y = 55; vy = 30; paint();
+    }
+    function win(){
+      running = false; over = true;
+      cancelAnimationFrame(raf);
+      sWin();
+      const xp = xpFor('dacau', 70);
+      reward('win', xp);
+      lbRecord('dacau', 'bestKicks', score, false);
+      toast('🏆 Đạt ' + score + ' cú đá! +' + xp + ' XP', 'good');
+      setTurn('Bạn thắng với ' + score + ' cú đá 🎉', 'var(--gold)');
+    }
+    function endGame(){
+      over = true;
+      const xp = xpFor('dacau', 70);
+      reward('lose', xp);
+      toast('💀 Hết mạng với ' + score + ' cú đá');
+      setTurn('Thua — ' + score + ' cú đá', 'var(--red)');
+    }
+    function reset(){
+      cancelAnimationFrame(raf);
+      running = false; over = false; y = 60; vy = 0; score = 0; lives = 3; combo = 0; turn = 0; pScore = [0, 0];
+      buildBoard();
+      setTurn('Bấm 👟 ĐÁ (hoặc Space) để bắt đầu', 'var(--cyan)');
+    }
+
+    view = folkStage(board, { tilt: -13, rz: -1.5, hint: 'Bấm nút 👟 ĐÁ hoặc phím Space đúng lúc cầu xuống thấp · 2D ⇄ 3D' });
+    side.innerHTML = '';
+    turnEl = turnBox('Bấm 👟 ĐÁ để bắt đầu', 'var(--cyan)');
+    side.appendChild(turnEl);
+    side.appendChild(modeBar('dacau', () => reset()));
+    side.appendChild(diffBar('dacau', () => reset()));
+    const sb = el('div', 'side-block');
+    statEl = miniRow([]);
+    sb.appendChild(statEl); side.appendChild(sb);
+    const sc = el('div', 'side-block');
+    sc.innerHTML = '<h5>Điểm</h5>';
+    const row2 = el('div', 'oq-scores');
+    scoreEls = [];
+    [pvp() ? 'Người 1' : 'Bạn', pvp() ? 'Người 2' : 'Máy'].forEach((n, k) => {
+      const b = el('div', 'oq-score' + (k ? ' b' : ' a'));
+      const v = el('b', '', '0 cú'); const l = el('span', '', n);
+      b.appendChild(v); b.appendChild(l); row2.appendChild(b);
+      if(!pvp() && k === 1) b.style.display = 'none';
+      scoreEls.push(v);
+    });
+    sc.appendChild(row2); side.appendChild(sc);
+    const krow = el('div', 'row');
+    const kb = el('button', 'btn primary', '👟 ĐÁ CẦU');
+    kb.addEventListener('click', () => kick());
+    krow.appendChild(kb); side.appendChild(krow);
+    const onKey = e => {
+      if(e.code === 'Space' && !e.repeat && !document.getElementById('gameView').classList.contains('hidden')){
+        e.preventDefault(); kick();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    side.appendChild(block('Luật chơi', '<ul><li>Cầu rơi xuống, bấm <b>ĐÁ</b> khi cầu gần chân để giữ cầu trên không.</li><li>Đá đúng nhịp (cầu ở tầm thấp) → cầu bay cao, tính <b>chuỗi</b>.</li><li>Mức Dễ cần 8 cú, Vừa 15 cú, Khó 25 cú. Trượt 3 lần là thua.</li><li>Chế độ 2 người: đá trượt là mất lượt thắng cho đối phương.</li></ul>'));
+    side.appendChild(block('Điểm thưởng', xpNote('dacau', 70)));
+
+    reset();
+    return () => { running = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', onKey); view.destroy(); };
+  }
+};
+
+/* =========================================================
+   4) KÉO CO
+   ========================================================= */
+GAME_IMPL.keoco = {
+  mount(board, side){
+    const AI_RATE = { easy: 1.4, normal: 2.3, hard: 3.3 };
+    const TUG = 1.5;
+    let pos = 0, running = false, over = false, power = 0, raf = 0, last = 0, pulls = 0;
+    let view, ropeEl, markEl, teamEls = [], turnEl, statEl, barEl;
+
+    function setTurn(t, c){ if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c + ';box-shadow:0 0 12px ' + c + '"></span><span>' + t + '</span>'; }
+
+    function buildBoard(){
+      view.world.innerHTML = '';
+      const plate = el('div', 'vg-plate kc-plate');
+      const wrap2 = el('div', 'kc-wrap');
+      const left = el('div', 'kc-team left');
+      left.innerHTML = '<span class="kc-mascot">🧑‍🌾</span><span class="kc-mascot">🧑‍🌾</span><span class="kc-mascot">🧑‍🌾</span>';
+      const right = el('div', 'kc-team right');
+      right.innerHTML = '<span class="kc-mascot">🤖</span><span class="kc-mascot">🤖</span><span class="kc-mascot">🤖</span>';
+      const rope = el('div', 'kc-rope');
+      markEl = el('div', 'kc-mark');
+      rope.appendChild(markEl);
+      const line = el('div', 'kc-line');
+      wrap2.appendChild(left); wrap2.appendChild(line); wrap2.appendChild(right);
+      wrap2.appendChild(rope);
+      plate.appendChild(wrap2);
+      view.world.appendChild(plate);
+      ropeEl = wrap2; view.fit(); paint();
+    }
+    function paint(){
+      if(!ropeEl) return;
+      markEl.style.left = (50 + pos / 2) + '%';
+      ropeEl.style.setProperty('--tug', pos.toFixed(1));
+      if(barEl) barEl.style.width = Math.max(0, Math.min(100, 50 + pos / 2)) + '%';
+      if(statEl){
+        statEl.innerHTML = '';
+        [{ k: 'Lực kéo', v: pulls }, { k: 'Vị trí', v: Math.round(pos) }, { k: 'Còn cách', v: Math.round(100 - Math.abs(pos)) }]
+          .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
+      }
+    }
+    function tick(t){
+      if(!running) return;
+      const dt = Math.min(.05, (t - last) / 1000 || .016);
+      last = t;
+      const ai = AI_RATE[getDiff('keoco')] || 2.2;
+      pos -= ai * dt * 1.0;
+      pos = Math.max(-100, Math.min(100, pos));
+      paint();
+      if(pos <= -100) return finish('lose');
+      if(pos >= 100) return finish('win');
+      raf = requestAnimationFrame(tick);
+    }
+    function pull(){
+      if(over || view.moved()) return;
+      if(!running){ start(); return; }
+      pulls++;
+      pos = Math.min(100, pos + TUG);
+      sfx(240 + rnd(80), .05, 'square', .04);
+      paint();
+      if(pos >= 100) finish('win');
+    }
+    function start(){
+      running = true; over = false; last = performance.now();
+      raf = requestAnimationFrame(tick);
+      setTurn('Bấm 💪 KÉO (hoặc Space) thật nhanh!', 'var(--cyan)');
+    }
+    function finish(res){
+      running = false; over = true; cancelAnimationFrame(raf);
+      if(res === 'win'){
+        sWin(); const xp = xpFor('keoco', 60); reward('win', xp);
+        toast('🏆 Bạn kéo thắng! +' + xp + ' XP', 'good');
+        setTurn('Bạn thắng — đội bạn kéo qua vạch 🎉', 'var(--gold)');
+      } else {
+        sBad(); reward('lose', xpFor('keoco', 60));
+        toast('💀 Đội bạn bị kéo qua vạch!');
+        setTurn('Thua — bị kéo qua vạch', 'var(--red)');
+      }
+    }
+    function reset(){
+      cancelAnimationFrame(raf);
+      running = false; over = false; pos = 0; pulls = 0;
+      buildBoard();
+      setTurn('Bấm 💪 KÉO (hoặc Space) để bắt đầu', 'var(--cyan)');
+    }
+
+    view = folkStage(board, { h: 360, hint: 'Bấm liên tục để kéo · Space cũng được · 2D ⇄ 3D' });
+    side.innerHTML = '';
+    turnEl = turnBox('Bấm 💪 KÉO để bắt đầu', 'var(--cyan)');
+    side.appendChild(turnEl);
+    side.appendChild(diffBar('keoco', () => reset()));
+    const sb = el('div', 'side-block');
+    statEl = miniRow([]); sb.appendChild(statEl); side.appendChild(sb);
+    const bb = el('div', 'side-block');
+    bb.innerHTML = '<h5>Thế trận</h5>';
+    const track = el('div', 'kc-track');
+    barEl = el('i');
+    track.appendChild(barEl); bb.appendChild(track);
+    side.appendChild(bb);
+    const row = el('div', 'row');
+    const kb = el('button', 'btn primary', '💪 KÉO!');
+    kb.addEventListener('click', () => pull());
+    row.appendChild(kb); side.appendChild(row);
+    const onKey = e => {
+      if(e.code === 'Space' && !e.repeat && !document.getElementById('gameView').classList.contains('hidden')){
+        e.preventDefault(); pull();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    side.appendChild(block('Luật chơi', '<ul><li>Hai đội kéo hai đầu dây, vạch đỏ ở giữa.</li><li>Mỗi lần bấm <b>KÉO</b> dây dịch về phía bạn một ít; đối thủ kéo liên tục theo thời gian.</li><li>Kéo dây qua vạch <b>+100</b> là thắng, bị kéo về <b>−100</b> là thua.</li><li>Mức Khó thì đối thủ kéo rất khoẻ — phải bấm thật nhanh.</li></ul>'));
+    side.appendChild(block('Điểm thưởng', xpNote('keoco', 60)));
+
+    reset();
+    return () => { running = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', onKey); view.destroy(); };
+  }
+};
+
+/* =========================================================
+   5) NHẢY SẠP
+   ========================================================= */
+GAME_IMPL.nhaysap = {
+  mount(board, side){
+    const SPEED = { easy: 1200, normal: 900, hard: 620 };
+    let open = false, running = false, over = false, steps = 0, lives = 3, timer = 0, closeT = 0, turn = 0, pSteps = [0, 0];
+    let view, polesEl, dancerEl, turnEl, statEl, scoreEls, phaseEl;
+    const pvp = () => getMode('nhaysap') === 'pvp';
+    const names = ['Người 1', 'Người 2'];
+
+    function setTurn(t, c){ if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c + ';box-shadow:0 0 12px ' + c + '"></span><span>' + t + '</span>'; }
+
+    function buildBoard(){
+      view.world.innerHTML = '';
+      const plate = el('div', 'vg-plate ns-plate');
+      const yard = el('div', 'ns-yard');
+      const leftP = el('div', 'vg-piece ns-pole left');
+      const rightP = el('div', 'vg-piece ns-pole right');
+      dancerEl = el('div', 'vg-piece ns-dancer', '🧍');
+      phaseEl = el('div', 'ns-phase', 'CHỜ');
+      yard.appendChild(leftP); yard.appendChild(rightP); yard.appendChild(dancerEl); yard.appendChild(phaseEl);
+      plate.appendChild(yard);
+      view.world.appendChild(plate);
+      polesEl = { left: leftP, right: rightP };
+      view.fit(); paint();
+    }
+    function paint(){
+      if(polesEl){
+        polesEl.left.style.transform = open ? 'translateX(-70px)' : 'translateX(0)';
+        polesEl.right.style.transform = open ? 'translateX(70px)' : 'translateX(0)';
+        polesEl.left.style.background = polesEl.right.style.background = open ? 'linear-gradient(180deg,#a8e063,#56ab2f)' : 'linear-gradient(180deg,#e0c58a,#b98f3f)';
+      }
+      if(dancerEl) dancerEl.classList.toggle('jump', open);
+      if(phaseEl){ phaseEl.textContent = open ? 'MỞ — BƯỚC NGAY!' : 'ĐÓNG'; phaseEl.className = 'ns-phase' + (open ? ' open' : ''); }
+      if(statEl){
+        statEl.innerHTML = '';
+        [{ k: 'Bước', v: pvp() ? pSteps[0] + ':' + pSteps[1] : steps }, { k: 'Mạng', v: pvp() ? '—' : lives }, { k: 'Bước/phút', v: Math.round(60000 / (SPEED[getDiff('nhaysap')] || 900)) }]
+          .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
+      }
+      if(scoreEls){
+        if(pvp()){ scoreEls[0].textContent = pSteps[0] + ' bước'; scoreEls[1].textContent = pSteps[1] + ' bước'; }
+        else scoreEls[0].textContent = steps + ' bước';
+      }
+    }
+    function cycle(){
+      if(!running) return;
+      open = !open;
+      paint();
+      const hop = SPEED[getDiff('nhaysap')] || 900;
+      if(!open){ closeT = setTimeout(() => { if(open) miss('Sạp đóng mà chưa bước kịp!'); }, Math.max(180, hop * .38)); }
+      timer = setTimeout(cycle, hop / 2);
+    }
+    function start(){
+      if(running) return;
+      running = true; over = false;
+      cycle();
+      setTurn('Bấm 👣 BƯỚC (hoặc Space) đúng lúc sạp MỞ', 'var(--cyan)');
+    }
+    function step(){
+      if(over || view.moved()) return;
+      if(!running){ start(); return; }
+      const p = pvp() ? turn : 0;
+      if(!open){ sBad(); miss('Sạp đang đóng — bước là kẹp chân!'); return; }
+      clearTimeout(closeT);
+      sClick(); sfx(660, .07, 'triangle', .05);
+      if(pvp()){ pSteps[p]++; } else { steps++; }
+      const need = { easy: 6, normal: 10, hard: 15 }[getDiff('nhaysap')] || 10;
+      paint();
+      if(!pvp() && steps >= need) return win();
+      if(pvp()) setTurn('Lượt của ' + names[turn] + ' — bước tiếp!', turn === 0 ? 'var(--cyan)' : 'var(--magenta)');
+      else setTurn('Giỏi! Tiếp tục bước khi sạp mở (' + steps + '/' + need + ')', 'var(--cyan)');
+    }
+    function miss(msg){
+      if(!running || over) return;
+      sBad(); open = false; paint(); toast('💥 ' + msg);
+      if(pvp()){
+        over = true; running = false; clearTimeout(timer); clearTimeout(closeT);
+        const other = 1 - turn;
+        toast('🏆 ' + names[other] + ' thắng ' + pSteps[other] + ' : ' + pSteps[turn]);
+        setTurn(names[other] + ' thắng!', 'var(--gold)');
+        return;
+      }
+      lives--;
+      if(lives <= 0) return endGame();
+      setTurn('Còn ' + lives + ' mạng — bước khi sạp mở', 'var(--red)');
+    }
+    function win(){
+      running = false; over = true; clearTimeout(timer); clearTimeout(closeT);
+      sWin(); const xp = xpFor('nhaysap', 65); reward('win', xp);
+      toast('🏆 Nhảy qua ' + steps + ' nhịp! +' + xp + ' XP', 'good');
+      setTurn('Bạn thắng — nhảy ' + steps + ' nhịp 🎉', 'var(--gold)');
+    }
+    function endGame(){
+      running = false; over = true; clearTimeout(timer); clearTimeout(closeT);
+      sBad(); reward('lose', xpFor('nhaysap', 65));
+      toast('💀 Hết mạng với ' + steps + ' bước');
+      setTurn('Thua — ' + steps + ' bước', 'var(--red)');
+    }
+    function reset(){
+      clearTimeout(timer); clearTimeout(closeT);
+      running = false; over = false; open = false; steps = 0; lives = 3; turn = 0; pSteps = [0, 0];
+      buildBoard();
+      setTurn('Bấm 👣 BƯỚC (hoặc Space) để bắt đầu', 'var(--cyan)');
+    }
+
+    view = folkStage(board, { hint: 'Bấm 👣 BƯỚC / Space khi sạp MỞ · 2D ⇄ 3D' });
+    side.innerHTML = '';
+    turnEl = turnBox('Bấm 👣 BƯỚC để bắt đầu', 'var(--cyan)');
+    side.appendChild(turnEl);
+    side.appendChild(modeBar('nhaysap', () => reset()));
+    side.appendChild(diffBar('nhaysap', () => reset()));
+    const sb = el('div', 'side-block');
+    statEl = miniRow([]); sb.appendChild(statEl); side.appendChild(sb);
+    const sc = el('div', 'side-block');
+    sc.innerHTML = '<h5>Thành tích</h5>';
+    const row2 = el('div', 'oq-scores');
+    scoreEls = [];
+    [pvp() ? 'Người 1' : 'Bạn', pvp() ? 'Người 2' : 'Máy'].forEach((n, k) => {
+      const b = el('div', 'oq-score' + (k ? ' b' : ' a'));
+      const v = el('b', '', '0 bước'); const l = el('span', '', n);
+      b.appendChild(v); b.appendChild(l); row2.appendChild(b);
+      if(!pvp() && k === 1) b.style.display = 'none';
+      scoreEls.push(v);
+    });
+    sc.appendChild(row2); side.appendChild(sc);
+    const row = el('div', 'row');
+    const kb = el('button', 'btn primary', '👣 BƯỚC');
+    kb.addEventListener('click', () => step());
+    row.appendChild(kb); side.appendChild(row);
+    const onKey = e => {
+      if(e.code === 'Space' && !e.repeat && !document.getElementById('gameView').classList.contains('hidden')){
+        e.preventDefault(); step();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    side.appendChild(block('Luật chơi', '<ul><li>Hai cây sạp đập mở – đóng theo nhịp.</li><li>Bấm <b>BƯỚC</b> khi sạp <b>đang mở</b>; bước lúc sạp đóng là bị kẹp chân.</li><li>Nhịp nhanh dần theo độ khó: Dễ 6 bước, Vừa 10, Khó 15 là thắng.</li><li>Trượt 3 lần là thua; chế độ 2 người thì ai trượt trước người đó thua.</li></ul>'));
+    side.appendChild(block('Điểm thưởng', xpNote('nhaysap', 65)));
+
+    reset();
+    return () => { running = false; over = true; clearTimeout(timer); clearTimeout(closeT); window.removeEventListener('keydown', onKey); view.destroy(); };
+  }
+};
+
+/* =========================================================
+   6) NÉM CÒN
+   ========================================================= */
+GAME_IMPL.nemcon = {
+  mount(board, side){
+    const THROWS = 5;
+    let power = 0, dir = 1, flying = false, throwsLeft = THROWS, hits = 0, running = false, raf = 0;
+    let view, ballEl, ringEl, powerBar, turnEl, statEl, scoreEls, sweetEl;
+    const pvp = () => getMode('nemcon') === 'pvp';
+    const names = ['Người 1', 'Người 2'];
+    let pScore = [0, 0], pLeft = [THROWS, THROWS];
+
+    function setTurn(t, c){ if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c + ';box-shadow:0 0 12px ' + c + '"></span><span>' + t + '</span>'; }
+
+    function buildBoard(){
+      view.world.innerHTML = '';
+      const plate = el('div', 'vg-plate nc-plate');
+      const court = el('div', 'nc-court');
+      const pole = el('div', 'vg-piece nc-pole');
+      ringEl = el('div', 'nc-ring');
+      sweetEl = el('div', 'nc-sweet');
+      ringEl.appendChild(sweetEl);
+      ballEl = el('div', 'vg-piece nc-ball');
+      court.appendChild(pole); court.appendChild(ringEl); court.appendChild(ballEl);
+      plate.appendChild(court);
+      view.world.appendChild(plate);
+      view.fit(); paint();
+    }
+    function paint(){
+      if(sweetEl) sweetEl.style.top = (18 + Math.round(sweetPos() * 64)) + '%';
+      if(powerBar) powerBar.style.width = power + '%';
+      if(statEl){
+        statEl.innerHTML = '';
+        [{ k: 'Lượt ném', v: pvp() ? pLeft[0] + ':' + pLeft[1] : throwsLeft }, { k: 'Trúng', v: pvp() ? pScore[0] + ':' + pScore[1] : hits }, { k: 'Lực', v: Math.round(power) }]
+          .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
+      }
+      if(scoreEls){
+        if(pvp()){ scoreEls[0].textContent = pScore[0] + ' lần'; scoreEls[1].textContent = pScore[1] + ' lần'; }
+        else scoreEls[0].textContent = hits + ' lần';
+      }
+    }
+    function sweetPos(){ return .5; }
+    function loop(t){
+      if(!running) return;
+      power += dir * 1.9;
+      if(power >= 100){ power = 100; dir = -1; }
+      if(power <= 0){ power = 0; dir = 1; }
+      paint();
+      raf = requestAnimationFrame(loop);
+    }
+    function start(){
+      if(running) return;
+      running = true; power = 0; dir = 1; raf = requestAnimationFrame(loop);
+      setTurn(pvp() ? 'Lượt của ' + names[turn] + ' — canh lực rồi bấm 🎯 NÉM'
+                    : 'Bấm 🎯 NÉM khi thanh lực ở đúng vùng sáng', turn === 0 ? 'var(--cyan)' : 'var(--magenta)');
+    }
+    function throwBall(){
+      if(flying || view.moved()) return;
+      if(!running){ start(); return; }
+      running = false; cancelAnimationFrame(raf);
+      flying = true;
+      const tgt = 50, miss = Math.abs(power - tgt);
+      const ok = miss < 9;
+      sfx(520, .06, 'triangle', .05);
+      ballEl.classList.add('fly');
+      setTimeout(() => {
+        ballEl.classList.remove('fly');
+        flying = false;
+        const p = pvp() ? turn : 0;
+        if(ok){
+          sWin(); ballEl.classList.add('in');
+          setTimeout(() => ballEl.classList.remove('in'), 700);
+          if(pvp()) pScore[p]++; else hits++;
+          toast(miss < 4 ? '🎯 Xuyên vòng hoàn hảo!' : '✅ Trúng vòng!', 'good');
+        } else {
+          sBad(); toast('❌ Lệch ' + Math.round(miss) + '% — còn ném lại');
+        }
+        if(pvp()){
+          pLeft[p]--;
+          if(pLeft[0] <= 0 && pLeft[1] <= 0) return finish();
+          turn = 1 - turn;
+          setTurn('Lượt của ' + names[turn] + ' — ném còn', turn === 0 ? 'var(--cyan)' : 'var(--magenta)');
+        } else {
+          throwsLeft--;
+          if(throwsLeft <= 0) return finish();
+          setTurn('Còn ' + throwsLeft + ' lượt — bấm 🎯 NÉM', 'var(--cyan)');
+        }
+        paint();
+        start();
+      }, 620);
+      paint();
+    }
+    function finish(){
+      running = false; cancelAnimationFrame(raf);
+      if(pvp()){
+        const w = pScore[0] === pScore[1] ? -1 : (pScore[0] > pScore[1] ? 0 : 1);
+        toast(w < 0 ? '🤝 Hoà!' : '🏆 ' + names[w] + ' thắng ' + pScore[0] + ':' + pScore[1]);
+        setTurn(w < 0 ? 'Hoà ' + pScore[0] + ':' + pScore[1] : names[w] + ' thắng!', 'var(--gold)');
+        return;
+      }
+      const need = { easy: 2, normal: 3, hard: 4 }[getDiff('nemcon')] || 3;
+      if(hits >= need){ sWin(); const xp = xpFor('nemcon', 65); reward('win', xp); toast('🏆 Trúng ' + hits + '/' + THROWS + ' lần! +' + xp + ' XP', 'good'); setTurn('Bạn thắng — ' + hits + '/' + THROWS + ' lần trúng 🎉', 'var(--gold)'); }
+      else { sBad(); reward('lose', xpFor('nemcon', 65)); toast('💀 Chỉ trúng ' + hits + '/' + THROWS + ' lần (cần ' + need + ')'); setTurn('Chưa đủ — ' + hits + '/' + THROWS, 'var(--red)'); }
+    }
+    function reset(){
+      cancelAnimationFrame(raf);
+      running = false; flying = false; power = 0; dir = 1; throwsLeft = THROWS; hits = 0; turn = 0; pScore = [0, 0]; pLeft = [THROWS, THROWS];
+      buildBoard();
+      setTurn('Bấm 🎯 NÉM để bắt đầu', 'var(--cyan)');
+    }
+
+    view = folkStage(board, { tilt: -13, rz: -1.5, hint: 'Bấm 🎯 NÉM khi thanh lực nằm giữa vùng sáng · 2D ⇄ 3D' });
+    side.innerHTML = '';
+    turnEl = turnBox('Bấm 🎯 NÉM để bắt đầu', 'var(--cyan)');
+    side.appendChild(turnEl);
+    side.appendChild(modeBar('nemcon', () => reset()));
+    side.appendChild(diffBar('nemcon', () => reset()));
+    const sb = el('div', 'side-block');
+    statEl = miniRow([]); sb.appendChild(statEl); side.appendChild(sb);
+    const pb = el('div', 'side-block');
+    pb.innerHTML = '<h5>Lực ném</h5>';
+    const track = el('div', 'nc-power');
+    powerBar = el('i');
+    track.appendChild(powerBar); pb.appendChild(track);
+    pb.appendChild(el('div', 'diff-note', 'Ném khi thanh lực ở <b>giữa</b> (≈50%) để xuyên vòng.'));
+    side.appendChild(pb);
+    const sc = el('div', 'side-block');
+    sc.innerHTML = '<h5>Số lần trúng</h5>';
+    const row2 = el('div', 'oq-scores');
+    scoreEls = [];
+    [pvp() ? 'Người 1' : 'Bạn', pvp() ? 'Người 2' : 'Máy'].forEach((n, k) => {
+      const b = el('div', 'oq-score' + (k ? ' b' : ' a'));
+      const v = el('b', '', '0 lần'); const l = el('span', '', n);
+      b.appendChild(v); b.appendChild(l); row2.appendChild(b);
+      if(!pvp() && k === 1) b.style.display = 'none';
+      scoreEls.push(v);
+    });
+    sc.appendChild(row2); side.appendChild(sc);
+    const row = el('div', 'row');
+    const kb = el('button', 'btn primary', '🎯 NÉM CÒN');
+    kb.addEventListener('click', () => throwBall());
+    row.appendChild(kb); side.appendChild(row);
+    const onKey = e => {
+      if(e.code === 'Space' && !e.repeat && !document.getElementById('gameView').classList.contains('hidden')){
+        e.preventDefault(); throwBall();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    side.appendChild(block('Luật chơi', '<ul><li>Ném quả còn xuyên qua vòng tròn trên cây cột (ném còn — trò cầu may của người Tày, Mường, Thái).</li><li>Thanh lực chạy qua lại: bấm <b>NÉM</b> khi lực ở <b>giữa</b> (vùng sáng) để trúng.</li><li>Mỗi ván 5 lượt; Dễ cần 2 lần trúng, Vừa 3, Khó 4.</li><li>Chế độ 2 người: mỗi người 5 lượt, ai trúng nhiều hơn thắng.</li></ul>'));
+    side.appendChild(block('Điểm thưởng', xpNote('nemcon', 65)));
+
+    reset();
+    return () => { running = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', onKey); view.destroy(); };
+  }
+};
+
 </script>
 
 <!-- ===== nút lên đầu trang (ghim góc dưới phải) ===== -->
@@ -8489,5 +8916,5 @@ renderStats();
   window.addEventListener('load', syncH);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a641b47aac73a0b0',t:'MTc5NjI5MTgyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a641b47aac73a0b0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6474ae31ecd6e63',t:'MTc5NjM1MDQxMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6474ae31ecd6e63',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
