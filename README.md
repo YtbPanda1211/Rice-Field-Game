@@ -52,6 +52,9 @@ Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firef
 - **Phóng to/thu nhỏ tuỳ ý 45% – 300%**: nút **＋ －**, **Ctrl/⌘ + lăn chuột**, **chụm 2 ngón** trên điện thoại; **kéo** (hoặc vuốt) để **dịch chuyển** bàn khi đã zoom; **⤢** hoặc **nháy đúp** để về vừa khung.
 - Khung nhìn **tự canh vừa** (kể cả khi nghiêng 3D) nên bàn không bị cắt; trên điện thoại 420px không tràn ngang.
 - Bấm trong bàn vẫn chính xác khi đang nghiêng 3D — vùng bấm đi theo đúng hình đã nghiêng.
+- **Nút hành động nổi ngay trên bàn** (góc dưới bên phải): **▶ BẮT ĐẦU ĐÁ** · **▶ BẮT ĐẦU KÉO** → **💪 KÉO!** · **▶ BẮT ĐẦU BƯỚC** → **👣 BƯỚC** · **🎯 NÉM CÒN** · **🎲 LẮC XÚC XẮC**. Nút nằm trong khung bàn nên **chơi được ngay trên điện thoại** mà không phải cuộn xuống bảng bên; nút nhấp nháy khi đang chờ bắt đầu.
+- **Bấm vào giữa sân cũng chơi**: chạm/kích vào bàn = đá cầu, kéo co, bước sạp hoặc ném còn (phím **Space** cũng vậy). Bàn không còn "đứng im như ảnh": quả cầu **bồng bềnh** khi chờ, thanh lực **tự chạy** ở Ném Còn, ô còn quân của bạn ở Ô Ăn Quan **phát sáng**.
+- Bàn được **canh giữa tuyệt đối** và **tự vừa khung** — không còn hiện tượng lệch phải hay cắt mất ô ngoài cùng.
 
 ## 3 độ khó
 Mỗi bàn có thanh **Dễ · Vừa · Khó**. Độ khó thay đổi thật:
