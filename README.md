@@ -1,13 +1,13 @@
 # 🎲 RF Boardgame
 
-Sảnh board game giải trí chạy hoàn toàn trong trình duyệt — **1 file HTML duy nhất**, không cần mạng, không cần cài đặt, không cần server.
+Sảnh board game giải trí + **trò chơi dân gian Việt Nam** chạy hoàn toàn trong trình duyệt — **1 file HTML duy nhất**, không cần mạng, không cần cài đặt, không cần server.
 
 ## Cách dùng
 Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firefox / Edge).
 
 ---
 
-## 17 bàn chơi
+## 20 bàn chơi
 
 ### Cờ & bàn cờ chiến thuật
 | # | Trò chơi | Chế độ | Ghi chú |
@@ -21,22 +21,37 @@ Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firef
 | 7 | 🔴 **Nối Bốn** | vs Máy / 2 người | 7 cột × 6 hàng, minimax + alpha-beta |
 | 8 | ⚫ **Cờ Lật** (Othello) | vs Máy / 2 người | Tự xử lý mất lượt, tính điểm cuối ván |
 | 9 | 🎩 **Cờ Tỷ Phú 2D/3D** | 1–4 người vs Máy / 2 người | **Bàn gộp 76 ô**: Cờ Tỷ Phú Việt Nam × Business Tour (22 đất VN + 24 thành phố + 4 khu nghỉ dưỡng, giải vô địch, sân bay, đảo hoang, sở thuế…), 20+20 thẻ Cơ hội/Khí vận **xếp ngẫu nhiên**, 2D ⇄ 3D, **phóng to/thu nhỏ** |
-| 10 | 🧧 **Mạt Chược** | vs Máy / 2 người | 3 người chơi: bốc – đánh – phỗng – ăn, gom 4 bộ + 1 đôi để **HÙ** |
 
 ### Bài & xếp quân
 | # | Trò chơi | Chế độ | Ghi chú |
 |---|----------|--------|---------|
-| 11 | 🎴 **Bài UNO** | vs Máy / 2 người | 108 lá: +2, +4, đổi màu, mất lượt, đổi chiều. Hết bài trước là thắng |
-| 12 | 🎴 **Domino** | vs Máy / 2 người | Bộ 28 quân, 7 quân/người, bốc nọc, chọn đầu ◀ trái / phải ▶ |
-| 13 | 🧱 **Rút Gỗ 3D** (Jenga) | vs Máy / 2 người | Tháp gỗ **mô hình 3D** 10–18 tầng: kéo để xoay 360°, rút thanh có hiệu ứng, tháp đổ khi quá rủi ro |
-| 14 | 🃏 **Lật Thẻ** (Memory) | 1 người / 2 người | 6–10 cặp theo độ khó, đếm lượt + thời gian, đấu điểm khi chơi 2 người |
+| 10 | 🧱 **Rút Gỗ 3D** (Jenga) | vs Máy / 2 người | Tháp gỗ **mô hình 3D** 10–18 tầng: kéo để xoay 360°, rút thanh có hiệu ứng, tháp đổ khi quá rủi ro |
+| 11 | 🃏 **Lật Thẻ** (Memory) | 1 người / 2 người | 6–10 cặp theo độ khó, đếm lượt + thời gian, đấu điểm khi chơi 2 người |
 
 ### Giải đố & may mắn
 | # | Trò chơi | Chế độ | Ghi chú |
 |---|----------|--------|---------|
-| 15 | 💣 **Dò Mìn** | 1 người / 2 người | 9×9 → 16×16, cắm cờ, suy luận. Chế độ 2 người: ai mở trúng mìn trước thì thua |
-| 16 | 🚢 **Đấu Tàu Chiến** | vs Máy / 2 người | Lưới 8×8, hạm đội 4 tàu, bắn toạ độ; chế độ 2 người có màn che chuyền máy |
-| 17 | 🐍 **Rắn & Thang** | vs Máy / 2 người | Xúc xắc có animation, 3 sơ đồ bàn theo độ khó |
+| 12 | 💣 **Dò Mìn** | 1 người / 2 người | 9×9 → 16×16, cắm cờ, suy luận. Chế độ 2 người: ai mở trúng mìn trước thì thua |
+| 13 | 🚢 **Đấu Tàu Chiến** | vs Máy / 2 người | Lưới 8×8, hạm đội 4 tàu, bắn toạ độ; chế độ 2 người có màn che chuyền máy |
+| 14 | 🐍 **Rắn & Thang** | vs Máy / 2 người | Xúc xắc có animation, 3 sơ đồ bàn theo độ khó |
+
+### 🇻🇳 Trò chơi dân gian Việt Nam (2D ⇄ 3D + phóng to/thu nhỏ)
+| # | Trò chơi | Chế độ | Ghi chú |
+|---|----------|--------|---------|
+| 15 | 🌰 **Ô Ăn Quan** | vs Máy / 2 người | Bàn **12 ô** (10 ô dân 5 quân + 2 ô quan 10 điểm): rải quân, bốc tiếp khi ô kế còn quân, **ăn quân qua ô trống**, ăn quan, chuỗi ăn liên tiếp. Chọn **chiều rải** trái/phải; máy mô phỏng cả 2 chiều trước khi đi |
+| 16 | 🎲 **Bầu Cua Tôm Cá** | 1 người (đặt cược) | **3 xúc xắc khối lập phương 3D** xoay thật (6 mặt Bầu · Cua · Tôm · Cá · Gà · Nai), chíp 50–500đ, vốn 2.000đ, 10 ván; con vật ra n lần trả **cược × n**. Mục tiêu lãi theo độ khó |
+| 17 | 🪶 **Đá Cầu** | vs Máy / 2 người | Cầu rơi theo trọng lực, bấm **ĐÁ** (hoặc Space) đúng nhịp — vòng sáng dưới sân báo thời điểm đá đẹp; chuỗi cú đá, 3 mạng, mục tiêu 8/15/25 cú |
+| 18 | 🪢 **Kéo Co** | vs Máy | Bấm **KÉO** liên tục để kéo dây qua vạch **+100**; máy kéo 1,4 / 2,3 / 3,3 lần mỗi giây theo độ khó. Có cột “thế trận” theo dõi dây |
+| 19 | 🎋 **Nhảy Sạp** | vs Máy / 2 người | Sạp đập **mở – đóng** theo nhịp nhanh dần; bước đúng lúc sạp mở, sạp đóng mà bước là **kẹp chân** (3 mạng) |
+| 20 | 🎯 **Ném Còn** | vs Máy / 2 người | Ném còn xuyên **vòng trên cây cột**: canh thanh lực ở **giữa (≈50%)**; lệch < 9% là trúng, < 4% là xuyên vòng hoàn hảo. 5 lượt/ván |
+
+**Khung nhìn 2D ⇄ 3D + zoom dùng chung cho cả 6 trò dân gian**
+- Thanh dưới bàn có **🗺 2D / 🧊 3D**, **－ · % · ＋**, **⤢** (về vừa khung) và dòng gợi ý thao tác.
+- **2D**: bàn phẳng, nhìn thẳng, chữ và số rõ nhất.
+- **3D**: cả bàn nghiêng như sa bàn (`rotateX/rotateZ` + perspective), các khối có **bóng đổ và độ dày**; riêng **Bầu Cua** là **xúc xắc khối 6 mặt** quay thật, **Đá Cầu** là quả cầu có **3 lông** dựng đứng, **Ném Còn** có vòng cột dày nghiêng.
+- **Phóng to/thu nhỏ tuỳ ý 45% – 300%**: nút **＋ －**, **Ctrl/⌘ + lăn chuột**, **chụm 2 ngón** trên điện thoại; **kéo** (hoặc vuốt) để **dịch chuyển** bàn khi đã zoom; **⤢** hoặc **nháy đúp** để về vừa khung.
+- Khung nhìn **tự canh vừa** (kể cả khi nghiêng 3D) nên bàn không bị cắt; trên điện thoại 420px không tràn ngang.
+- Bấm trong bàn vẫn chính xác khi đang nghiêng 3D — vùng bấm đi theo đúng hình đã nghiêng.
 
 ## 3 độ khó
 Mỗi bàn có thanh **Dễ · Vừa · Khó**. Độ khó thay đổi thật:
@@ -51,7 +66,6 @@ Các bàn chơi chiến thuật cho phép bạn **tự bày đội hình** trư�
 - **Cờ Tướng** — tự xếp quân Đỏ trong nửa sân của bạn.
 - **Cờ Gánh** — xếp lại 8 quân Đỏ trong 3 hàng sân nhà.
 - **Đấu Tàu Chiến** — nút *Tự bố trí tàu*: chọn từng tàu, xoay ngang/dọc và bấm ô để đặt; bấm vào tàu đã đặt để tháo ra.
-- **Mạt Chược** — nút *Tự xếp bài*: bấm 2 quân trên tay để đổi chỗ, xếp bài theo cách bạn dễ nhìn nhất.
 Cách thao tác chung: bấm một quân của bạn → bấm **ô trống** để dời, hoặc bấm **quân khác cùng màu** để đổi chỗ. Ở chế độ **2 người**, xếp được cả hai bên (mỗi bên trong nửa sân của mình).
 
 ## 🎧 Thanh nhạc nền + nút lên đầu trang (ghim cố định)
@@ -115,10 +129,13 @@ Rút Gỗ không còn là bàn 2D: tháp được dựng bằng **CSS 3D thật*
 - **Độ vững**: mỗi tầng thiếu thanh trừ 7 điểm, mỗi lượt rút trừ 1.8 điểm; thanh **Độ vững của tháp** đổi màu xanh → vàng → đỏ.
 - **Nguy cơ đổ**: rủi ro tăng theo số thanh thiếu của tầng, độ cao tầng và số lượt đã rút. Tháp đổ thì **nghiêng rồi đổ ngang** kèm rung màn hình, toast báo thắng/thua, cộng XP và ghi kỷ lục *rút nhiều thanh nhất*.
 - **Độ khó**: 10 / 14 / 18 tầng. Máy chọn thanh theo rủi ro thấp nhất — mức Dễ rút ngẫu nhiên, mức Khó gần như luôn để lại tháp yếu cho bạn.
+- **🔍 Phóng to / thu nhỏ khối gỗ**: thanh công cụ dưới tháp có **－ · % · ＋ · ⤢** cho phép phóng to tới **300%** (hoặc thu nhỏ 60%) để **bấm trúng đúng thanh gỗ muốn rút**.
+  - **Ctrl/⌘ + lăn chuột** hoặc **chụm 2 ngón** trên điện thoại để zoom mượt; **Shift + kéo** (chuột giữa cũng được) để **dịch chuyển** tháp khi đã phóng to; **nháy đúp** hoặc nút **⤢** để về vừa khung.
+  - Rê chuột lên thanh gỗ hiện **tooltip “Tầng N · thanh M”** để biết mình đang chọn thanh nào.
 - Khung nhìn **tự co giãn** theo kích thước tháp và màn hình (điện thoại 420px không tràn ngang).
 
 ## Chế độ 2 người trên cùng máy
-Nút **🤖 Vs Máy ⇄ 👥 2 Người** có ở **mọi bàn chơi**. Hai bên luân phiên đi trên cùng thiết bị; ở chế độ này **không tính XP / thành tích / bảng xếp hạng** để bảng xếp hạng luôn công bằng.
+Nút **🤖 Vs Máy ⇄ 👥 2 Người** có ở mọi bàn chơi **trừ 2 trò chơi một người** (Bầu Cua – đặt cược, Kéo Co – đấu với máy). Hai bên luân phiên đi trên cùng thiết bị; ở chế độ này **không tính XP / thành tích / bảng xếp hạng** để bảng xếp hạng luôn công bằng.
 - Tàu chiến có **màn che 🙈** để chuyền máy không lộ vị trí tàu.
 - Dò Mìn 2 người là **đấu trí**: ai mở trúng mìn trước thì thua.
 
@@ -128,16 +145,16 @@ Nút ☀️ / 🌙 / ⚡ trên thanh tiêu đề: **Sáng – Tối – Neon**. 
 ## Bảng xếp hạng (🏆 Xếp hạng)
 - 4 thẻ tổng quan: **cấp bậc**, tổng số ván, **tỉ lệ thắng**, số game đã thử.
 - Bảng thành tích **theo từng bàn chơi**: ván / thắng / thua / hoà / tỉ lệ (thanh %).
-- **Kỷ lục cá nhân**: Lật Thẻ ít lượt nhất & nhanh nhất, Rắn & Thang ít lượt lắc nhất, Dò Mìn thời gian nhanh nhất, Mạt Chược HÙ sớm nhất.
+- **Kỷ lục cá nhân**: Lật Thẻ ít lượt nhất & nhanh nhất, Rắn & Thang ít lượt lắc nhất, Dò Mìn thời gian nhanh nhất, Rút Gỗ rút được nhiều thanh nhất, **Đá Cầu nhiều cú đá nhất**.
 - 5 cấp bậc: 🌱 Tân binh (0) → 🎯 Nghiệp dư (100) → ⚔️ Cao thủ (300) → 🥇 Kiện tướng (700) → 👑 Đại kiện tướng (1500).
 
 ## Hướng dẫn chơi
-- **📖 Hướng dẫn** trên thanh tiêu đề: trang hướng dẫn đầy đủ cho cả 17 game (luật, điều khiển, mẹo, giải thích độ khó).
+- **📖 Hướng dẫn** trên thanh tiêu đề: trang hướng dẫn đầy đủ cho cả 20 game (luật, điều khiển, mẹo, giải thích độ khó).
 - **❓ Cách chơi** trong mỗi bàn: bảng tóm tắt luật ngay tại chỗ.
 
 ## Tính năng chung
 - Giao diện chủ đề game: nền neon tối, bàn gỗ, xúc xắc bay, glassmorphism.
-- Lọc bàn chơi theo thể loại: Đối kháng / Trí tuệ / May mắn / Giải trí.
+- Lọc bàn chơi theo thể loại: Đối kháng / Trí tuệ / May mắn / Giải trí / **🇻🇳 Dân gian**.
 - Hệ thống XP + Thắng/Thua lưu bằng `localStorage` (tự động bỏ qua nếu trình duyệt chặn).
 - Âm thanh tạo bằng Web Audio API (không cần file ngoài).
 - Responsive: chơi tốt trên điện thoại (bàn cờ tự co giãn).
@@ -153,7 +170,8 @@ boardgame/index.html
     ├── Tiện ích: DOM, toast, âm thanh, lưu thành tích, danh mục game
     ├── Router (sảnh ↔ bàn chơi) + render thẻ game
     ├── Hạ tầng: theme, chế độ chơi, độ khó, bảng xếp hạng, hướng dẫn
-    └── 17 khối game — mỗi khối là <script> riêng
+    ├── 17 khối game cổ điển — mỗi khối là <script> riêng
+    └── 1 khối trò chơi dân gian: khung nhìn 2D/3D + zoom dùng chung (`folkStage`) rồi 6 game (Ô Ăn Quan, Bầu Cua, Đá Cầu, Kéo Co, Nhảy Sạp, Ném Còn)
 ```
 
 **Thêm game mới:** khai báo một entry trong mảng `GAMES` (kèm `GUIDES` nếu muốn có hướng dẫn) rồi viết `GAME_IMPL.<key> = { mount(board, side){ ... return teardown; } }`.
