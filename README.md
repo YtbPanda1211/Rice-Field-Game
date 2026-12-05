@@ -15,7 +15,7 @@ Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firef
 | 1 | ♞ **Cờ Vua** | vs Máy / 2 người | Đủ luật: nhập thành, bắt tốt qua đường, phong cấp, chiếu bí. AI minimax + alpha-beta. **Quân 2 bên 2 màu tương phản**: Trắng ngà viền navy ⇄ Đen tuyền viền vàng kim |
 | 2 | 🀄 **Cờ Tướng** | vs Máy / 2 người | Đủ luật phương Đông: cung, sông, cản chân Mã, mắt Tượng, Pháo cần ngòi, lộ tướng |
 | 3 | 🪙 **Cờ Gánh** | vs Máy / 2 người | Cờ dân gian Việt trên **25 giao điểm**, 16 quân: đi 1 bước theo 8 hướng, **gánh – chém – vây** để lật màu quân địch |
-| 4 | 🐴 **Cờ Cá Ngựa** | vs Máy / 2 người | **Vòng 24 ô** + dãy 6 bậc: ra quân khi gieo 6 hoặc 1, **không nhảy qua ngựa cản**, đá ngựa địch, về đích khớp đúng số |
+| 4 | 🐴 **Cờ Cá Ngựa** | 1–4 người vs Máy / 2 người | **Bàn vuông 4 màu** (Xanh dương · Đỏ · Vàng · Xanh lá): 4 chuồng ở góc, **56 ô chạy** ngược chiều kim đồng hồ, dãy về đích 1→6; ra quân khi gieo 6 hoặc 1, **không nhảy qua quân cản**, đá quân địch |
 | 5 | ⭕ **Cờ Caro** 15×15 | vs Máy / 2 người | AI chấm thế trận 4 hướng, chặn đôi, có nút Hoàn tác |
 | 6 | ❌ **Cờ XO** | vs Máy / 2 người | Mức Khó dùng minimax → gần như chỉ có thể hoà |
 | 7 | 🔴 **Nối Bốn** | vs Máy / 2 người | 7 cột × 6 hàng, minimax + alpha-beta |
@@ -31,11 +31,11 @@ Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firef
 - **Vây (chẹt)**: quân địch bị bịt kín **mọi điểm kề** → lật.
 - Quân bị ăn **không bị loại** mà **đổi màu**; thắng khi đối phương **hết quân** hoặc **hết nước đi**.
 
-**🐴 Cờ Cá Ngựa** — vòng **24 ô** + 4 chuồng + **dãy 6 bậc** về đích, mỗi người **4 ngựa**, gieo **1 xúc xắc**:
-- Ra quân khi gieo **6** hoặc **1**; gieo **6** được lắc thêm lượt. Ô xuất phát còn ngựa mình → phải đưa nó đi trước.
-- Đi **đúng số chấm**, **không được nhảy qua** ngựa khác đứng chắn.
-- Dừng **đúng ô có ngựa địch** → **đá** ngựa đó về chuồng (không đá ngựa mình, không đá trong chuồng).
-- Vào dãy về đích phải **khớp đúng số từng bậc**; ngựa về đích chiếm ô **6 → 5 → 4 → 3**. Đủ **4 ngựa** về trước là thắng.
+**🐴 Cờ Cá Ngựa** — bàn vuông **4 màu** kiểu dân gian: 4 chuồng lớn ở 4 góc (Xanh dương · Đỏ · Vàng · Xanh lá), **56 ô chạy** quanh chữ thập và **4 dãy về đích 1→6** hướng vào giữa. Mỗi màu **4 quân**, chơi **2–4 người**:
+- Xuất quân khi gieo **6** hoặc **1**; gieo **6** được lắc thêm lượt. Ô xuất phát còn quân mình → phải đưa quân đó đi trước.
+- Đi **ngược chiều kim đồng hồ** (không đi lùi), **không được nhảy qua** quân khác đứng chắn.
+- Dừng **đúng ô có quân địch** → **đá** quân đó về chuồng (không đá quân mình, không đá quân trong chuồng).
+- Hết một vòng thì vào dãy **1 → 6**, phải **khớp đúng số** từng ô; quân về đích xếp ô **6, 5, 4, 3**. Đủ **4 quân** trong chuồng trước là thắng.
 
 **🎩 Cờ Tỷ Phú** — xem mục riêng bên dưới (bàn chuẩn **40 ô**: mua đất, trọn bộ màu thuê ×2, xây 4 nhà → khách sạn, bến xe 25/50/100/200đ, công ty ×4/×10 xúc xắc, thuế vào quỹ phạt, vào tù / thẻ ra tù).
 
