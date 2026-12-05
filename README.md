@@ -1,26 +1,43 @@
 # 🎲 RF Boardgame
 
-Sảnh board game giải trí + **5 trò chơi dân gian Việt Nam** chạy hoàn toàn trong trình duyệt — **1 file HTML duy nhất**, không cần mạng, không cần cài đặt, không cần server.
+Sảnh board game giải trí + **4 trò chơi dân gian Việt Nam** chạy hoàn toàn trong trình duyệt — **1 file HTML duy nhất**, không cần mạng, không cần cài đặt, không cần server.
 
 ## Cách dùng
 Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firefox / Edge).
 
 ---
 
-## 19 bàn chơi
+## 17 bàn chơi
 
 ### Cờ & bàn cờ chiến thuật
 | # | Trò chơi | Chế độ | Ghi chú |
 |---|----------|--------|---------|
 | 1 | ♞ **Cờ Vua** | vs Máy / 2 người | Đủ luật: nhập thành, bắt tốt qua đường, phong cấp, chiếu bí. AI minimax + alpha-beta |
 | 2 | 🀄 **Cờ Tướng** | vs Máy / 2 người | Đủ luật phương Đông: cung, sông, cản chân Mã, mắt Tượng, Pháo cần ngòi, lộ tướng |
-| 3 | 🪙 **Cờ Gánh** | vs Máy / 2 người | Cờ dân gian Việt 5×5: đi 1 bước, **gánh** và **chém** để ăn quân |
-| 4 | 🐴 **Cờ Cá Ngựa** | vs Máy / 2 người | Vòng 24 ô, 4 ngựa/người: ra chuồng khi được 6 hoặc 1, đá ngựa địch, về đích đúng số |
+| 3 | 🪙 **Cờ Gánh** | vs Máy / 2 người | Cờ dân gian Việt trên **25 giao điểm**, 16 quân: đi 1 bước theo 8 hướng, **gánh – chém – vây** để lật màu quân địch |
+| 4 | 🐴 **Cờ Cá Ngựa** | vs Máy / 2 người | **Vòng 24 ô** + dãy 6 bậc: ra quân khi gieo 6 hoặc 1, **không nhảy qua ngựa cản**, đá ngựa địch, về đích khớp đúng số |
 | 5 | ⭕ **Cờ Caro** 15×15 | vs Máy / 2 người | AI chấm thế trận 4 hướng, chặn đôi, có nút Hoàn tác |
 | 6 | ❌ **Cờ XO** | vs Máy / 2 người | Mức Khó dùng minimax → gần như chỉ có thể hoà |
 | 7 | 🔴 **Nối Bốn** | vs Máy / 2 người | 7 cột × 6 hàng, minimax + alpha-beta |
 | 8 | ⚫ **Cờ Lật** (Othello) | vs Máy / 2 người | Tự xử lý mất lượt, tính điểm cuối ván |
-| 9 | 🎩 **Cờ Tỷ Phú 2D/3D** | 1–4 người vs Máy / 2 người | **Bàn gộp 76 ô**: Cờ Tỷ Phú Việt Nam × Business Tour (22 đất VN + 24 thành phố + 4 khu nghỉ dưỡng, giải vô địch, sân bay, đảo hoang, sở thuế…), 20+20 thẻ Cơ hội/Khí vận **xếp ngẫu nhiên**, 2D ⇄ 3D, **phóng to/thu nhỏ** |
+| 9 | 🎩 **Cờ Tỷ Phú 2D/3D** | 1–4 người vs Máy / 2 người | **Bàn chuẩn 40 ô** kiểu Monopoly với tên đường Việt Nam: 22 đất / 8 nhóm màu, 4 bến xe, 2 công ty, 2 thuế, 3 Cơ hội + 3 Khí vận, xây nhà → khách sạn, 2D ⇄ 3D, **phóng to/thu nhỏ** |
+
+### Luật nhanh 3 trò cờ dân gian (đã làm lại theo tư liệu)
+
+**🪙 Cờ Gánh (cờ chém)** — bàn **5×5 = 25 giao điểm**, mỗi bên **8 quân** (5 quân hàng cuối + 2 quân hai mép hàng kế + 1 quân mép hàng thứ ba), tổng **16 quân**, đánh theo kiểu **lật màu**:
+- Mỗi lượt đi **1 quân, 1 bước** tới giao điểm **trống** kề bên, đi được **cả 8 hướng** (ngang, dọc, chéo).
+- **Gánh**: đi quân vào **giữa 2 quân địch** liên tiếp trên cùng một đường → **lật cả 2**. Một nước gánh được nhiều cặp (*chầu 4*, *chầu 6*).
+- **Chém (kẹp)**: tạo thế **2 quân mình kẹp 1 quân địch** ở giữa → lật quân đó.
+- **Vây (chẹt)**: quân địch bị bịt kín **mọi điểm kề** → lật.
+- Quân bị ăn **không bị loại** mà **đổi màu**; thắng khi đối phương **hết quân** hoặc **hết nước đi**.
+
+**🐴 Cờ Cá Ngựa** — vòng **24 ô** + 4 chuồng + **dãy 6 bậc** về đích, mỗi người **4 ngựa**, gieo **1 xúc xắc**:
+- Ra quân khi gieo **6** hoặc **1**; gieo **6** được lắc thêm lượt. Ô xuất phát còn ngựa mình → phải đưa nó đi trước.
+- Đi **đúng số chấm**, **không được nhảy qua** ngựa khác đứng chắn.
+- Dừng **đúng ô có ngựa địch** → **đá** ngựa đó về chuồng (không đá ngựa mình, không đá trong chuồng).
+- Vào dãy về đích phải **khớp đúng số từng bậc**; ngựa về đích chiếm ô **6 → 5 → 4 → 3**. Đủ **4 ngựa** về trước là thắng.
+
+**🎩 Cờ Tỷ Phú** — xem mục riêng bên dưới (bàn chuẩn **40 ô**: mua đất, trọn bộ màu thuê ×2, xây 4 nhà → khách sạn, bến xe 25/50/100/200đ, công ty ×4/×10 xúc xắc, thuế vào quỹ phạt, vào tù / thẻ ra tù).
 
 ### Bài & xếp quân
 | # | Trò chơi | Chế độ | Ghi chú |
@@ -33,23 +50,21 @@ Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firef
 |---|----------|--------|---------|
 | 12 | 💣 **Dò Mìn** | 1 người / 2 người | 9×9 → 16×16, cắm cờ, suy luận. Chế độ 2 người: ai mở trúng mìn trước thì thua |
 | 13 | 🚢 **Đấu Tàu Chiến** | vs Máy / 2 người | Lưới 8×8, hạm đội 4 tàu, bắn toạ độ; chế độ 2 người có màn che chuyền máy |
-| 14 | 🐍 **Rắn & Thang** | vs Máy / 2 người | Xúc xắc có animation, 3 sơ đồ bàn theo độ khó |
 
-### 🇻🇳 Trò chơi dân gian Việt Nam (5 trò, phóng to/thu nhỏ)
+### 🇻🇳 Trò chơi dân gian Việt Nam (4 trò, phóng to/thu nhỏ)
 | # | Trò chơi | Chế độ | Ghi chú |
 |---|----------|--------|---------|
-| 15 | 🌰 **Ô Ăn Quan** | vs Máy / 2 người | Bàn **chuẩn dân gian: 10 ô dân (5 quân/ô) + 2 ô quan bán nguyệt** (1 quan = 10 điểm). Bốc cả ô rải **mỗi ô 1 quân** (rải vào cả ô quan), ô kế còn quân thì **bốc tiếp**; ô quan chỉ bốc **1 dân**; ăn khi **ô kế trống + ô sau có quân**, **ăn liên hoàn** qua các ô trống; gặp **ô quan rỗng / 2 ô trống** thì **mất lượt**; **quan non** (< 5 quân) không được ăn; hết quan → **thu quân**, thiếu quân thì **chiếu / vay 5 dân**. Chọn chiều rải trái/phải, AI 3 mức |
-| 16 | 🎲 **Bầu Cua Tôm Cá** | 1 người (đặt cược) | **3 xúc xắc 2D lăn tại chỗ** (mặt đổi liên tục rồi dừng ở kết quả thật): Bầu · Cua · Tôm · Cá · Gà · Nai. Chíp 50–500đ, vốn 2.000đ, 10 ván; con vật ra n lần trả **cược × n**. Mục tiêu lãi theo độ khó |
-| 17 | 🪢 **Kéo Co** | vs Máy | Bấm **KÉO** liên tục kéo dây qua vạch **+100** trước khi **hết giờ**; máy kéo **0,9 / 2,0 / 3,1** đơn vị mỗi giây và thời gian **34 / 27 / 21 giây** theo độ khó. Có cột “thế trận” và đồng hồ đếm ngược |
-| 18 | 🎋 **Nhảy Sạp** | vs Máy / 2 người | **Đúng mô hình dân gian**: **2 sạp cái** tre song song + các **cặp sạp con** gác ngang (5/7/9 cặp theo độ khó), mỗi cặp 2 người cầm gõ. Nhịp **4/4: 3 lần XÒE – 1 lần DẬP** (`tùng… cắc cắc tùng`), **nhanh dần** khi vào sâu. Đặt chân đúng nhịp **xòe**, **mỗi nhịp chỉ bước 1 lần**; sạp **dập** mà chân còn trong là **bị kẹp** (3 mạng). Dải đèn XÒE/DẬP + chữ “SẠP XÒE — BƯỚC NGAY” / “SẬP — ĐỪNG BƯỚC” |
-| 19 | 🎯 **Ném Còn** | vs Máy / 2 người | Ném còn xuyên **vòng trên cây cột**. **Thanh lực màu xanh tự chạy qua lại** (không cần giữ) — bấm khi lực nằm trong vùng vàng giữa (≈50%). Vùng trúng hẹp dần theo độ khó: **±15% / ±9,5% / ±6%**, tốc độ chạy **58 / 104 / 168 %-giây**. Vẫn giữ **2D ⇄ 3D**. 5 lượt/ván |
+| 14 | 🌰 **Ô Ăn Quan** | vs Máy / 2 người | Bàn **chuẩn dân gian: 10 ô dân (5 quân/ô) + 2 ô quan bán nguyệt** (1 quan = 10 điểm). Bốc cả ô rải **mỗi ô 1 quân** (rải vào cả ô quan), ô kế còn quân thì **bốc tiếp**; ô quan chỉ bốc **1 dân**; ăn khi **ô kế trống + ô sau có quân**, **ăn liên hoàn** qua các ô trống; gặp **ô quan rỗng / 2 ô trống** thì **mất lượt**; **quan non** (< 5 quân) không được ăn; hết quan → **thu quân**, thiếu quân thì **chiếu / vay 5 dân**. Chọn chiều rải trái/phải, AI 3 mức |
+| 15 | 🎲 **Bầu Cua Tôm Cá** | 1 người (đặt cược) | **3 xúc xắc 2D lăn tại chỗ** (mặt đổi liên tục rồi dừng ở kết quả thật): Bầu · Cua · Tôm · Cá · Gà · Nai. Chíp 50–500đ, vốn 2.000đ, 10 ván; con vật ra n lần trả **cược × n**. Mục tiêu lãi theo độ khó |
+| 16 | 🪢 **Kéo Co** | vs Máy | Bấm **KÉO** liên tục kéo dây qua vạch **+100** trước khi **hết giờ**; máy kéo **0,9 / 2,0 / 3,1** đơn vị mỗi giây và thời gian **34 / 27 / 21 giây** theo độ khó. Có cột “thế trận” và đồng hồ đếm ngược |
+| 17 | 🎋 **Nhảy Sạp** | vs Máy / 2 người | **Đúng mô hình dân gian**: **2 sạp cái** tre song song + các **cặp sạp con** gác ngang (5/7/9 cặp theo độ khó), mỗi cặp 2 người cầm gõ. Nhịp **4/4: 3 lần XÒE – 1 lần DẬP** (`tùng… cắc cắc tùng`), **nhanh dần** khi vào sâu. Đặt chân đúng nhịp **xòe**, **mỗi nhịp chỉ bước 1 lần**; sạp **dập** mà chân còn trong là **bị kẹp** (3 mạng). Dải đèn XÒE/DẬP + chữ “SẠP XÒE — BƯỚC NGAY” / “SẬP — ĐỪNG BƯỚC” |
 
-**Khung nhìn dùng chung cho cả 5 trò (`folkStage`)**
-- Thanh dưới bàn có **－ · % · ＋**, **⤢** (về vừa khung) và dòng gợi ý thao tác. **Ném Còn** có thêm **🗺 2D / 🧊 3D**; 4 trò còn lại **chỉ 2D** nên nút 2D/3D đã được bỏ (`noToggle`).
+**Khung nhìn dùng chung cho cả 4 trò (`folkStage`)**
+- Thanh dưới bàn có **－ · % · ＋**, **⤢** (về vừa khung) và dòng gợi ý thao tác. Cả 4 trò **chỉ 2D** nên nút 2D/3D đã được bỏ (`noToggle`).
 - **Phóng to/thu nhỏ tuỳ ý 22% – 300%**: nút **＋ －**, **Ctrl/⌘ + lăn chuột**, **chụm 2 ngón** trên điện thoại; **kéo** (hoặc vuốt) để **dịch chuyển** bàn khi đã zoom; **⤢** hoặc **nháy đúp** để về vừa khung.
 - Khung nhìn **tự canh vừa** nên bàn không bị cắt; trên điện thoại 420px không tràn ngang.
-- **Nút hành động nổi ngay trên bàn** (góc dưới bên phải): **▶ BẮT ĐẦU KÉO** → **💪 KÉO!** · **▶ VÀO SẠP** → **👣 BƯỚC** · **🎯 NÉM CÒN** · **🎲 LẮC XÚC XẮC**. Nút nằm trong khung bàn nên **chơi được ngay trên điện thoại** mà không phải cuộn xuống bảng bên; nút nhấp nháy khi đang chờ bắt đầu.
-- **Bấm vào giữa sân cũng chơi**: chạm/kích vào bàn = kéo co, bước sạp hoặc ném còn (phím **Space** cũng vậy). Bàn không “đứng im như ảnh”: thanh lực **tự chạy** ở Ném Còn, sạp **gõ nhịp liên tục** ở Nhảy Sạp, ô còn quân của bạn ở Ô Ăn Quan **phát sáng**.
+- **Nút hành động nổi ngay trên bàn** (góc dưới bên phải): **▶ BẮT ĐẦU KÉO** → **💪 KÉO!** · **▶ VÀO SẠP** → **👣 BƯỚC** · **🎲 LẮC XÚC XẮC**. Nút nằm trong khung bàn nên **chơi được ngay trên điện thoại** mà không phải cuộn xuống bảng bên; nút nhấp nháy khi đang chờ bắt đầu.
+- **Bấm vào giữa sân cũng chơi**: chạm/kích vào bàn = kéo co hoặc bước sạp (phím **Space** cũng vậy). Bàn không “đứng im như ảnh”: sạp **gõ nhịp liên tục** ở Nhảy Sạp, xúc xắc **lăn liên tục** khi lắc ở Bầu Cua, ô còn quân của bạn ở Ô Ăn Quan **phát sáng**.
 - Bàn được **canh giữa tuyệt đối** và **tự vừa khung** (thu nhỏ tới 22%).
 - **Trên điện thoại**, bàn Ô Ăn Quan xếp **2 hàng 6 ô** (hàng dưới đảo chiều để vẫn đúng **vòng khép kín**, 2 ô quan nằm cùng một đầu) — ô rộng ~46px, dễ chạm; Nhảy Sạp được nới khung cao 398px để dàn sạp không bị thu nhỏ.
 - **Mọi cú chạm đều có phản hồi**: một **gợn sóng cyan** lan ra ngay tại điểm chạm, nên không bao giờ rơi vào trạng thái “bấm mà im lặng”.
@@ -59,7 +74,7 @@ Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firef
 ## 3 độ khó
 Mỗi bàn có thanh **Dễ · Vừa · Khó**. Độ khó thay đổi thật:
 - **AI** mạnh dần (độ sâu tìm kiếm, tỉ lệ đi nước tối ưu, mức mạo hiểm…).
-- **Bàn chơi** đổi theo ở Rắn & Thang (3 sơ đồ), Lật Thẻ (6/8/10 cặp), Dò Mìn (9×9 / 12×12 / 16×16), Rút Gỗ (10/14/18 tầng).
+- **Bàn chơi** đổi theo ở Lật Thẻ (6/8/10 cặp), Dò Mìn (9×9 / 12×12 / 16×16), Rút Gỗ (10/14/18 tầng), Nhảy Sạp (5/7/9 cặp sạp).
 - **XP** nhân theo hệ số ×1.0 / ×1.8 / ×2.6.
 - Đổi được **giữa ván**; lựa chọn lưu riêng cho từng game trong `localStorage`.
 
@@ -67,7 +82,6 @@ Mỗi bàn có thanh **Dễ · Vừa · Khó**. Độ khó thay đổi thật:
 Các bàn chơi chiến thuật cho phép bạn **tự bày đội hình** trước khi vào ván:
 - **Cờ Vua** — nút *Tự sắp xếp quân*: dời/đổi chỗ 16 quân Trắng trong 3 hàng nhà rồi bấm *Bắt đầu ván* (nhập thành tự tắt).
 - **Cờ Tướng** — tự xếp quân Đỏ trong nửa sân của bạn.
-- **Cờ Gánh** — xếp lại 8 quân Đỏ trong 3 hàng sân nhà.
 - **Đấu Tàu Chiến** — nút *Tự bố trí tàu*: chọn từng tàu, xoay ngang/dọc và bấm ô để đặt; bấm vào tàu đã đặt để tháo ra.
 Cách thao tác chung: bấm một quân của bạn → bấm **ô trống** để dời, hoặc bấm **quân khác cùng màu** để đổi chỗ. Ở chế độ **2 người**, xếp được cả hai bên (mỗi bên trong nửa sân của mình).
 
@@ -98,32 +112,27 @@ Cách thao tác chung: bấm một quân của bạn → bấm **ô trống** đ
 - **📁 Chọn file nhạc trong máy**: bấm nút 📁 trên thanh nhạc, chọn file âm thanh bất kỳ — file được nạp dạng `blob:` nên phát offline được, **tua được** và **khuếch đại được tới 500%** mà không vướng CORS.
 - **Tự lưu** link, âm lượng, mức khuếch đại, trạng thái phát và bước tua vào `localStorage` (`bga_music_v1`) — mở lại trang là có ngay; tab đang phát có tiêu đề bắt đầu bằng **♪**.
 
-## 🎩 Cờ Tỷ Phú — bàn gộp 76 ô (Cờ Tỷ Phú Việt Nam × Business Tour)
-Hai bàn cờ được **gộp thành một**: lấy nguyên bộ ô của **Cờ Tỷ Phú Việt Nam** (bàn giấy trong ảnh) và bổ sung toàn bộ ô – chức năng đặc trưng của **Business Tour – Board Game with Online Multiplayer**. Bàn dùng **lưới 20×20 → 76 ô**, tiền tệ **đồng (đ)**, mỗi người khởi đầu **1.500đ**, qua 🌈 Trạm khởi hành nhận **+200đ**.
+## 🎩 Cờ Tỷ Phú — bàn chuẩn 40 ô (Monopoly kiểu Việt Nam)
+Bàn cờ đã được **làm lại theo bàn Monopoly gốc**: **40 ô** = 4 góc + **9 ô mỗi cạnh**, tiền tệ **đồng (đ)**, mỗi người khởi đầu **1.500đ**, qua 🌈 Trạm khởi hành nhận **+200đ**. Tên ô dùng **đường – địa danh Việt Nam**, bảng giá và bảng thuê giữ đúng tỉ lệ bàn cờ thật.
 
-**Ô của Cờ Tỷ Phú Việt Nam**
-- 4 góc: 🌈 **Trạm khởi hành** · 🚔 **Thẩm tư** · ✈️ **Sân bay** · 👮 **Về tủ**, cộng thêm 🅿️ **Bãi đậu xe miễn phí** (bản kinh điển) — vào đây **nhận toàn bộ quỹ phạt** đã tích lại.
-- **22 đất – 8 bộ màu**: Tím (Phú Lâm, Nhà bè Phú Xuân) · Xanh nhạt (Thị Nghè, Tân Định, Bến Chương Dương) · Hồng (Phan Đình Phùng, Trịnh Minh Thế, Lý Thái Tổ) · Cam (Đại lộ Hùng Vương, Gia Long, Bến Bạch Đằng) · Đỏ (Đường Công Lý, Đại lộ Thống Nhất, Đại lộ Cộng Hòa) · Vàng (Đại lộ Hồng Thập Tự, Đại lộ Hai Bà Trưng, Xa lộ Biên Hòa) · Lá (Phan Thanh Giản, Lê Văn Duyệt, Nguyễn Thái Học) · Xanh đậm (Nha Trang, Cố Đô Huế).
-- **4 Bến xe** 🚌 (thuê 25/50/100/200đ), **2 Công ty** 💡 điện lực / 🚰 thủy cục (×4 / ×10 xúc xắc), **2 Thuế** 💸 lợi tức 200đ · 💎 lương bổng 100đ.
+**Cấu trúc 40 ô**
+- **4 góc**: 🌈 **Trạm khởi hành** (ô 0) · 🚔 **Thẩm tư / chỉ ghé thăm** (ô 10) · 🅿️ **Bãi đậu xe miễn phí** (ô 20 — nhận toàn bộ quỹ phạt) · 👮 **Vào tù** (ô 30).
+- **22 đất – 8 bộ màu**: Tím (Phú Lâm 60đ, Nhà Bè 60đ) · Xanh nhạt (Thị Nghè, Tân Định 100đ, Bến Chương Dương 120đ) · Hồng (Phan Đình Phùng 140đ, Lý Thái Tổ 140đ, Đại lộ Hùng Vương 160đ) · Cam (Gia Long 180đ, Bến Bạch Đằng 180đ, Đường Công Lý 200đ) · Đỏ (Đại lộ Thống Nhất 220đ, Đại lộ Cộng Hòa 220đ, Đại lộ Hồng Thập Tự 240đ) · Vàng (Hai Bà Trưng 260đ, Xa lộ Biên Hòa 260đ, Đại lộ Nguyễn Huệ 280đ) · Lá (Phan Thanh Giản 300đ, Lê Văn Duyệt 300đ, Nguyễn Thái Học 320đ) · Xanh đậm (Nha Trang 350đ, Cố Đô Huế 400đ).
+- **4 Bến xe** 🚌 (Miền Tây, Chợ Lớn, An Đông, Sài Gòn — 200đ/bến) · **2 Công ty** 💡 điện lực + 🚰 thủy cục (150đ) · **2 Thuế** 💸 thu nhập 200đ và xa xỉ 100đ — tiền thuế dồn vào **quỹ phạt**.
+- **3 ô ❓ Cơ hội** (ô 7, 22, 36) + **3 ô 🎁 Khí vận** (ô 2, 17, 33) — vị trí **cố định như bàn thật**, thẻ rút ngẫu nhiên trong bộ.
 
-**Ô bổ sung từ Business Tour**
-- 🏖 **4 Khu nghỉ dưỡng** (Đà Lạt, Phú Quốc, Sa Pa, Vũng Tàu): thay cho "resort city" của Business Tour — không xây nhà, thuê **× số khu** bạn có, **sở hữu cả 4 khu là thắng ngay**.
-- 🏆 **Giải vô địch thế giới** (World Championship): chọn một ô đất của bạn để đăng cai → tiền thuê ô đó **×2 mỗi cấp** (tối đa ×8), có huy hiệu 🏆 trên ô.
-- 🌍 **Du lịch thế giới** (World Tour): nộp 60đ rồi bay tới **một ô đất trống hoặc đất của bạn** bất kỳ.
-- 🏛 **Sở thuế** (Tax Agency): nộp **10% tổng giá trị đất** đang sở hữu (tiền vào quỹ phạt).
-- 🏝 **Đảo hoang** (Lost Island): bị giữ tới **3 lượt**, thoát bằng xúc xắc đôi, thẻ 🎫 hoặc nộp **150đ**.
-- **24 thành phố – 8 bộ màu**: Ngọc (Singapore, Kuala Lumpur, Bangkok) · Lá mạ (Sydney, Melbourne, Auckland) · Nâu (Cairo, Istanbul, Athens) · Tím than (Paris, Rome, Madrid) · Đỏ thắm (London, Berlin, Moscow) · Chàm (New York, Chicago, Toronto) · Hổ phách (Tokyo, Seoul, Beijing) · Hồng đào (Dubai, Mumbai, Rio de Janeiro).
-- **Điều kiện thắng kiểu Business Tour**: trọn **3 bộ màu** bất kỳ · **4 khu nghỉ dưỡng** · làm chủ **trọn một cạnh** bàn cờ · hoặc đối thủ phá sản hết.
-
-**❓ Cơ hội & 🎁 Khí vận — xếp ngẫu nhiên mỗi ván**
-Mỗi bộ **20 thẻ** (Cơ hội thiên về di chuyển/quyền năng, Khí vận thiên về đời sống – tiền bạc). **Vị trí 9 ô thẻ trên bàn được xáo ngẫu nhiên lại sau mỗi ván mới**, nên không ván nào giống ván nào. Ví dụ thẻ: *"Tiến về Trạm khởi hành +200đ"*, *"Được lắc xúc xắc thêm lượt"*, *"Tới bến xe gần nhất"*, *"Tới ô đất đắt nhất còn trống"*, *"Đối thủ dẫn đầu mất 1 nhà"*, *"Lấy 60đ từ người nhiều tiền nhất"*, *"Sinh nhật — mỗi người tặng 50đ"*, *"Thừa kế 200đ"*, *"Viện phí −100đ"*, *"Trúng gameshow +120đ"*, *"Bị đày ra Đảo hoang"*…
+**Luật chơi (theo bàn gốc)**
+- Đất trống → **mua theo giá in trên ô**; đất của người khác → **trả tiền thuê** in trên thẻ đất.
+- **Trọn bộ màu** (2–3 ô cùng màu) → thuê **×2** khi chưa xây, và được **xây nhà**: tối đa **4 nhà → 1 khách sạn** mỗi ô, phải xây **đều** (ô ít nhà nhất trước), giá xây in trên thẻ đất.
+- 🚌 **Bến xe**: 25 / 50 / 100 / 200đ theo số bến sở hữu. 💡 **Công ty**: thuê = **4× xúc xắc** (1 công ty) hoặc **10× xúc xắc** (cả 2).
+- Gieo **đôi** → đi thêm lượt; **ba lần đôi liên tiếp → vào tù**. Trong tù: gieo đôi, nộp **50đ** hoặc dùng thẻ 🎫 **ra tù miễn phí**.
+- **Thắng** khi đối thủ **phá sản** hết; hết **20 vòng** thì so **tổng tài sản**.
 
 **Chức năng khác**
-- ✈️ **Sân bay**: dừng ở đây được **chọn bay tới bất kỳ ô nào** trong 76 ô (bảng điểm đến có màu nhóm, giá, chủ sở hữu; ô nguy hiểm tô đỏ) hoặc nghỉ ngơi. Máy cũng biết dùng Sân bay để nhảy vào ô đất trống đắt nhất.
-- 🏠 Xây **4 nhà → khách sạn**, thuê tăng theo bảng giá; đủ bộ màu thuê **×2**; bán nhà/đất lại cho ngân hàng.
-- 🔍 **Phóng to / thu nhỏ bàn cờ**: nút **＋ －** (60%–300%), **Ctrl + lăn chuột**, **chụm 2 ngón** trên điện thoại, **⤢** về vừa khung, **nháy đúp** reset; khi đã phóng to thì **kéo để di chuyển** bàn (tự giới hạn trong khung).
-- **2D ⇄ 3D**: bàn 3D nghiêng như sa bàn (kéo để xoay, nhà/khách sạn 3D, xúc xắc khối lập phương lăn thật), bàn 2D phẳng cổ điển chữ rõ. Bấm vào ô để xem **thẻ đất** chuẩn Monopoly và xây/bán; 📋 xem nhanh tài sản.
-- Hết **20 vòng** mà chưa ai thắng → so **tổng tài sản** để tìm người thắng.
+- 🏠 Xây/bán nhà ngay trên **thẻ đất** (bấm vào ô): bảng thuê 6 mức, giá nhà, chủ sở hữu, nút xây – bán.
+- 🔍 **Phóng to / thu nhỏ bàn cờ**: nút **＋ －** (60%–300%), **Ctrl + lăn chuột**, **chụm 2 ngón** trên điện thoại, **⤢** về vừa khung, **nháy đúp** reset; khi đã phóng to thì **kéo để di chuyển** bàn.
+- **2D ⇄ 3D**: bàn 3D nghiêng như sa bàn (kéo để xoay, nhà/khách sạn 3D, xúc xắc khối lập phương lăn thật), bàn 2D phẳng cổ điển chữ rõ.
+- Chơi **1–4 người**: chế độ Vs Máy (2–4 người chơi) hoặc **2 người** trên cùng máy.
 
 ## 🧱 Rút Gỗ — mô hình 3D
 Rút Gỗ không còn là bàn 2D: tháp được dựng bằng **CSS 3D thật** (`transform-style: preserve-3d`), mỗi thanh gỗ là một **khối hộp 6 mặt** được ghép từ 6 lớp phẳng, nên nhìn thấy đúng mặt trên, mặt bên và bóng đổ dưới tháp.
@@ -148,7 +157,7 @@ Nút ☀️ / 🌙 / ⚡ trên thanh tiêu đề: **Sáng – Tối – Neon**. 
 ## Bảng xếp hạng (🏆 Xếp hạng)
 - 4 thẻ tổng quan: **cấp bậc**, tổng số ván, **tỉ lệ thắng**, số game đã thử.
 - Bảng thành tích **theo từng bàn chơi**: ván / thắng / thua / hoà / tỉ lệ (thanh %).
-- **Kỷ lục cá nhân**: Lật Thẻ ít lượt nhất & nhanh nhất, Rắn & Thang ít lượt lắc nhất, Dò Mìn thời gian nhanh nhất, Rút Gỗ rút được nhiều thanh nhất, **Nhảy Sạp qua nhiều cặp sạp nhất**.
+- **Kỷ lục cá nhân**: Lật Thẻ ít lượt nhất & nhanh nhất, Dò Mìn thời gian nhanh nhất, Rút Gỗ rút được nhiều thanh nhất, **Nhảy Sạp qua nhiều cặp sạp nhất**.
 - 5 cấp bậc: 🌱 Tân binh (0) → 🎯 Nghiệp dư (100) → ⚔️ Cao thủ (300) → 🥇 Kiện tướng (700) → 👑 Đại kiện tướng (1500).
 
 ## Hướng dẫn chơi
@@ -174,7 +183,7 @@ boardgame/index.html
     ├── Router (sảnh ↔ bàn chơi) + render thẻ game
     ├── Hạ tầng: theme, chế độ chơi, độ khó, bảng xếp hạng, hướng dẫn
     ├── 17 khối game cổ điển — mỗi khối là <script> riêng
-    └── 1 khối trò chơi dân gian: khung nhìn 2D/3D + zoom dùng chung (`folkStage`) rồi 5 game (Ô Ăn Quan, Bầu Cua, Kéo Co, Nhảy Sạp, Ném Còn)
+    └── 1 khối trò chơi dân gian: khung nhìn 2D/3D + zoom dùng chung (`folkStage`) rồi 4 game (Ô Ăn Quan, Bầu Cua, Kéo Co, Nhảy Sạp)
 ```
 
 **Thêm game mới:** khai báo một entry trong mảng `GAMES` (kèm `GUIDES` nếu muốn có hướng dẫn) rồi viết `GAME_IMPL.<key> = { mount(board, side){ ... return teardown; } }`.
