@@ -12,7 +12,7 @@ Mở `index.html` bằng bất kỳ trình duyệt nào (Chrome / Safari / Firef
 ### Cờ & bàn cờ chiến thuật
 | # | Trò chơi | Chế độ | Ghi chú |
 |---|----------|--------|---------|
-| 1 | ♞ **Cờ Vua** | vs Máy / 2 người | Đủ luật: nhập thành, bắt tốt qua đường, phong cấp, chiếu bí. AI minimax + alpha-beta |
+| 1 | ♞ **Cờ Vua** | vs Máy / 2 người | Đủ luật: nhập thành, bắt tốt qua đường, phong cấp, chiếu bí. AI minimax + alpha-beta. **Quân 2 bên 2 màu tương phản**: Trắng ngà viền navy ⇄ Đen tuyền viền vàng kim |
 | 2 | 🀄 **Cờ Tướng** | vs Máy / 2 người | Đủ luật phương Đông: cung, sông, cản chân Mã, mắt Tượng, Pháo cần ngòi, lộ tướng |
 | 3 | 🪙 **Cờ Gánh** | vs Máy / 2 người | Cờ dân gian Việt trên **25 giao điểm**, 16 quân: đi 1 bước theo 8 hướng, **gánh – chém – vây** để lật màu quân địch |
 | 4 | 🐴 **Cờ Cá Ngựa** | vs Máy / 2 người | **Vòng 24 ô** + dãy 6 bậc: ra quân khi gieo 6 hoặc 1, **không nhảy qua ngựa cản**, đá ngựa địch, về đích khớp đúng số |
