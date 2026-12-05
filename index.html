@@ -985,50 +985,46 @@ html[data-theme="light"] .jg3-hint{color:#5a6b96}
 
 
 /* ====== CỜ CÁ NGỰA ====== */
-.cn-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:4px;width:min(440px,86vw);aspect-ratio:1;margin:0 auto}
-.cn-c{border-radius:9px;background:rgba(14,20,42,.75);border:1px solid var(--line);display:grid;place-items:center;position:relative;min-height:0}
-.cn-c.track{background:linear-gradient(160deg,rgba(64,86,160,.5),rgba(22,30,62,.9))}
-.cn-c.start1{box-shadow:inset 0 0 0 2px rgba(255,107,125,.75)}
-.cn-c.start2{box-shadow:inset 0 0 0 2px rgba(92,200,255,.75)}
-.cn-stable{display:grid;place-items:center;font-size:10px;color:var(--muted);letter-spacing:.08em;text-align:center;line-height:1.3}
-.cn-stable.s1{background:linear-gradient(160deg,rgba(193,19,44,.22),rgba(90,10,25,.3));border-color:rgba(255,107,125,.35)}
-.cn-stable.s2{background:linear-gradient(160deg,rgba(22,104,193,.24),rgba(10,40,80,.32));border-color:rgba(92,200,255,.35)}
-.cn-home{display:grid;place-items:center;border-radius:12px;background:linear-gradient(160deg,rgba(255,206,92,.18),rgba(255,79,216,.13));border:1px solid rgba(255,206,92,.38);font-size:10.5px;color:var(--gold);text-align:center;line-height:1.35;padding:2px}
-.cn-h{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,.5);padding:0;line-height:1}
-.cn-h.r{background:radial-gradient(circle at 35% 30%,#ffb3bd,#c1132c);border:1px solid #ff9aa6;color:#fff}
-.cn-h.b{background:radial-gradient(circle at 35% 30%,#b8e5ff,#1668c1);border:1px solid #93d4ff;color:#fff}
-.cn-h.sel{outline:2px solid var(--gold);outline-offset:1px}
-.cn-hs{display:flex;gap:1px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:100%;padding:1px}
-
-.bs-cover{position:absolute;inset:-8px;background:rgba(6,9,20,.955);display:grid;place-items:center;border-radius:16px;z-index:9;padding:20px;backdrop-filter:blur(6px)}
-.bs-cover.hidden{display:none}
-html[data-theme="light"] .bs-cover{background:rgba(240,244,255,.97)}
-.cn-inner{display:flex;align-items:stretch;gap:6px;padding:6px}
-.cn-stable{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:11px;border:1px solid var(--line-2);padding:6px 4px;min-width:0}
-.cn-lbl{font-size:9.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
-.cn-home{flex:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:11px;background:linear-gradient(160deg,rgba(255,206,92,.16),rgba(255,79,216,.12));border:1px solid rgba(255,206,92,.36);font-size:10.5px;color:var(--gold);text-align:center;padding:4px}
-.cn-dicebar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;text-align:center}
-.cn-dicetip{font-size:11.5px;color:var(--muted);max-width:200px;text-align:left}
-.cn-inner{flex-direction:column !important;gap:5px !important}
-.cn-homecol{display:flex;gap:4px;justify-content:center;align-items:center;flex:1}
-.cn-hc{flex:1;max-width:46px;aspect-ratio:1;border-radius:8px;display:grid;place-items:center;position:relative;
-  font-size:12px;font-weight:900;color:rgba(255,255,255,.5);border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
-.cn-hc.r{border-style:solid;border-color:rgba(255,107,125,.6);background:linear-gradient(160deg,rgba(193,19,44,.34),rgba(90,10,25,.34));color:#ffd0d7}
-.cn-hc.b{border-style:solid;border-color:rgba(92,200,255,.6);background:linear-gradient(160deg,rgba(22,104,193,.34),rgba(10,40,80,.36));color:#d3efff}
-.cn-hc .cn-h{width:78%;height:78%;font-size:11px;position:absolute;left:11%;top:11%}
-.cn-hc>span{position:absolute;right:4px;bottom:0;font-size:8.5px;opacity:.55;font-weight:700}
-.cn-finish{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--gold);flex:1;justify-content:center}
-.cn-slots{display:flex;gap:4px}
-.cn-slot{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;gap:1px;position:relative;
-  background:linear-gradient(160deg,rgba(255,206,92,.2),rgba(255,79,216,.14));border:1px solid rgba(255,206,92,.4)}
-.cn-slot>span{position:absolute;right:2px;bottom:0;font-size:8px;color:rgba(255,206,92,.7)}
-.cn-slot .cn-h{width:22px;height:22px;font-size:10px;box-shadow:none}
-.cn-more{position:absolute;right:1px;top:0;font-size:8.5px;color:var(--gold);font-style:normal}
-.cn-c.milestone::after{content:'';width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.28);position:absolute}
+/* CỜ CÁ NGỰA — bàn vuông 4 màu kiểu dân gian (56 ô + 4 chuồng + 4 dãy 1→6) */
+.cn2{position:relative;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);
+  width:100%;max-width:472px;aspect-ratio:1;margin:0 auto;background:#fbfaf3;border:2px solid #2a2f3a;border-radius:10px;
+  box-shadow:0 18px 40px -26px #000;overflow:hidden;user-select:none;-webkit-user-select:none}
+html[data-theme="light"] .cn2{background:#fff;border-color:#8d94a8}
+html[data-theme="neon"] .cn2{background:#0b1020;border-color:#2b3a5c}
+.cn2-q{margin:2px;border:1px solid rgba(40,48,66,.32);border-radius:4px;display:grid;place-items:center;background:rgba(255,255,255,.4);position:relative}
+html[data-theme="neon"] .cn2-q{background:rgba(255,255,255,.05);border-color:rgba(120,160,240,.28)}
+.cn2-q.dim{opacity:.28}
+.cn2-cir{width:82%;aspect-ratio:1;border-radius:50%;border:3px solid var(--c);background:var(--soft);
+  display:grid;place-items:center;position:relative}
+.cn2-nm{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:900;color:var(--c);white-space:nowrap;letter-spacing:.02em}
+.cn2-slots{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:72%;place-items:center;margin-top:4px}
+.cn2-slots .cn2-h{width:22px;height:22px;font-size:12px}
+.cn2-strip{margin:1px;border-radius:3px;overflow:hidden;display:flex;box-shadow:0 0 0 1px rgba(0,0,0,.32);position:relative}
+.cn2-strip.vert{flex-direction:column}
+.cn2-strip.dim{opacity:.28}
+.cn2-sc{flex:1;position:relative;display:grid;place-items:center;background:var(--c);color:#fff;
+  font-size:8.5px;font-weight:900;text-shadow:0 1px 1px rgba(0,0,0,.35);min-height:0}
+.cn2-sc>span{position:absolute;left:2px;top:0;opacity:.85;line-height:1.1}
+.cn2-hs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1px;pointer-events:none}
+.cn2-sc .cn2-hs,.cn2-cell .cn2-hs{pointer-events:auto}
+/* quân nằm trên dãy màu: dùng chip trắng viền màu để không chìm vào nền */
+.cn2-sc .cn2-h{background:#fff;color:var(--c);box-shadow:0 0 0 1.6px var(--c),0 1px 2px rgba(0,0,0,.4)}
+.cn2-cell{border:none;background:transparent;padding:0;position:relative;display:grid;place-items:center;cursor:pointer}
+.cn2-dot{width:74%;aspect-ratio:1;border-radius:50%;border:1.6px solid var(--rc);background:rgba(255,255,255,.94);display:block;transition:transform .15s}
+.cn2-cell:hover .cn2-dot{transform:scale(1.16)}
+.cn2-cell.isstart .cn2-dot{background:var(--rc);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.cn2-cell.turnstart .cn2-dot{box-shadow:0 0 0 3px rgba(255,206,92,.95),0 0 12px rgba(255,206,92,.7)}
+.cn2-h{width:78%;aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;font-size:10.5px;line-height:1;
+  display:grid;place-items:center;border:none;padding:0;font-weight:900;box-shadow:0 1px 3px rgba(0,0,0,.45);cursor:pointer}
+.cn2-h.sel{outline:2px solid #ffd75c;outline-offset:1px;animation:cn2pulse .9s infinite alternate}
+@keyframes cn2pulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+.cn2-dicebar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cn2-tip{font-size:11px;color:var(--muted);max-width:240px;text-align:left;line-height:1.35}
 @media (max-width:520px){
-  .cn-hc{max-width:34px}
-  .cn-slot{width:27px;height:27px}
-  .cn-slot .cn-h{width:18px;height:18px}
+  .cn2-nm{font-size:7px}
+  .cn2-slots .cn2-h{width:17px;height:17px;font-size:9px}
+  .cn2-h{font-size:8px}
+  .cn2-sc{font-size:7.5px}
 }
 .cn-dice{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(200,210,240,.86));color:#132043;font-size:38px;line-height:1;box-shadow:0 10px 24px -12px #000,inset 0 2px 0 rgba(255,255,255,.7)}
 
@@ -1647,8 +1643,8 @@ const GAMES = [
   { key:'ganh', emoji:'🪙', name:'Cờ Gánh', en:'Vietnamese Ganh', cat:['doikhang','giaiTri'], lv:2, players:'1 người vs Máy / 2 người',
     desc:'Cờ dân gian Việt trên bàn 5×5 (25 giao điểm, 16 quân): đi 1 bước theo 8 hướng, **gánh** – **chém** – **vây** để lật màu quân địch.' },
   { key:'monopoly', emoji:'🎩', name:'Cờ Tỷ Phú', en:'Monopoly × Business Tour', cat:['mayMan','giaiTri'], lv:2, players:'1–4 người',
-    desc:'Bàn cờ chuẩn **40 ô** kiểu Monopoly với tên đường Việt Nam: 22 đất / 8 nhóm màu, 4 bến xe, 2 công ty, 2 thuế, 3 Cơ hội, 3 Khí vận — mua đất, xây nhà, thu tiền thuê.' }  ,{ key:'canua', emoji:'🐴', name:'Cờ Cá Ngựa', en:'Horse Race', cat:['mayMan','giaiTri'], lv:1, players:'1 người vs Máy / 2 người',
-    desc:'Đua 4 chú ngựa về đích trên vòng 24 ô: ra quân khi gieo 6 hoặc 1, không được nhảy qua ngựa cản, đá ngựa địch và vào dãy 6 bậc phải khớp đúng số.' },
+    desc:'Bàn cờ chuẩn **40 ô** kiểu Monopoly với tên đường Việt Nam: 22 đất / 8 nhóm màu, 4 bến xe, 2 công ty, 2 thuế, 3 Cơ hội, 3 Khí vận — mua đất, xây nhà, thu tiền thuê.' }  ,{ key:'canua', emoji:'🐴', name:'Cờ Cá Ngựa', en:'Horse Race', cat:['mayMan','giaiTri'], lv:1, players:'1–4 người (vs Máy) / 2 người',
+    desc:'Bàn vuông **4 màu** (Xanh dương · Đỏ · Vàng · Xanh lá) với 4 chuồng ở góc và 56 ô chạy: ra quân khi gieo 6 hoặc 1, không nhảy qua quân cản, đá quân địch, vào dãy 1→6 phải khớp đúng số.' },
   { key:'mines', emoji:'💣', name:'Dò Mìn', en:'Minesweeper', cat:['triTue'], lv:2, players:'1 người / 2 người',
     desc:'Mở các ô an toàn, cắm cờ chỗ có mìn. Chế độ 2 người: ai mở trúng mìn trước thì thua.' },
   { key:'battleship', emoji:'🚢', name:'Đấu Tàu Chiến', en:'Battleship', cat:['doikhang','triTue'], lv:2, players:'1 người vs Máy / 2 người',
@@ -1996,26 +1992,26 @@ const GUIDES = {
 
   canua: {
     steps: [
-      'Bàn cờ <b>vòng 24 ô</b> + <b>4 góc chuồng</b>. Mỗi người <b>4 ngựa</b> 🐴, gieo <b>1 xúc xắc</b>. Bạn cầm <b>Đỏ</b>, xuất phát ở ô viền hồng.',
-      'Gieo <b>6</b> hoặc <b>1</b> mới đưa được một ngựa từ chuồng ra <b>ô xuất phát</b>. Gieo <b>6</b> thì được <b>lắc thêm lượt</b>.',
-      'Ô xuất phát còn ngựa của mình → phải đưa ngựa đó đi trước, chưa ra được quân mới.',
-      'Đi <b>đúng số chấm</b>. <b>Không được nhảy qua</b> ngựa khác đứng chắn phía trước (ngựa của ai cũng cản) — phải chọn ngựa khác hoặc mất lượt.',
-      'Dừng <b>đúng ô có ngựa địch</b> → <b>đá</b> ngựa đó về chuồng. Không đá ngựa mình, không đá ngựa đang trong chuồng.',
-      'Đi hết một vòng thì vào <b>dãy 6 bậc</b> trước đích và phải <b>khớp đúng số</b> từng bậc — gieo quá số bậc còn lại thì ngựa đó không đi được.',
-      'Ngựa về đích chiếm lần lượt ô <b>6 → 5 → 4 → 3</b> ở giữa bàn. Ai đưa đủ <b>4 ngựa</b> về trước thì thắng.'
+      'Bàn vuông <b>4 màu</b> kiểu dân gian: <b>Xanh dương · Đỏ · Vàng · Xanh lá</b>, mỗi màu một <b>chuồng lớn</b> ở góc và <b>4 quân ♞</b> (tổng 16 quân).',
+      '<b>Xuất quân:</b> gieo <b>6</b> hoặc <b>1</b> để đưa quân từ chuồng ra ô xuất phát (ô tròn đặc màu của bạn). Gieo <b>6</b> được <b>lắc thêm lượt</b>.',
+      'Ô xuất phát còn quân của mình → phải đưa quân đó đi trước rồi mới ra được quân mới.',
+      '<b>Di chuyển:</b> đi <b>ngược chiều kim đồng hồ</b> quanh <b>56 ô</b> đúng bằng số điểm xúc xắc, <b>không được đi lùi</b>.',
+      '<b>Cản đường:</b> <b>không được nhảy qua</b> quân khác đứng chắn phía trước — phải chọn quân khác hoặc mất lượt.',
+      '<b>Đá quân:</b> dừng <b>đúng ô</b> đang có quân đối thủ (đúng bằng số xúc xắc) → quân đó bị <b>đá về chuồng</b>. Không đá quân mình.',
+      'Hết một vòng thì vào <b>dãy 1 → 6</b> hướng vào giữa và phải <b>khớp đúng số</b> từng ô; quân về đích xếp vào các ô <b>6, 5, 4, 3</b>. Ai đủ <b>4 quân</b> vào chuồng trước thì thắng.'
     ],
     tips: [
-      'Thoát chuồng sớm: gieo 6 vừa ra được quân vừa được lắc thêm lượt — lợi thế kép.',
-      'Đừng để ngựa đứng một mình trong tầm 1–6 ô sau ngựa địch: nước sau nó đá về chuồng.',
-      'Ngựa đứng sát trước mặt ngựa địch là "tường chắn" — nó không nhảy qua được, rất hiệu quả khi bạn đang dẫn.',
-      'Khi vào dãy về đích, hãy tính số bậc còn lại: gieo thừa là mất lượt, đừng để dồn 2–3 ngựa cùng kẹt ở bậc 5–6.',
-      'Ưu tiên đưa ngựa đã gần đích về trước, rồi mới lôi ngựa mới ra.'
+      'Gieo 6 vừa ra được quân vừa được lắc thêm — lợi thế kép, cố tận dụng.',
+      'Quân đứng cách quân địch 1–6 ô là nằm trong tầm bị đá: hãy né hoặc chắn đường nó.',
+      'Quân đứng ngay trước mặt quân địch trở thành "tường chắn" — rất lợi khi bạn đang dẫn.',
+      'Vào dãy 1→6 phải đúng số: gieo thừa là mất lượt, đừng để dồn 2–3 quân cùng kẹt ở ô 5–6.',
+      'Bàn 4 người: đừng chỉ nhìn một đối thủ — ai cũng có thể đá quân bạn.'
     ],
-    controls: 'Bấm <b>🎲 Lắc xúc xắc</b> (hoặc bấm vào viên xúc xắc) → nếu có nhiều ngựa đi được, bấm vào <b>ngựa có viền vàng</b>. Không đi được nước nào thì tự động mất lượt.',
+    controls: 'Bấm <b>🎲 Lắc xúc xắc</b> → nếu nhiều quân đi được, bấm vào quân <b>♞ viền vàng</b> (hoặc bấm ô đang có quân đó). Chọn <b>2 / 3 / 4 người</b> ở bảng bên; chế độ <b>2 Người</b> là Xanh dương và Đỏ chơi luân phiên trên cùng máy.',
     diffs: {
-      easy: 'Máy chọn ngựa ngẫu nhiên trong các nước hợp lệ.',
-      normal: 'Máy ưu tiên về đích, đá ngựa của bạn và né ô nguy hiểm.',
-      hard: 'Máy tính cả vùng nguy hiểm 1–6 ô, chặn đường và dồn ngựa về đích rất nhanh.'
+      easy: 'Máy chọn quân ngẫu nhiên trong các nước hợp lệ.',
+      normal: 'Máy ưu tiên về đích, đá quân của bạn và né ô nguy hiểm.',
+      hard: 'Máy tính cả vùng nguy hiểm 1–6 ô, biết chặn đường và dồn quân về chuồng rất nhanh.'
     }
   },
   mines: {
@@ -6079,7 +6075,7 @@ GAME_IMPL.jenga = {
     let tower, pulled, over, turn = 0, busy, blockEls = [], rotX = -20, rotY = -32, sc = 1, dragged = false, dragStart = null;
     /* phóng to / thu nhỏ + dịch chuyển khối gỗ */
     let zoom = 1, panX = 0, panY = 0, zoomLbl = null;
-    const pointers = new Map(); let pinch = null;
+    const pointers = new Map(); let pinch = null, tapPt = null;
 
     const scene = el('div', 'jg3-scene');
     const world = el('div', 'jg3-world');
@@ -6087,7 +6083,7 @@ GAME_IMPL.jenga = {
     board.appendChild(scene);
 
     const bar = el('div', 'jg3-bar');
-    const hint = el('span', 'jg3-hint', '👆 Kéo để xoay · Shift + kéo để dịch · lăn chuột / ＋－ / chụm 2 ngón để phóng to');
+    const hint = el('span', 'jg3-hint', '👆 <b>Chạm thanh gỗ để rút</b> · kéo để xoay · Shift + kéo để dịch · lăn chuột / ＋－ / chụm 2 ngón để phóng to');
     const mkBtn = (txt, fn) => { const b = el('button', 'btn sm', txt); b.addEventListener('click', () => { sClick(); fn(); }); return b; };
     const rotL = mkBtn('⟲', () => { rotY -= 20; applyView(); });
     const rotR = mkBtn('⟳', () => { rotY += 20; applyView(); });
@@ -6126,7 +6122,7 @@ GAME_IMPL.jenga = {
       const nb = el('button', 'btn primary', '↻ Xây tháp mới');
       nb.addEventListener('click', () => { sClick(); reset(); });
       row.appendChild(nb); side.appendChild(row);
-      side.appendChild(block('Luật chơi', '<ul><li>Bấm một thanh gỗ để rút ra.</li><li>Càng rút nhiều, tháp càng chông chênh.</li><li>Ai làm tháp đổ thì thua.</li><li>Kéo chuột trên tháp để xoay góc nhìn.</li><li>Dùng <b>＋ / －</b> để phóng to khối gỗ, <b>Shift + kéo</b> để dịch chuyển.</li></ul>'));
+      side.appendChild(block('Luật chơi', '<ul><li><b>Chạm / bấm</b> vào một thanh gỗ để rút nó ra (không cần kéo).</li><li>Càng rút nhiều, tháp càng chông chênh.</li><li>Ai làm tháp đổ thì thua.</li><li>Kéo chuột trên tháp để xoay góc nhìn.</li><li>Dùng <b>＋ / －</b> để phóng to khối gỗ, <b>Shift + kéo</b> để dịch chuyển.</li></ul>'));
       side.appendChild(block('Điểm thưởng', xpNote('jenga', 70)));
     }
     function box3d(sx, sy, sz){
@@ -6186,6 +6182,7 @@ GAME_IMPL.jenga = {
           const blk = el('div', 'jg3-blk');
           blk.innerHTML = even ? box3d(L, H, W) : box3d(W, H, L);
           blk.title = 'Tầng ' + (li + 1) + ' · thanh ' + (bi + 1);
+          blk.dataset.li = li; blk.dataset.bi = bi;
           blk.addEventListener('click', () => { if(dragged || over || busy) return; humanPull(li, bi); });
           slot.appendChild(blk);
           world.appendChild(slot);
@@ -6291,7 +6288,7 @@ GAME_IMPL.jenga = {
       dragStart = { x: e.clientX, y: e.clientY, rx: rotX, ry: rotY, px: panX, py: panY,
                     pan: e.shiftKey || e.button === 1 };
       dragged = false;
-      try { scene.setPointerCapture(e.pointerId); } catch(err){}
+      tapPt = pointers.size === 1 ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
     });
     scene.addEventListener('pointermove', e => {
       if(pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -6303,7 +6300,10 @@ GAME_IMPL.jenga = {
       }
       if(!dragStart) return;
       const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
-      if(!dragged && Math.abs(dx) + Math.abs(dy) > 6) dragged = true;
+      if(!dragged && Math.abs(dx) + Math.abs(dy) > 6){
+        dragged = true; tapPt = null;
+        try { scene.setPointerCapture(e.pointerId); } catch(err){}
+      }
       if(dragged){
         if(dragStart.pan){                            // Shift + kéo = dịch chuyển
           panX = dragStart.px + dx; panY = dragStart.py + dy;
@@ -6314,15 +6314,24 @@ GAME_IMPL.jenga = {
         applyView();
       }
     });
-    const endDrag = (e) => {
+    const endDrag = (e, tap) => {
+      const wasDragged = dragged, pt = tapPt;
+      tapPt = null;
       if(e && e.pointerId != null) pointers.delete(e.pointerId);
       if(pointers.size < 2) pinch = null;
       dragStart = null;
       setTimeout(() => { dragged = false; }, 80);
+      /* chạm (không kéo) vào một thanh gỗ = rút thanh đó — không phụ thuộc sự kiện click */
+      if(tap && !wasDragged && !over && !busy && pt){
+        let node = null;
+        try { node = document.elementFromPoint(pt.x, pt.y); } catch(err){}
+        const blk = node && node.closest ? node.closest('.jg3-blk') : null;
+        if(blk && blk.dataset.li != null) humanPull(+blk.dataset.li, +blk.dataset.bi);
+      }
     };
-    scene.addEventListener('pointerup', endDrag);
-    scene.addEventListener('pointercancel', endDrag);
-    scene.addEventListener('pointerleave', e => { if(dragStart) endDrag(e); });
+    scene.addEventListener('pointerup', e => endDrag(e, true));
+    scene.addEventListener('pointercancel', e => endDrag(e, false));
+    scene.addEventListener('pointerleave', e => { if(dragStart) endDrag(e, false); });
     /* Lăn chuột (không cần Ctrl) = phóng to / thu nhỏ mô hình 3D tháp gỗ */
     scene.addEventListener('wheel', e => {
       e.preventDefault();
@@ -6676,70 +6685,143 @@ GAME_IMPL.battleship = {
    ========================================================= */
 GAME_IMPL.canua = {
   mount(board, side){
-    /* CỜ CÁ NGỰA — luật theo tư liệu dân gian:
-       • Mỗi người 4 ngựa, 1 xúc xắc (bản phổ biến). Ra quân khi gieo 6 (hoặc 1).
-       • Đi đúng số chấm; KHÔNG được nhảy qua ngựa cản (ngựa nào cũng cản).
-       • Dừng đúng ô có ngựa địch → ĐÁ ngựa đó về chuồng (không đá ngựa mình, không đá trong chuồng).
-       • Ô xuất phát còn ngựa mình thì phải đưa nó đi trước mới ra được quân mới.
-       • Đi hết 1 vòng thì vào dãy 6 bậc về đích, phải KHỚP ĐÚNG số từng bậc; về đích chiếm ô 6,5,4,3.
-       • Ai đưa đủ 4 ngựa về đích trước thì thắng. */
-    const RING = 24, HOME = 6;
-    let horses, start, turn, dice, over, busy, selHi;
+    /* CỜ CÁ NGỰA — bàn vuông 4 màu kiểu dân gian:
+       • 56 ô vòng chạy quanh chữ thập, 4 chuồng lớn ở 4 góc, 4 dãy về đích 1→6 hướng vào giữa.
+       • Ra quân khi gieo 6 hoặc 1; gieo 6 được lắc thêm.
+       • Đi ngược chiều kim đồng hồ, không đi lùi, KHÔNG nhảy qua quân chắn.
+       • Dừng đúng ô có quân địch → đá về chuồng.
+       • Hết 1 vòng thì vào dãy 1→6, phải khớp đúng số; quân về đích xếp ô 6,5,4,3. */
+    const N = 56, HOME = 6;
+    const PL = [
+      { n:'Xanh dương', c:'#2f6fe4', soft:'rgba(47,111,228,.22)',  start:0,  quad:'1 / 1 / 7 / 7',      strip:'2 / 8 / 8 / 9',    axis:'v', rev:false },
+      { n:'Đỏ',         c:'#e23050', soft:'rgba(226,48,80,.2)',    start:42, quad:'1 / 10 / 7 / 16',    strip:'8 / 9 / 9 / 15',   axis:'h', rev:true  },
+      { n:'Vàng',       c:'#e6b417', soft:'rgba(230,180,23,.24)',  start:14, quad:'10 / 1 / 16 / 7',    strip:'8 / 2 / 9 / 8',    axis:'h', rev:false },
+      { n:'Xanh lá',    c:'#1f9e58', soft:'rgba(31,158,88,.22)',   start:28, quad:'10 / 10 / 16 / 16',  strip:'9 / 8 / 15 / 9',   axis:'v', rev:true  }
+    ];
+    /* 56 ô của vòng chạy (ngược chiều kim đồng hồ), bắt đầu từ ô xuất phát của Xanh dương */
+    const RING = [];
+    (function(){
+      const put = (r, c) => RING.push([r, c]);
+      put(0, 7);
+      for(let r = 0; r <= 5; r++) put(r, 6);
+      put(6, 6);
+      for(let c = 5; c >= 0; c--) put(6, c);
+      put(7, 0);
+      for(let c = 0; c <= 5; c++) put(8, c);
+      put(8, 6);
+      for(let r = 9; r <= 14; r++) put(r, 6);
+      put(14, 7);
+      for(let r = 14; r >= 9; r--) put(r, 8);
+      put(8, 8);
+      for(let c = 9; c <= 14; c++) put(8, c);
+      put(7, 14);
+      for(let c = 14; c >= 9; c--) put(6, c);
+      put(6, 8);
+      for(let r = 5; r >= 0; r--) put(r, 8);
+    })();
+    /* 6 ô dãy về đích của mỗi màu, theo thứ tự 1 → 6 */
+    const STRIP = [
+      [[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
+      [[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
+      [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
+      [[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
+    ];
+
+    let horses, turn, dice, over, busy, pcount = 4;
+    let turnEl, statEl, rollBtn, boardEl, cellEls = [], stripEls = [], stableEls = [], slotEls = [];
 
     const pvp = () => getMode('canua') === 'pvp';
-    const names = ['Người 1', 'Người 2'];
-    const nameOf = p => pvp() ? names[p] : (p === 0 ? 'bạn' : 'Máy');
-    const colOf = p => p === 0 ? 'r' : 'b';
-
-    const grid = el('div', 'cn-grid');
-    board.appendChild(grid);
-    const diceBox = el('div', 'cn-dicebar');
-    diceBox.innerHTML = '<span class="cn-dice" id="cnDice">🎲</span><span class="cn-dicetip">Gieo <b>6</b> hoặc <b>1</b> để ra quân · gieo <b>6</b> được đi tiếp</span>';
-    board.appendChild(diceBox);
-
-    let turnEl, statEl, rollBtn;
+    const active = () => pvp() ? [0, 1] : Array.from({ length: pcount }, (_, i) => i);
+    const isAI = p => !pvp() && p !== 0;
+    const nameOf = p => pvp() ? (p === 0 ? 'Người 1 (Xanh dương)' : 'Người 2 (Đỏ)') : (p === 0 ? 'Bạn' : 'Máy ' + PL[p].n);
     const setTurn = (txt, c) => { if(turnEl) turnEl.innerHTML = '<span class="dot" style="background:' + c + ';box-shadow:0 0 12px ' + c + '"></span><span>' + txt + '</span>'; };
 
-    function cellOf(i){
-      i = ((i % RING) + RING) % RING;
-      if(i <= 6) return [0, i];
-      if(i <= 12) return [i - 6, 6];
-      if(i <= 18) return [6, 18 - i];
-      return [24 - i, 0];
+    /* ---------------- BÀN CỜ ---------------- */
+    function buildBoard(){
+      boardEl = el('div', 'cn2');
+      /* 4 chuồng lớn ở 4 góc */
+      PL.forEach((pl, p) => {
+        const q = el('div', 'cn2-q');
+        q.style.gridArea = pl.quad;
+        q.style.setProperty('--c', pl.c);
+        q.style.setProperty('--soft', pl.soft);
+        q.innerHTML = '<div class="cn2-cir"><div class="cn2-slots"></div></div><span class="cn2-nm">' + pl.n + '</span>';
+        boardEl.appendChild(q);
+        stableEls[p] = q;
+        slotEls[p] = q.querySelector('.cn2-slots');
+      });
+      /* 4 dãy về đích 1→6 */
+      PL.forEach((pl, p) => {
+        const st = el('div', 'cn2-strip ' + (pl.axis === 'v' ? 'vert' : 'hor'));
+        st.style.gridArea = pl.strip;
+        st.style.setProperty('--c', pl.c);
+        const order = pl.rev ? [6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6];
+        order.forEach(n => {
+          const c = el('div', 'cn2-sc', '<span>' + n + '</span>');
+          c.dataset.hc = n;
+          st.appendChild(c);
+        });
+        boardEl.appendChild(st);
+        stripEls[p] = st;
+      });
+      /* 56 ô vòng chạy */
+      RING.forEach(([r, c], i) => {
+        const cell = el('button', 'cn2-cell');
+        cell.type = 'button';
+        cell.style.gridArea = (r + 1) + ' / ' + (c + 1) + ' / ' + (r + 2) + ' / ' + (c + 2);
+        const colIdx = Math.floor(i / 14);          /* 0..13 Xanh dương · 14..27 Vàng · 28..41 Xanh lá · 42..55 Đỏ */
+        const map = [0, 2, 3, 1];
+        const owner = map[colIdx];
+        cell.dataset.i = i;
+        cell.style.setProperty('--rc', PL[owner].c);
+        cell.innerHTML = '<i class="cn2-dot"></i><span class="cn2-hs"></span>';
+        cell.classList.add('own' + owner);
+        if(PL.some(pl => pl.start === i)) cell.classList.add('isstart');
+        cell.addEventListener('click', () => cellClick(i));
+        boardEl.appendChild(cell);
+        cellEls[i] = cell;
+      });
+      board.appendChild(boardEl);
+      const diceBar = el('div', 'cn2-dicebar');
+      diceBar.innerHTML = '<span class="cn-dice" id="cnDice">🎲</span><span class="cn2-tip">Gieo <b>6</b> hoặc <b>1</b> để ra quân · gieo <b>6</b> đi tiếp · đi <b>ngược chiều kim đồng hồ</b></span>';
+      board.appendChild(diceBar);
     }
-    const ringIdx = (p, h) => (start[p] + h.steps) % RING;
-    function ringMap(){
-      const m = {};
-      [0, 1].forEach(p => horses[p].forEach((h, hi) => {
-        if(h.state !== 'track') return;
-        (m[ringIdx(p, h)] = m[ringIdx(p, h)] || []).push({ p, hi });
-      }));
-      return m;
-    }
-    function occupiedRing(idx){ return Object.prototype.hasOwnProperty.call(ringMap(), idx); }
+    const hsBox = (cell) => cell.querySelector('.cn2-hs');
 
-    /* -------- luật đi -------- */
+    /* ---------------- LUẬT ---------------- */
+    const ringIdx = (p, h) => (PL[p].start + h.steps) % N;
+    function ringTaken(){
+      const s = {};
+      active().forEach(p => horses[p].forEach(h => { if(h.st === 'ring') s[ringIdx(p, h)] = 1; }));
+      return s;
+    }
+    function doneCount(p){ return horses[p].filter(h => h.st === 'done').length; }
+    function freeSlot(p){
+      const used = horses[p].filter(h => h.st === 'done').map(h => h.slot);
+      for(const n of [6, 5, 4, 3]) if(used.indexOf(n) < 0) return n;
+      return 3;
+    }
     function targetOf(p, h, d){
-      if(h.state === 'stable'){
+      if(h.st === 'stable'){
         if(d !== 6 && d !== 1) return null;
-        /* ô xuất phát còn ngựa mình → phải đưa nó đi trước */
-        if(horses[p].some(o => o !== h && o.state === 'track' && ringIdx(p, o) === start[p])) return null;
+        /* ô xuất phát còn quân mình → phải đưa quân đó đi trước */
+        if(horses[p].some(o => o !== h && o.st === 'ring' && ringIdx(p, o) === PL[p].start)) return null;
         return { type:'out' };
       }
-      if(h.state === 'track'){
-        /* không nhảy qua ngựa cản */
+      if(h.st === 'ring'){
+        const taken = ringTaken();
         for(let s = 1; s < d; s++){
           const t = h.steps + s;
-          if(t >= RING) break;
-          if(occupiedRing((start[p] + t) % RING)) return null;
+          if(t >= N) break;
+          if(taken[(PL[p].start + t) % N]) return null;     /* bị chặn → không nhảy qua */
         }
         const total = h.steps + d;
-        if(total < RING) return { type:'track', idx:(start[p] + total) % RING };
-        const hc = total - RING + 1;
+        if(total < N) return { type:'ring', idx:(PL[p].start + total) % N };
+        const hc = total - N + 1;
         if(hc > HOME) return null;
         return hc === HOME ? { type:'done' } : { type:'home', hc };
       }
-      if(h.state === 'home'){
+      if(h.st === 'home'){
         const hc = h.hc + d;
         if(hc > HOME) return null;
         return hc === HOME ? { type:'done' } : { type:'home', hc };
@@ -6754,129 +6836,125 @@ GAME_IMPL.canua = {
       });
       return out;
     }
-    const doneCount = p => horses[p].filter(h => h.state === 'done').length;
 
-    /* -------- vẽ -------- */
-    function horseBtn(p, hi, sel){
-      const b = el('button', 'cn-h ' + colOf(p), '🐴');
+    /* ---------------- VẼ ---------------- */
+    function chip(p, hi, sel){
+      const b = el('button', 'cn2-h p' + p + (sel ? ' sel' : ''), '♞');
       b.type = 'button';
-      if(sel) b.classList.add('sel');
+      b.dataset.p = p; b.dataset.h = hi;
+      b.style.setProperty('--c', PL[p].c);
       if(sel) b.addEventListener('click', e => { e.stopPropagation(); tryMove(hi); });
       return b;
     }
     function render(){
-      const canMove = !!dice && !over && !busy;
-      const opts = canMove ? legalMoves(turn, dice) : [];
+      const opts = (dice && !over && !busy) ? legalMoves(turn, dice) : [];
       const okHi = opts.map(o => o.hi);
-      const map = ringMap();
-      grid.innerHTML = '';
-
-      for(let i = 0; i < RING; i++){
-        const [r, c] = cellOf(i);
-        const d = el('div', 'cn-c track' + (i === start[0] ? ' start1' : '') + (i === start[1] ? ' start2' : '') + (i % 6 === 0 ? ' milestone' : ''));
-        d.style.gridRow = r + 1; d.style.gridColumn = c + 1;
-        const hs = map[i] || [];
-        if(hs.length){
-          const box = el('div', 'cn-hs');
-          hs.slice(0, 4).forEach(o => {
-            const sel = o.p === turn && okHi.indexOf(o.hi) >= 0;
-            box.appendChild(horseBtn(o.p, o.hi, sel));
-          });
-          d.appendChild(box);
-          if(hs.length > 4) d.appendChild(el('i', 'cn-more', '+' + (hs.length - 4)));
-        }
-        grid.appendChild(d);
-      }
-
-      /* khu giữa: chuồng + dãy về đích */
-      const inner = el('div', 'cn-inner');
-      inner.style.gridArea = '2 / 2 / 7 / 7';
-      inner.innerHTML =
-        '<div class="cn-stable s2"><span class="cn-lbl">🐴 Chuồng Xanh</span><div class="cn-hs" data-p="1"></div></div>' +
-        '<div class="cn-homecol bc" data-c="1">' +
-          [6,5,4,3,2,1].map(n => '<div class="cn-hc b" data-hc="' + n + '"><span>' + n + '</span></div>').join('') +
-        '</div>' +
-        '<div class="cn-finish"><b>🏁 ĐÍCH</b><div class="cn-slots"></div></div>' +
-        '<div class="cn-homecol rc" data-c="0">' +
-          [1,2,3,4,5,6].map(n => '<div class="cn-hc r" data-hc="' + n + '"><span>' + n + '</span></div>').join('') +
-        '</div>' +
-        '<div class="cn-stable s1"><span class="cn-lbl">🐴 Chuồng Đỏ</span><div class="cn-hs" data-p="0"></div></div>';
-      grid.appendChild(inner);
-
-      [0, 1].forEach(p => {
-        const slot = inner.querySelector('.cn-hs[data-p="' + p + '"]');
+      cellEls.forEach(c => { if(c) hsBox(c).innerHTML = ''; });
+      PL.forEach((pl, p) => {
+        slotEls[p].innerHTML = '';
+        stripEls[p].querySelectorAll('.cn2-sc').forEach(c => {
+          const old = c.querySelector('.cn2-hs'); if(old) old.remove();
+        });
+        stripEls[p].querySelectorAll('.cn2-sc').forEach(c => { if(!c.querySelector('.cn2-hs')) c.appendChild(el('span', 'cn2-hs')); });
+      });
+      active().forEach(p => {
+        stableEls[p].classList.remove('dim');
+        stripEls[p].classList.remove('dim');
+      });
+      PL.forEach((pl, p) => {
+        if(active().indexOf(p) < 0){ stableEls[p].classList.add('dim'); stripEls[p].classList.add('dim'); }
+      });
+      active().forEach(p => {
         horses[p].forEach((h, hi) => {
-          if(h.state !== 'stable') return;
           const sel = p === turn && okHi.indexOf(hi) >= 0;
-          slot.appendChild(horseBtn(p, hi, sel));
-        });
-        const colEl = inner.querySelector('.cn-homecol[data-c="' + p + '"]');
-        horses[p].forEach((h, hi) => {
-          if(h.state !== 'home') return;
-          const cell = colEl.querySelector('.cn-hc[data-hc="' + h.hc + '"]');
-          if(cell) cell.appendChild(horseBtn(p, hi, p === turn && okHi.indexOf(hi) >= 0));
+          if(h.st === 'stable') slotEls[p].appendChild(chip(p, hi, sel));
+          else if(h.st === 'ring'){
+            const c = cellEls[ringIdx(p, h)];
+            if(c) hsBox(c).appendChild(chip(p, hi, sel));
+          } else {
+            const hc = h.st === 'done' ? h.slot : h.hc;
+            const cell = stripEls[p].querySelector('.cn2-sc[data-hc="' + hc + '"]');
+            if(cell) cell.querySelector('.cn2-hs').appendChild(chip(p, hi, sel));
+          }
         });
       });
-      /* ô đích: ngựa về đích chiếm ô 6,5,4,3 */
-      const slots = inner.querySelector('.cn-slots');
-      [6, 5, 4, 3].forEach(n => {
-        const cell = el('div', 'cn-slot', '<span>' + n + '</span>');
-        [0, 1].forEach(p => horses[p].forEach(h => {
-          if(h.state === 'done' && h.slot === n) cell.appendChild(el('i', 'cn-h ' + colOf(p), '🐴'));
-        }));
-        slots.appendChild(cell);
-      });
+      /* quân đang ở ô xuất phát/khoá: tô sáng ô xuất phát của người đang đi */
+      cellEls.forEach(c => c && c.classList.remove('turnstart'));
+      const st = cellEls[PL[turn].start];
+      if(st) st.classList.add('turnstart');
       if(statEl){
         statEl.innerHTML = '';
-        [{ k:'Đỏ về', v: doneCount(0) + '/4' }, { k:'Xanh về', v: doneCount(1) + '/4' }, { k:'Lượt', v: nameOf(turn) }]
-          .forEach(it => statEl.appendChild(el('div', 'mini', '<b>' + it.v + '</b><span>' + it.k + '</span>')));
+        active().forEach(p => statEl.appendChild(el('div', 'mini',
+          '<b style="color:' + PL[p].c + '">' + doneCount(p) + '/4</b><span>' + PL[p].n + '</span>')));
       }
-      if(rollBtn) rollBtn.disabled = over || busy || (!pvp() && turn !== 0) || opts.length > 0;
+      if(rollBtn) rollBtn.disabled = over || busy || isAI(turn) || opts.length > 0;
     }
     function showDice(v){
       const d = board.querySelector('#cnDice');
       if(d) d.textContent = v ? ['⚀','⚁','⚂','⚃','⚄','⚅'][v - 1] : '🎲';
     }
-    function buildSide(){
-      side.innerHTML = '';
-      turnEl = turnBox('Lắc xúc xắc để ra quân', 'var(--cyan)');
-      side.appendChild(turnEl);
-      side.appendChild(modeBar('canua', () => reset()));
-      side.appendChild(diffBar('canua', () => reset()));
-      statEl = miniRow([{ k:'Đỏ về', v:'0/4' }, { k:'Xanh về', v:'0/4' }, { k:'Lượt', v:'Bạn' }]);
-      side.appendChild(statEl);
-      const box = el('div', 'side-block');
-      box.innerHTML = '<h5>Hành động</h5>';
-      rollBtn = el('button', 'btn primary', '🎲 Lắc xúc xắc');
-      rollBtn.style.width = '100%';
-      rollBtn.addEventListener('click', () => { if(pvp() || turn === 0) roll(); });
-      box.appendChild(rollBtn);
-      const row = el('div', 'row'); row.style.marginTop = '8px';
-      const nb = el('button', 'btn', '↻ Ván mới');
-      nb.addEventListener('click', () => { sClick(); reset(); });
-      row.appendChild(nb); box.appendChild(row); side.appendChild(box);
-      side.appendChild(block('Luật chơi · cá ngựa', '<ul>' +
-        '<li>Mỗi người <b>4 ngựa</b>, gieo <b>1 xúc xắc</b>. Ra <b>6</b> hoặc <b>1</b> mới đưa được ngựa ra ô xuất phát; ra <b>6</b> được lắc thêm lượt.</li>' +
-        '<li>Đi <b>đúng số chấm</b>. <b>Không được nhảy qua</b> ngựa khác đứng chắn phía trước — phải chọn ngựa khác hoặc mất lượt.</li>' +
-        '<li>Dừng <b>đúng ô có ngựa địch</b> → <b>đá</b> ngựa đó về chuồng. Không đá ngựa mình, không đá ngựa đang trong chuồng.</li>' +
-        '<li>Ô xuất phát còn ngựa của mình thì phải đưa ngựa đó đi trước rồi mới ra quân mới.</li>' +
-        '<li>Hết 1 vòng thì vào <b>dãy 6 bậc</b> về đích và phải <b>khớp đúng số</b> từng bậc (không được vượt).</li>' +
-        '<li>Ngựa về đích chiếm lần lượt ô <b>6 → 5 → 4 → 3</b>. Ai đủ <b>4 ngựa</b> về trước thì thắng.</li></ul>'));
-      side.appendChild(block('Điểm thưởng', xpNote('canua', 100)));
-    }
 
-    /* -------- ván chơi -------- */
-    function reset(){
-      start = [12, 0];   /* Đỏ xuất phát góc dưới-phải (sát chuồng Đỏ), Xanh góc trên-trái */
-      horses = [0, 1].map(() => [0, 1, 2, 3].map(() => ({ state:'stable', steps:0, hc:0, slot:0 })));
-      turn = 0; dice = null; over = false; busy = false; selHi = null;
-      showDice(0); render();
-      setTurn(pvp() ? 'Lượt của Người 1 — lắc xúc xắc' : 'Lượt của bạn — bấm Lắc xúc xắc', 'var(--cyan)');
-      if(!pvp() && turn === 1) setTimeout(aiRoll, 600);
+    /* ---------------- ĐIỀU KHIỂN ---------------- */
+    function cellClick(i){
+      if(over || busy || !dice) return;
+      const opts = legalMoves(turn, dice).filter(o => {
+        const h = horses[turn][o.hi];
+        return h.st === 'ring' && ringIdx(turn, h) === i;
+      });
+      if(opts.length) tryMove(opts[0].hi);
+    }
+    function tryMove(hi){
+      if(over || busy || !dice) return;
+      const mv = legalMoves(turn, dice).filter(m => m.hi === hi)[0];
+      if(!mv) return;
+      doMove(turn, mv);
+    }
+    function doMove(p, m){
+      busy = true;
+      const h = horses[p][m.hi], t = m.t, d = dice;
+      let kicked = 0;
+      if(t.type === 'out'){ h.st = 'ring'; h.steps = 0; }
+      else if(t.type === 'ring'){ h.st = 'ring'; h.steps += d; }
+      else if(t.type === 'home'){ h.st = 'home'; h.steps += d; h.hc = t.hc; }
+      else { h.st = 'done'; h.steps += d; h.slot = freeSlot(p); }
+      if(h.st === 'ring'){
+        const pos = ringIdx(p, h);
+        active().forEach(q => {
+          if(q === p) return;
+          horses[q].forEach(e => {
+            if(e.st === 'ring' && ringIdx(q, e) === pos){ e.st = 'stable'; e.steps = 0; kicked++; }
+          });
+        });
+      }
+      if(kicked){ sBad(); toast('🐴 Đá ' + kicked + ' quân đối phương về chuồng!'); }
+      else if(h.st === 'done'){ sWin(); toast('🏁 Một quân đã vào chuồng đích!', 'good'); }
+      else sMove();
+      dice = null;
+      render();
+      if(doneCount(p) === 4) return finish(p);
+      setTimeout(() => endTurn(d === 6), 430);
+    }
+    function nextPlayer(){
+      const act = active();
+      const i = act.indexOf(turn);
+      turn = act[(i + 1) % act.length];
+    }
+    function endTurn(again){
+      if(over) return;
+      busy = false; dice = null;
+      if(!again) nextPlayer();
+      render();
+      if(isAI(turn)){
+        setTurn('Máy ' + PL[turn].n + ' đang lắc…', PL[turn].c);
+        setTimeout(() => { if(!over) aiRoll(); }, 620);
+      } else {
+        setTurn((again ? 'Ra 6 — lắc lại! · ' : '') + 'Lượt của ' + nameOf(turn), PL[turn].c);
+      }
     }
     function roll(force){
       if(over || busy) return;
-      if(!pvp() && turn !== 0 && !force) return;
+      if(isAI(turn) && !force) return;
+      if(!isAI(turn) && force) return;
       busy = true; dice = null; render(); sClick();
       let n = 0;
       const spin = setInterval(() => {
@@ -6891,121 +6969,137 @@ GAME_IMPL.canua = {
             toast('Ra ' + dice + ' — không có nước đi');
             setTurn('Ra ' + dice + ' — không đi được, mất lượt', 'var(--muted)');
             render();
-            setTimeout(() => endTurn(false), 850);
+            setTimeout(() => endTurn(false), 800);
             return;
           }
-          if(!pvp() && turn === 1){
+          if(isAI(turn)){
             const mv = aiChoose(dice) || opts[0];
-            setTurn('Máy ra ' + dice + ' — đang đi…', 'var(--magenta)');
+            setTurn('Máy ' + PL[turn].n + ' ra ' + dice + ' — đang đi…', PL[turn].c);
             render();
-            setTimeout(() => doMove(1, mv), 520);
+            setTimeout(() => doMove(turn, mv), 520);
             return;
           }
           if(opts.length === 1){ render(); setTimeout(() => doMove(turn, opts[0]), 340); return; }
           render();
-          setTurn('Ra ' + dice + ' — bấm vào ngựa 🐴 có viền vàng để đi', 'var(--gold)');
+          setTurn('Ra ' + dice + ' — bấm vào quân ♞ viền vàng để đi', 'var(--gold)');
         }
       }, 70);
-    }
-    function tryMove(hi){
-      if(over || busy || !dice) return;
-      const mv = legalMoves(turn, dice).filter(m => m.hi === hi)[0];
-      if(!mv) return;
-      doMove(turn, mv);
-    }
-    function freeSlot(){
-      /* về đích chiếm ô 6,5,4,3 — ô cao nhất còn trống */
-      const used = [];
-      [0, 1].forEach(p => horses[p].forEach(h => { if(h.state === 'done') used.push(h.slot); }));
-      for(const n of [6, 5, 4, 3]) if(used.indexOf(n) < 0) return n;
-      return 3;
-    }
-    function doMove(p, m){
-      busy = true;
-      const h = horses[p][m.hi], t = m.t, d = dice;
-      let kicked = 0;
-      if(t.type === 'out'){ h.state = 'track'; h.steps = 0; }
-      else if(t.type === 'track'){ h.state = 'track'; h.steps += d; }
-      else if(t.type === 'home'){ h.state = 'home'; h.steps += d; h.hc = t.hc; }
-      else { h.state = 'done'; h.steps += d; h.slot = freeSlot(); }
-      if(h.state === 'track'){
-        const pos = ringIdx(p, h);
-        horses[1 - p].forEach(e => {
-          if(e.state === 'track' && ringIdx(1 - p, e) === pos){ e.state = 'stable'; e.steps = 0; kicked++; }
-        });
-      }
-      if(kicked){ sBad(); toast('🐴 Đá ' + kicked + ' ngựa đối phương về chuồng!'); }
-      else if(h.state === 'done'){ sWin(); toast('🏁 Một ngựa đã về đích!', 'good'); }
-      else sMove();
-      dice = null;
-      render();
-      if(doneCount(p) === 4) return finish(p);
-      setTimeout(() => endTurn(d === 6), 420);
-    }
-    function endTurn(again){
-      if(over) return;
-      busy = false; dice = null;
-      if(!again) turn = 1 - turn;
-      render();
-      if(!pvp() && turn === 1){
-        setTurn('Máy đang lắc…', 'var(--magenta)');
-        setTimeout(() => { if(!over) aiRoll(); }, 650);
-      } else {
-        setTurn((again ? 'Ra 6 — được lắc lại! · ' : '') + 'Lượt của ' + nameOf(turn), turn === 0 ? 'var(--cyan)' : 'var(--magenta)');
-      }
     }
     function aiRoll(){ if(over) return; busy = false; roll(true); }
     function finish(p){
       over = true; render();
       if(pvp()){
         sWin();
-        toast('🏆 ' + names[p] + ' đưa đủ 4 ngựa về đích!');
-        setTurn(names[p] + ' thắng!', 'var(--gold)');
+        toast('🏆 ' + nameOf(p) + ' đưa đủ 4 quân vào chuồng!');
+        setTurn(nameOf(p) + ' thắng!', PL[p].c);
         return;
       }
       if(p === 0){
         sWin();
         const bonus = xpFor('canua', 100);
-        toast('🏆 Cả 4 ngựa về đích! +' + bonus + ' XP', 'good');
+        toast('🏆 Cả 4 quân về chuồng đích! +' + bonus + ' XP', 'good');
         reward('win', bonus);
-        setTurn('Bạn thắng — 4 ngựa về đích 🏆', 'var(--gold)');
+        setTurn('Bạn thắng — 4 quân đã vào chuồng 🏆', 'var(--gold)');
       } else {
-        toast('😖 Máy đã đưa đủ 4 ngựa về trước.', 'bad');
+        toast('😖 Máy ' + PL[p].n + ' đã đưa đủ 4 quân về trước.', 'bad');
         setTurn('Bạn thua ván này 😖', 'var(--red)');
         reward('lose', 12);
       }
     }
-    /* AI: ưu tiên về đích → đá ngựa → ra quân → tiến xa → tránh bị đá */
     function aiChoose(d){
       const lv = getDiff('canua');
-      const opts = legalMoves(1, d);
+      const opts = legalMoves(turn, d);
       if(!opts.length) return null;
       if(lv === 'easy') return pick(opts);
+      const taken = ringTaken();
       const score = o => {
-        const h = horses[1][o.hi], t = o.t;
+        const h = horses[turn][o.hi], t = o.t;
         let s = 0;
-        if(t.type === 'done') s += 400;
-        else if(t.type === 'home') s += 120 + t.hc * 10;
+        if(t.type === 'done') return 400;
+        if(t.type === 'home') s += 130 + t.hc * 12;
         else if(t.type === 'out') s += 70;
         else {
-          const idx = t.idx;
-          const mine = horses[0].filter(e => e.state === 'track' && ringIdx(0, e) === idx).length;
-          if(mine) s += 150 + mine * 30;                    // đá ngựa địch
-          s += 20 - Math.min(18, Math.abs(((idx - start[1]) % RING + RING) % RING - RING / 2) / 2);
-          /* tránh ô mà ngựa địch có thể đá lại (1–6 ô phía sau) */
-          const danger = horses[0].some(e => {
-            if(e.state !== 'track') return false;
-            const gap = ((idx - ringIdx(0, e)) % RING + RING) % RING;
+          const kicked = active().filter(q => q !== turn).some(q => horses[q].some(e => e.st === 'ring' && ringIdx(q, e) === t.idx));
+          if(kicked) s += 160;
+          const rel = (t.idx - PL[turn].start + N) % N;      /* càng gần vòng về đích càng tốt */
+          s += rel / 6;
+          /* tránh ô mà đối thủ có thể đá lại trong 1–6 ô */
+          const danger = active().some(q => q !== turn && horses[q].some(e => {
+            if(e.st !== 'ring') return false;
+            const gap = (t.idx - ringIdx(q, e) + N) % N;
             return gap >= 1 && gap <= 6;
-          });
-          if(danger) s -= lv === 'hard' ? 55 : 30;
+          }));
+          if(danger) s -= lv === 'hard' ? 60 : 32;
+          /* không đứng chặn ngay trước quân mình nếu bị kẹt */
+          if(taken[t.idx]) s -= 10;
         }
-        if(lv === 'hard') s += Math.random() * 4;
+        if(lv === 'hard') s += Math.random() * 5;
         return s;
       };
       return opts.slice().sort((a, b) => score(b) - score(a))[0];
     }
 
+    /* ---------------- BẢNG BÊN ---------------- */
+    function buildSide(){
+      side.innerHTML = '';
+      turnEl = turnBox('Lắc xúc xắc để ra quân', PL[0].c);
+      side.appendChild(turnEl);
+      side.appendChild(modeBar('canua', () => { buildSide(); reset(); }));
+      const nb = el('div', 'side-block');
+      nb.innerHTML = '<h5>Số người chơi</h5>';
+      const row = el('div', 'diff-row');
+      [2, 3, 4].forEach(n => {
+        const b = el('button', 'diff-btn' + (pcount === n ? ' active' : ''), n + ' người');
+        b.dataset.pc = n;
+        b.addEventListener('click', () => { sClick(); pcount = n; buildSide(); reset(); });
+        row.appendChild(b);
+      });
+      nb.appendChild(row);
+      nb.appendChild(el('div', 'diff-note', pvp() ? 'Chế độ 2 người: Xanh dương và Đỏ chơi luân phiên trên cùng máy.' : 'Bạn cầm Xanh dương; các màu còn lại do máy điều khiển.'));
+      side.appendChild(nb);
+      statEl = el('div', 'mini-row');
+      statEl.style.display = 'grid';
+      statEl.style.gridTemplateColumns = 'repeat(' + Math.max(2, active().length) + ',1fr)';
+      statEl.style.gap = '6px';
+      side.appendChild(statEl);
+      if(!pvp()) side.appendChild(diffBar('canua', () => {}));
+      const box = el('div', 'side-block');
+      box.innerHTML = '<h5>Hành động</h5>';
+      rollBtn = el('button', 'btn primary', '🎲 Lắc xúc xắc');
+      rollBtn.style.width = '100%';
+      rollBtn.addEventListener('click', () => { if(!isAI(turn)) roll(); });
+      box.appendChild(rollBtn);
+      const r2 = el('div', 'row'); r2.style.marginTop = '8px';
+      const nb2 = el('button', 'btn', '↻ Ván mới');
+      nb2.addEventListener('click', () => { sClick(); reset(); });
+      r2.appendChild(nb2); box.appendChild(r2); side.appendChild(box);
+      side.appendChild(block('Luật chơi · cá ngựa', '<ul>' +
+        '<li>Bàn vuông <b>4 màu</b> (Xanh dương · Đỏ · Vàng · Xanh lá), mỗi màu <b>4 quân</b> và một <b>chuồng</b> ở góc.</li>' +
+        '<li><b>Xuất quân:</b> gieo <b>6</b> hoặc <b>1</b> để đưa quân từ chuồng ra ô xuất phát; gieo <b>6</b> được lắc thêm lượt.</li>' +
+        '<li><b>Di chuyển:</b> đi <b>ngược chiều kim đồng hồ</b> quanh <b>56 ô</b> đúng số điểm, <b>không đi lùi</b>.</li>' +
+        '<li><b>Cản đường:</b> <b>không được nhảy qua</b> quân khác đứng chắn phía trước — phải chọn quân khác hoặc mất lượt.</li>' +
+        '<li><b>Đá quân:</b> dừng <b>đúng ô</b> có quân đối thủ → quân đó bị đá về chuồng. Không đá quân mình.</li>' +
+        '<li><b>Về chuồng:</b> hết 1 vòng thì vào dãy <b>1 → 6</b> hướng vào giữa, phải <b>khớp đúng số</b> từng ô.</li>' +
+        '<li>Quân về đích xếp vào các ô <b>6, 5, 4, 3</b>. Ai đưa đủ <b>4 quân</b> vào chuồng trước thì thắng.</li></ul>'));
+      side.appendChild(block('Mẹo', '<ul>' +
+        '<li>Gieo 6 vừa ra được quân vừa được lắc thêm — cố tận dụng.</li>' +
+        '<li>Đứng ngay trước mặt quân địch (cách 1–6 ô) là bị đá; hãy né hoặc chắn đường nó.</li>' +
+        '<li>Quân đứng sát trước quân địch trở thành "tường chắn" — rất lợi khi bạn đang dẫn.</li>' +
+        '<li>Vào dãy về đích phải đúng số: đừng dồn nhiều quân vào cùng ô, gieo thừa là mất lượt.</li></ul>'));
+      side.appendChild(block('Điểm thưởng', xpNote('canua', 100)));
+    }
+
+    /* ---------------- VÁN MỚI ---------------- */
+    function reset(){
+      horses = PL.map(() => [0, 1, 2, 3].map(() => ({ st:'stable', steps:0, hc:0, slot:0 })));
+      turn = active()[0]; dice = null; over = false; busy = false;
+      showDice(0); render();
+      const nm = nameOf(turn);
+      setTurn((isAI(turn) ? 'Máy ' + PL[turn].n + ' đi trước' : 'Lượt của ' + nm + ' — bấm Lắc xúc xắc'), PL[turn].c);
+      if(isAI(turn)) setTimeout(() => { if(!over) aiRoll(); }, 700);
+    }
+
+    buildBoard();
     buildSide();
     reset();
     return () => { over = true; };
@@ -8687,5 +8781,5 @@ GAME_IMPL.nhaysap = {
   window.addEventListener('load', syncH);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6500c1f3f44854d',t:'MTc5NjQ0MjIxNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6500c1f3f44854d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6504024fe850484',t:'MTc5NjQ0NDM0NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6504024fe850484',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
