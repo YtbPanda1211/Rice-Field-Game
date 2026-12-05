@@ -582,9 +582,13 @@ html[data-theme="light"] .rec{background:rgba(16,24,51,.045)}
 .chess .sq.last{box-shadow:inset 0 0 0 4px rgba(255,206,92,.75)}
 .chess .sq .dot{width:26%;height:26%;border-radius:50%;background:rgba(40,180,120,.6);box-shadow:0 0 10px rgba(40,180,120,.7)}
 .chess .sq .ring{position:absolute;inset:8%;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(240,60,80,.85)}
-.chess .pc{position:relative;z-index:2;text-shadow:0 2px 3px rgba(0,0,0,.35)}
-.chess .pc.w{color:#fffdf6;-webkit-text-stroke:1.4px #2b2b33}
-.chess .pc.b{color:#1f2430;-webkit-text-stroke:1.2px #0b0d14}
+.chess .pc{position:relative;z-index:2;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+/* QUÂN TRẮNG: thân trắng ngà, viền xanh navy đậm + quầng sáng */
+.chess .pc.w{color:#fffdf4;-webkit-text-stroke:2.1px #1b2436;
+  text-shadow:0 0 2px rgba(255,255,255,.85),0 2px 3px rgba(0,0,0,.45)}
+/* QUÂN ĐEN: thân đen tuyền, viền vàng kim + quầng tối */
+.chess .pc.b{color:#14161d;-webkit-text-stroke:2px #ffcf5c;
+  text-shadow:0 0 3px rgba(0,0,0,.85),0 2px 3px rgba(0,0,0,.5)}
 .chess .sq:hover{filter:brightness(1.08)}
 
 /* CỜ GÁNH (cờ chém) — bàn 5×5 giao điểm */
@@ -3745,7 +3749,9 @@ GAME_IMPL.memory = {
    ========================================================= */
 GAME_IMPL.chess = {
   mount(board, side){
-    const GLYPH = { w:{k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'}, b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'} };
+    /* cả 2 bên dùng cùng bộ quân ĐẶC (♚♛♜♝♞♟), chỉ khác MÀU — dễ phân biệt hơn glyph rỗng ♔♕… */
+    const SOLID = { k:'♚', q:'♛', r:'♜', b:'♝', n:'♞', p:'♟' };
+    const GLYPH = { w:SOLID, b:SOLID };
     const NAME = { k:'Vua', q:'Hậu', r:'Xe', b:'Tượng', n:'Mã', p:'Tốt' };
     const VAL = { p:100, n:320, b:335, r:500, q:950, k:20000 };
     const KN = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
@@ -4002,14 +4008,14 @@ GAME_IMPL.chess = {
       const nb = el('button', 'btn primary', '↻ Ván mới'); nb.addEventListener('click', () => { sClick(); reset(); });
       btns.appendChild(nb);
       side.appendChild(btns);
-      side.appendChild(block('Ghi chú', '<p style="margin-bottom:6px">Tốt phong cấp tự động thành <b>Hậu</b>. Chấm xanh = nước đi, vòng đỏ = ăn quân.</p><p style="margin-bottom:6px">Tự xếp quân: nhập thành sẽ bị tắt trong ván tự xếp.</p>' + xpNote('chess', 180)));
+      side.appendChild(block('Ghi chú', '<p style="margin-bottom:6px"><b>Quân Trắng</b> = thân trắng ngà viền <b>xanh navy</b> · <b>Quân Đen</b> = thân đen viền <b>vàng kim</b> — hai bên tương phản rõ, không lẫn.</p><p style="margin-bottom:6px">Tốt phong cấp tự động thành <b>Hậu</b>. Chấm xanh = nước đi, vòng đỏ = ăn quân.</p><p style="margin-bottom:6px">Tự xếp quân: nhập thành sẽ bị tắt trong ván tự xếp.</p>' + xpNote('chess', 180)));
     }
     function setTurn(txt, color){
       turnEl.innerHTML = '<span class="dot" style="background:' + color + ';box-shadow:0 0 12px ' + color + '"></span><span>' + txt + '</span>';
     }
     function renderCaps(){
       const list = (arr, col) => arr.length
-        ? arr.map(t => '<span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.08);font-size:16px;margin:1px" class="pc ' + (col === 'w' ? 'w' : 'b') + '">' + GLYPH[col][t] + '</span>').join('')
+        ? arr.map(t => '<span style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.16);font-size:17px;margin:1px" class="pc ' + (col === 'w' ? 'w' : 'b') + '">' + GLYPH[col][t] + '</span>').join('')
         : '<span style="font-size:12px;color:var(--muted)">—</span>';
       capEl.innerHTML = '<h5>Quân đã ăn</h5>' +
         '<div style="font-size:11px;color:var(--muted);margin-bottom:4px">Bạn ăn được:</div><div>' + list(capB, 'b') + '</div>' +
@@ -8681,5 +8687,5 @@ GAME_IMPL.nhaysap = {
   window.addEventListener('load', syncH);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64ffd6c6b967558',t:'MTc5NjQ0MTYxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64ffd6c6b967558',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6500c1f3f44854d',t:'MTc5NjQ0MjIxNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6500c1f3f44854d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
